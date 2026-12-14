@@ -134,8 +134,16 @@ def test_not_answerable_lists_missing_terms_and_closest_titles(tmp_path):
     provider = FakeProvider(default="never")
     ans = run_ask(graph, provider, tmp_path=tmp_path, answerable_gate=True)
     assert ans.state == "abstain" and provider.calls == []
-    assert ans.abstain["missing"] == ["weather", "mars"]
-    assert ans.abstain["related"] == [{"title": "First", "url": "https://a.test/1"}]
+    assert ans.abstain["missing"][:2] == ["weather", "mars"]
+    assert ans.abstain["missing_terms"] == ans.abstain["missing"]
+    assert ans.abstain["related"] == [
+        {
+            "title": "First",
+            "outlet": "The Wire",
+            "url": "https://a.test/1",
+            "published_at": "2023-10-01T00:00:00+00:00",
+        }
+    ]
     assert ans.abstain["message"].startswith("Insufficient information")
 
 

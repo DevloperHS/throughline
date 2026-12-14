@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Throughline</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5f8b'/%3E%3Cpath d='M3 11 L7 6 L10 9 L13 4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question box</a>
+
+<header class="top" role="banner">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <h1>Throughline</h1>
+  </div>
+  <div class="top-right">
+    <label class="ws-switch" for="workspace">
+      <span>Workspace</span>
+      <select id="workspace" aria-label="Workspace"></select>
+    </label>
+    <span id="spent-badge" class="badge" tabindex="0"
+      title="Spent so far: $0.00. Throughline runs on a free tier, so questions cost nothing. The free tier has a daily limit on model calls; the meter shows how much of it is used.">Spent $0.00</span>
+  </div>
+</header>
+
+<div id="banner" class="banner" role="alert" hidden>
+  <span id="banner-text"></span>
+  <button type="button" id="banner-retry" class="btn btn-small">Retry</button>
+</div>
+
+<div class="layout">
+  <aside class="rail" id="rail" aria-label="Sources in this workspace">
+    <section class="panel" id="sources-panel" aria-labelledby="sources-h">
+      <h2 id="sources-h">Sources</h2>
+      <p id="sources-summary" class="muted">Loading workspace</p>
+      <ul id="source-list" class="source-rows" aria-live="polite"></ul>
+      <form id="add-form" class="add-form" hidden>
+        <label for="add-urls">Add sources</label>
+        <textarea id="add-urls" rows="4" placeholder="Paste article links, one per line"></textarea>
+        <p class="muted small">Article text is sent to the language model provider. Use public articles only.</p>
+        <div class="row">
+          <button type="submit" class="btn" id="add-btn">Add sources</button>
+          <button type="button" class="link" id="paste-toggle">Paste text instead</button>
+        </div>
+        <p id="add-msg" class="small" role="status"></p>
+      </form>
+      <form id="paste-form" class="add-form" hidden>
+        <label for="paste-title">Title</label>
+        <input id="paste-title" type="text" maxlength="200">
+        <label for="paste-date">Date published</label>
+        <input id="paste-date" type="date">
+        <label for="paste-text">Article text</label>
+        <textarea id="paste-text" rows="6"></textarea>
+        <div class="row">
+          <button type="submit" class="btn" id="paste-btn">Add text</button>
+          <button type="button" class="link" id="paste-cancel">Back to links</button>
+        </div>
+        <p id="paste-msg" class="small" role="status"></p>
+      </form>
+      <div id="quota" class="quota" hidden>
+        <div class="quota-head"><span>Free daily model calls</span><span id="quota-text"></span></div>
+        <div class="meter" role="progressbar" aria-label="Free tier model calls used today"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quota-meter"><span id="quota-fill"></span></div>
+      </div>
+    </section>
+  </aside>
+
+  <main id="main" class="main">
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tab-ask" aria-selected="true" aria-controls="view-ask" type="button">Ask</button>
+      <button role="tab" id="tab-watch" aria-selected="false" aria-controls="view-watch" type="button" tabindex="-1">Watchlist</button>
+    </nav>
+
+    <section id="view-ask" role="tabpanel" aria-labelledby="tab-ask">
+      <form id="ask-form" class="ask" novalidate>
+        <label for="question" class="ask-label">Ask a question about these sources</label>
+        <textarea id="question" rows="3" maxlength="500" placeholder="For example: Who is the CEO of Synapse?"
+          aria-describedby="q-count q-hint"></textarea>
+        <div class="ask-row">
+          <div class="asof">
+            <label for="as-of">As of</label>
+            <input type="date" id="as-of" title="Answer using only articles published on or before this date">
+            <button type="button" class="link" id="as-of-clear" hidden>Clear</button>
+          </div>
+          <span id="q-count" class="muted small" aria-live="off">0 / 500</span>
+          <button type="submit" class="btn btn-primary" id="ask-btn">Ask</button>
+        </div>
+        <p id="q-hint" class="muted small">Enter to ask, Shift+Enter for a new line. Leave the date empty to use every article.</p>
+        <div id="examples" class="examples" hidden>
+          <p class="muted small">Try an example question</p>
+          <div id="example-list"></div>
+        </div>
+        <p id="ask-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="card-area" aria-live="polite"></div>
+
+      <section class="history" aria-labelledby="history-h">
+        <h2 id="history-h">History</h2>
+        <p id="history-empty" class="muted small">Questions you ask appear here. Click one to see its answer again, no new model call.</p>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </section>
+
+    <section id="view-watch" role="tabpanel" aria-labelledby="tab-watch" hidden>
+      <div class="watch-head">
+        <h2>Watchlist</h2>
+        <div class="row">
+          <button type="button" class="btn" id="refresh-btn">Refresh</button>
+        </div>
+      </div>
+      <p id="watch-msg" class="muted" role="status"></p>
+      <div id="refresh-confirm" hidden></div>
+      <ul id="watch-list" class="watch-list"></ul>
+      <div id="refresh-result"></div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">Throughline <span id="version"></span> &middot; answers come only from the sources in the workspace</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
