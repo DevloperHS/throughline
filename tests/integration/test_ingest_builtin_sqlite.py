@@ -53,12 +53,16 @@ class Clock:
         self.now += seconds
 
 
-def make_client(tmp_path: Path, provider: FakeProvider) -> tuple[LLMClient, MemoryLedger]:
-    model = ModelConfig("m2", "gemini", rpm=10_000, tpm=10**9, rpd=10**6)
+def make_client(
+    tmp_path: Path, provider: FakeProvider, *, chain=("m2",), rpd: int = 10**6
+) -> tuple[LLMClient, MemoryLedger]:
+    models = {
+        name: ModelConfig(name, "gemini", rpm=10_000, tpm=10**9, rpd=rpd) for name in ("m1", "m2")
+    }
     config = LLMConfig(
         providers={"gemini": ProviderConfig("gemini", "KEY_ENV", "http://example.invalid")},
-        models={"m2": model, "pin": ModelConfig("pin", "gemini", rpm=5, tpm=1000, rpd=100)},
-        roles={"answer": ["m2"], "extraction": ["m2"]},
+        models={**models, "pin": ModelConfig("pin", "gemini", rpm=5, tpm=1000, rpd=100)},
+        roles={"answer": ["m2"], "extraction": list(chain)},
         pinned_model="pin",
     )
     clock = Clock()
@@ -134,9 +138,11 @@ def cfg(tmp_path):
     return GraphConfig(sqlite_path=str(tmp_path / "graph.sqlite"))
 
 
-def ingest(tmp_path, cfg, provider, articles, *, workspace=BUILTIN, namespace=None, **kw):
+def ingest(
+    tmp_path, cfg, provider, articles, *, workspace=BUILTIN, namespace=None, client_kw=None, **kw
+):
     """Run the job once on a fresh client (a new process) and return report, progress, ledger."""
-    client, ledger = make_client(tmp_path, provider)
+    client, ledger = make_client(tmp_path, provider, **(client_kw or {}))
     progress = ProgressFile(
         tmp_path / "done.json", workspace.namespace, "sqlite", builtin.prompt_id()
     )
@@ -245,11 +251,67 @@ def test_stops_when_more_than_five_percent_fail(tmp_path, cfg) -> None:
 def test_stops_on_a_429_storm(tmp_path, cfg) -> None:
     provider = FakeProvider(responder=lambda call: rate_limited("0"))
     report, _, ledger = ingest(
-        tmp_path, cfg, provider, make_articles(30), concurrency=1, max_throttle=5, min_sample=1000
+        tmp_path,
+        cfg,
+        provider,
+        make_articles(60),
+        concurrency=1,
+        storm_window=6,
+        min_sample=1000,
+        cooldown_seconds=0,
     )
     assert report.stopped and "429/503" in report.stopped
     assert report.packs_done < report.packs_planned
-    assert report.ledger["n429"] >= 5
+    assert report.ledger["n429"] >= 6
+
+
+def test_mixed_throttling_below_the_ratio_does_not_stop(tmp_path, cfg) -> None:
+    # every call: 503 on the first attempt, then ok (50% of attempts throttled, under 80%)
+    state = {"n": 0}
+
+    def responder(call):
+        state["n"] += 1
+        return rate_limited("0") if state["n"] % 2 else good(call)
+
+    report, progress, _ = ingest(
+        tmp_path, cfg, FakeProvider(responder=responder), make_articles(30),
+        concurrency=1, storm_window=6, cooldown_seconds=0,
+    )  # fmt: skip
+    assert report.stopped is None and len(progress.records) == 30
+    assert report.ledger["n429"] == 10
+
+
+def test_stops_when_flash_lite_headroom_would_drop_under_the_minimum(tmp_path, cfg) -> None:
+    report, progress, _ = ingest(
+        tmp_path, cfg, FakeProvider(responder=good), make_articles(30), concurrency=1,
+        client_kw={"rpd": 45}, min_headroom=40,
+    )  # fmt: skip
+    assert report.stopped and "Flash-Lite requests left" in report.stopped
+    assert report.packs_done < report.packs_planned  # 45 - 6 calls = 39 left, under 40
+    assert 0 < len(progress.records) < 30
+
+
+def test_fallback_model_packs_are_recorded_and_replay_from_the_cache(tmp_path, cfg) -> None:
+    def responder(call):
+        return rate_limited("0") if call.model == "m1" else good(call)
+
+    arts = make_articles(6)
+    chain = {"chain": ("m1", "m2")}
+    provider = FakeProvider(responder=responder)
+    report, progress, _ = ingest(
+        tmp_path, cfg, provider, arts, concurrency=1, client_kw=chain, cooldown_seconds=0
+    )
+    assert report.complete
+    assert {r["model"] for r in progress.records.values()} == {"m2"}
+    s = build_summary(progress, report, namespace="builtin_multihop", backend="sqlite")
+    assert s["articles_by_model"] == {"m2": 6} and s["llm"]["calls_by_model"] == {"m2": 2}
+    # a second run on a fresh client replays both packs from the cache across the chain
+    provider2 = FakeProvider(responder=responder)
+    again, _, _ = ingest(
+        tmp_path, cfg, provider2, arts, concurrency=1, resume=False, client_kw=chain
+    )
+    assert provider2.calls == [] and again.ledger["calls_cached"] == 2
+    assert again.ledger["calls_uncached"] == 0
 
 
 def test_builtin_flag_only_for_the_builtin_workspace(tmp_path, cfg) -> None:
@@ -284,7 +346,8 @@ def test_summary_schema_and_numbers(tmp_path, cfg) -> None:
     s = build_summary(progress, report, namespace="builtin_multihop", backend="sqlite")
     assert set(s) == {
         "version", "generated_at", "complete", "stopped", "namespace", "backend",
-        "prompt_version", "prompt_id", "selfgraph_pin", "models", "articles", "llm",
+        "prompt_version", "prompt_id", "selfgraph_pin", "models",
+        "articles_by_model", "articles", "llm",
         "stock_pipeline", "time", "relations", "this_run",
     }  # fmt: skip
     assert s["articles"] == {

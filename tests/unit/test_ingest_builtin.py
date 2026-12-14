@@ -142,3 +142,52 @@ def test_dry_run_counts_only_pending_packs() -> None:
     assert rep["planned_calls"] == 1 and rep["articles_already_done"] == 6
     assert rep["planned_calls_if_nothing_done"] == 3
     json.dumps(rep)
+
+
+def _entry(status, cache_hit=False):
+    from throughline.llm.ledger import LedgerEntry
+
+    return LedgerEntry(0.0, "p", "m", cache_hit, 0, 0, 0.0, "builtin_extract", status)
+
+
+def test_throttle_ratio_looks_at_the_last_window_and_skips_cache_hits() -> None:
+    from throughline.ingest.builtin import throttle_ratio
+
+    assert throttle_ratio([], 30) == (0.0, 0)
+    entries = [_entry("ok")] * 10 + [_entry("503")] * 4 + [_entry("ok", cache_hit=True)] * 9
+    assert throttle_ratio(entries, 30) == (4 / 14, 14)
+    assert throttle_ratio(entries, 4) == (1.0, 4)  # only the last 4 provider attempts
+    mixed = [_entry("429"), _entry("503"), _entry("error"), _entry("ok"), _entry("503")]
+    assert throttle_ratio(mixed, 30) == (3 / 5, 5)
+
+
+def test_ratio_rule_thresholds() -> None:
+    from throughline.ingest import builtin
+    from throughline.ingest.builtin import throttle_ratio
+
+    window = [_entry("503")] * 24 + [_entry("ok")] * 6
+    ratio, n = throttle_ratio(window, builtin.STORM_WINDOW)
+    assert n == builtin.STORM_WINDOW == 30 and ratio == 0.8
+    assert not ratio > builtin.STORM_RATIO  # exactly 80% does not stop, more than 80% does
+    assert throttle_ratio([_entry("503")] * 25 + [_entry("ok")] * 5, 30)[0] > builtin.STORM_RATIO
+    assert builtin.MIN_HEADROOM == 40
+
+
+def test_flash_headroom_combines_both_flash_lite_models() -> None:
+    from throughline.ingest.builtin import flash_headroom
+
+    used = {"gemini-3.5-flash-lite": 39, "gemini-3.1-flash-lite": 1, "gemma": 900}
+
+    class Cfg:
+        def chain(self, role):
+            return ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma"]
+
+        def model(self, name):
+            return type("M", (), {"rpd": 500})()
+
+    class Lim:
+        def used_today(self, m):
+            return used[m]
+
+    client = type("C", (), {"config": Cfg(), "limiter": Lim()})()
+    assert flash_headroom(client) == 460

@@ -66,7 +66,12 @@ SUMMARY_VERSION = 1
 DEFAULT_CONCURRENCY = 2
 MAX_FAILED_RATIO = 0.05
 MIN_SAMPLE = 20  # articles processed before the failure ratio can stop the run
-MAX_THROTTLE = 10  # 429/503 replies in one run that count as a storm
+STORM_WINDOW = 30  # the last provider attempts looked at
+STORM_RATIO = 0.8  # stop when more than this share of them was a 429/503 (D-039)
+MIN_HEADROOM = 40  # stop when the Flash-Lite requests left today would drop under this
+COOLDOWN_WINDOW = 10
+COOLDOWN_RATIO = 0.5  # above this share of throttled recent attempts, pause between packs
+COOLDOWN_SECONDS = 30.0
 # Dry-run estimates, from the 20-article live sample (D-031): about 270 output tokens per
 # article, about 250 prompt tokens per article of candidate hints and framing, 5 s per call.
 EST_OUT_TOKENS_PER_ARTICLE = 270
@@ -262,6 +267,26 @@ def rpd_state(client: Any) -> dict[str, Any]:
     }
 
 
+def throttle_ratio(entries: Sequence[LedgerEntry], window: int) -> tuple[float, int]:
+    """(share of 429/503 among the last `window` provider attempts, attempts looked at)."""
+    recent = [e for e in entries if not e.cache_hit][-window:]
+    if not recent:
+        return 0.0, 0
+    return sum(1 for e in recent if e.status in ("429", "503")) / len(recent), len(recent)
+
+
+def flash_headroom(client: Any) -> int:
+    """Requests left today, both Flash-Lite models of the extraction chain combined.
+
+    The daily limit is per model, so the first model's limit is used against the sum of what the
+    flash-lite models of the chain have used (the conservative reading, D-039).
+    """
+    chain = client.config.chain(ROLE)
+    models = [m for m in chain if "flash-lite" in m] or chain[:1]
+    used = sum(client.limiter.used_today(m) for m in models)
+    return client.config.model(models[0]).rpd - used
+
+
 def dry_run_report(
     articles: Sequence[Article],
     packs: Sequence[Sequence[Article]],
@@ -340,7 +365,10 @@ async def run_ingest(
     retry_failed: bool = False,
     max_failed_ratio: float = MAX_FAILED_RATIO,
     min_sample: int = MIN_SAMPLE,
-    max_throttle: int = MAX_THROTTLE,
+    storm_window: int = STORM_WINDOW,
+    storm_ratio: float = STORM_RATIO,
+    min_headroom: int = MIN_HEADROOM,
+    cooldown_seconds: float = COOLDOWN_SECONDS,
     out: Callable[[str], None] = print,
 ) -> RunReport:
     """Extract and write the articles pack by pack. Saves progress after every pack."""
@@ -415,9 +443,18 @@ async def run_ingest(
             _save(progress, client, ledger_start, report, spacy["seconds"], write_seconds, started)
             stats = ledger_stats(client.ledger.entries()[ledger_start:])
             out(_progress_line(report, stats, started, len(todo)))
-            throttled = stats["n429"] + stats["n503"]
-            if throttled >= max_throttle:
-                report.stopped = f"stopped: {throttled} 429/503 replies in this run"
+            entries = client.ledger.entries()[ledger_start:]
+            ratio, seen = throttle_ratio(entries, storm_window)
+            headroom = flash_headroom(client)
+            if seen >= storm_window and ratio > storm_ratio:
+                report.stopped = (
+                    f"stopped: {ratio:.0%} of the last {seen} provider attempts were 429/503"
+                )
+            elif headroom < min_headroom:
+                report.stopped = (
+                    f"stopped: only {headroom} Flash-Lite requests left today (minimum "
+                    f"{min_headroom})"
+                )
             elif report.processed >= min(min_sample, len(todo)) and (
                 failed / report.processed > max_failed_ratio
             ):
@@ -427,6 +464,13 @@ async def run_ingest(
                 )
             if report.stopped:
                 break
+            recent, n_recent = throttle_ratio(entries, COOLDOWN_WINDOW)
+            if n_recent >= COOLDOWN_WINDOW and recent > COOLDOWN_RATIO and cooldown_seconds > 0:
+                out(
+                    f"  provider is throttling ({recent:.0%} of recent attempts): pausing "
+                    f"{cooldown_seconds:.0f}s before the next pack"
+                )
+                client.limiter.pause(client.config.chain(ROLE)[0], cooldown_seconds)
     finally:
         stop.set()
         for t in tasks:
@@ -531,6 +575,7 @@ def build_summary(
         "prompt_id": prompt_id(),
         "selfgraph_pin": _selfgraph_pin(),
         "models": models,
+        "articles_by_model": dict(sorted(rec_models.items())),
         "articles": {
             "total": report.articles_total,
             "recorded": len(recs),
@@ -542,6 +587,7 @@ def build_summary(
         },
         "llm": {
             "calls_uncached": t.calls_uncached,
+            "calls_by_model": models,
             "tokens_in": t.tokens_in,
             "tokens_out": t.tokens_out,
             "tokens_in_per_article_shares": sum(r.get("tokens_in", 0) for r in recs),
