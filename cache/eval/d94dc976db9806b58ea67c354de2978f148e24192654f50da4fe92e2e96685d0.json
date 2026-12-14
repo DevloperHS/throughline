@@ -1,0 +1,9 @@
+{
+  "key": "d94dc976db9806b58ea67c354de2978f148e24192654f50da4fe92e2e96685d0",
+  "text": "No, the TalkSport article mentions Ratcliffe follows through with his vision to revolutionise the club and the Sporting News article discusses Manchester United's season continues to slip away [1, 3].",
+  "tokens_in": 4372,
+  "tokens_out": 40,
+  "seconds": 0.8285324573516846,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

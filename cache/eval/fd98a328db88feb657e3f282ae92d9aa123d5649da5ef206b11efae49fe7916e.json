@@ -1,0 +1,9 @@
+{
+  "key": "fd98a328db88feb657e3f282ae92d9aa123d5649da5ef206b11efae49fe7916e",
+  "text": "Yes, Johnny Cardoso has returned to action with Brazilian club Internacional, indicating a return to fitness, and has been included on the squad, while Tyler Adams remains sidelined with a frustrating long-term hamstring injury [1, 2].",
+  "tokens_in": 3929,
+  "tokens_out": 46,
+  "seconds": 1.0016629695892334,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

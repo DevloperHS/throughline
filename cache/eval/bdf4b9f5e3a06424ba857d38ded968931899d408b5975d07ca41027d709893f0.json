@@ -1,0 +1,9 @@
+{
+  "key": "bdf4b9f5e3a06424ba857d38ded968931899d408b5975d07ca41027d709893f0",
+  "text": "No, the articles from The Verge state that Bankman-Fried used customer funds for personal real estate, investments, and political contributions, while also noting that his trading firm Alameda Research purloined customer funds [2, 3].",
+  "tokens_in": 3641,
+  "tokens_out": 47,
+  "seconds": 1.3205878734588623,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

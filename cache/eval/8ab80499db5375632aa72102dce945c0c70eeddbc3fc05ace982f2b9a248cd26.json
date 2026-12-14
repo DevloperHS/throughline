@@ -1,0 +1,9 @@
+{
+  "key": "8ab80499db5375632aa72102dce945c0c70eeddbc3fc05ace982f2b9a248cd26",
+  "text": "Sam Bankman-Fried, he is the individual charged with seven counts of fraud and conspiracy [2, 6], he planned on having a board with experts [2], and he was the CEO making decisions involving a multi-billion-dollar deficiency of customer funds [6].",
+  "tokens_in": 3322,
+  "tokens_out": 56,
+  "seconds": 1.6266472339630127,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

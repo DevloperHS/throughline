@@ -1,0 +1,9 @@
+{
+  "key": "642be0abcc281c5e164faad321776a7b17a3e6660e4224a21c1c61e7ee74bfb0",
+  "text": "Sam Bankman-Fried, the former CEO of crypto exchange FTX is alleged to have built a thriving crypto exchange on lies and is accused by the prosecution of committing fraud for personal gain [1, 2, 6].",
+  "tokens_in": 4269,
+  "tokens_out": 45,
+  "seconds": 3.9161345958709717,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

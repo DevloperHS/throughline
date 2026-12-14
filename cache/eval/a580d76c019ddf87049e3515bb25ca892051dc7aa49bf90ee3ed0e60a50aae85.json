@@ -1,0 +1,9 @@
+{
+  "key": "a580d76c019ddf87049e3515bb25ca892051dc7aa49bf90ee3ed0e60a50aae85",
+  "text": "Yes, the company's management estimates that damage to its revenue will be reflected in the company's annual NOI and FFO within the forecast, and the Fortune article indicates that Egypt is wrestling with its worst economic outlook in decades as President Abdel-Fattah El-Sisi prepares for elections [5, 6].",
+  "tokens_in": 3705,
+  "tokens_out": 66,
+  "seconds": 1.5214757919311523,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

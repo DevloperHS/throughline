@@ -1,0 +1,9 @@
+{
+  "key": "d0e61ea0af6dac017f8516a1c4612d295f777614e326e845640fe29224d9b3ca",
+  "text": "Google, the tech giant paid $26.3 billion in 2021 to be the default search engine across platforms and is accused of anticompetitive behavior in a class action lawsuit citing new AI technologies like Google’s Search Generative Experience and Bard AI chatbot as worsening the problem [1, 3].",
+  "tokens_in": 3847,
+  "tokens_out": 66,
+  "seconds": 3.7532291412353516,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

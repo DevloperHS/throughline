@@ -1,0 +1,9 @@
+{
+  "key": "d24939d3c933426905df68a902f6b110f3dc7d8760a5ed707f180b26f29f7e7d",
+  "text": "Yes, The Age reports that Richelle Cranston has battled stage five chronic kidney disease while playing this season and that the Western Bulldogs are her third club after starting at Melbourne and having a stint with Geelong [1, 2].",
+  "tokens_in": 4277,
+  "tokens_out": 46,
+  "seconds": 1.3922810554504395,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

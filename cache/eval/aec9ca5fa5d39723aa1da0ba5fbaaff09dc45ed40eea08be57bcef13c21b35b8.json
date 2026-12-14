@@ -1,0 +1,9 @@
+{
+  "key": "aec9ca5fa5d39723aa1da0ba5fbaaff09dc45ed40eea08be57bcef13c21b35b8",
+  "text": "ChatGPT, it has 100 million weekly active users and the ability to complete and debug code, compose music and emulate a Linux environment [2, 3].",
+  "tokens_in": 3684,
+  "tokens_out": 34,
+  "seconds": 0.8403980731964111,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -3,8 +3,9 @@
 - Refuses any workspace except the read-only built-in one (E-01).
 - Bounded concurrency (default 2); the LLM client's token bucket still enforces the RPM limit.
 - Resumable: one row per (question, system) is appended to ``questions.csv`` as soon as it is
-  done; a rerun skips rows already there. A row with ``state=error`` is counted wrong and is
-  retried on the next run (the report uses the last row per question and system).
+  done; a rerun skips rows already there. A row with ``state=error`` is retried on the next run
+  (the report uses the last row per question and system). In the report an error row is wrong,
+  except a daily-quota LLMError, which is ``not_run`` (D-130).
 - A lock file next to the CSV stops two runs writing it at once.
 - ``--fresh`` ignores cache entries (``make eval-fresh``); ``--cache-root`` redirects the eval
   cache so a smoke run leaves ``cache/eval/`` untouched.

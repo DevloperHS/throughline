@@ -1,0 +1,9 @@
+{
+  "key": "70bb3f4b4facd4c532ee07ab9e0c12d2facca3341e489c6c0a661ab3d949a88a",
+  "text": "Google, the tech giant paid $26.3 billion in 2021 to be the default search engine and faces a class action antitrust suit from news publishers [1, 2, 3].",
+  "tokens_in": 3824,
+  "tokens_out": 43,
+  "seconds": 1.2570099830627441,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

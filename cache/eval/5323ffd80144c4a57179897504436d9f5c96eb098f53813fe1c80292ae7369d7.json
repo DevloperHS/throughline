@@ -1,0 +1,9 @@
+{
+  "key": "5323ffd80144c4a57179897504436d9f5c96eb098f53813fe1c80292ae7369d7",
+  "text": "No, the provided evidence does not contain information from a TechCrunch article regarding Sam Bankman-Fried committing fraud [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 18, 21, 22, 24, 28, 34, 37, 39, 42, 50].",
+  "tokens_in": 4305,
+  "tokens_out": 110,
+  "seconds": 12.157835006713867,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "dabdc0b22d73907d4fa9eaa20db2e061b01a89eaafb141dcf5389ae60040eb3c",
+  "text": "Sam Bankman-Fried, he is the founder of FTX who is on trial for seven counts of wire fraud and conspiracy and is accused of misappropriation of customer funds [2, 5, 6].",
+  "tokens_in": 3183,
+  "tokens_out": 42,
+  "seconds": 12.040236949920654,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

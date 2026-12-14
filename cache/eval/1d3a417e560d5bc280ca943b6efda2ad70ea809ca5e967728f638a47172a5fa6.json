@@ -1,0 +1,9 @@
+{
+  "key": "1d3a417e560d5bc280ca943b6efda2ad70ea809ca5e967728f638a47172a5fa6",
+  "text": "Yes, both articles state that new users can claim over $5,000 in bonuses from various sportsbooks [1, 2].",
+  "tokens_in": 4522,
+  "tokens_out": 29,
+  "seconds": 0.826458215713501,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

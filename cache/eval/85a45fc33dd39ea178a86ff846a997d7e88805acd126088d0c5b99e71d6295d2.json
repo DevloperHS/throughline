@@ -1,0 +1,9 @@
+{
+  "key": "85a45fc33dd39ea178a86ff846a997d7e88805acd126088d0c5b99e71d6295d2",
+  "text": "Sam Bankman-Fried, because the prosecution alleged he used Caroline Ellison as a front to access customer money and the jury will assess contrasting narratives of his circumstances [2, 4].",
+  "tokens_in": 2889,
+  "tokens_out": 37,
+  "seconds": 2.6464624404907227,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

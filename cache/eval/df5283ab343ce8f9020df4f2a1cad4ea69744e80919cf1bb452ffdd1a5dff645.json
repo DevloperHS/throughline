@@ -1,0 +1,9 @@
+{
+  "key": "df5283ab343ce8f9020df4f2a1cad4ea69744e80919cf1bb452ffdd1a5dff645",
+  "text": "Sam Bankman-Fried, the prosecution painted him as someone who knowingly committed fraud to achieve great wealth, power and influence, and he was repeatedly scolded by Judge Lewis Kaplan for not answering questions [1, 5].",
+  "tokens_in": 4258,
+  "tokens_out": 44,
+  "seconds": 1.811908483505249,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

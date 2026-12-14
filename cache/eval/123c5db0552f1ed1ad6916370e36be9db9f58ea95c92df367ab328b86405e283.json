@@ -1,0 +1,9 @@
+{
+  "key": "123c5db0552f1ed1ad6916370e36be9db9f58ea95c92df367ab328b86405e283",
+  "text": "Yes, Sporting News reported that new users can claim $5,000+ in bonuses from Caesars Sportsbook, BetMGM, Bet365, FanDuel, DraftKings, and BetRivers in both articles [1, 2].",
+  "tokens_in": 4667,
+  "tokens_out": 50,
+  "seconds": 0.7959327697753906,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

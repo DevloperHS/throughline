@@ -1,0 +1,9 @@
+{
+  "key": "ce3f9861436bf57a76bbeb00dbcb966a74de5ddc5ea06c348e2ea76544a06a36",
+  "text": "No, the portrayal of Google's business practices changed to include allegations that Google siphons off news publishers' content and ad revenue through anticompetitive means involving AI technologies like Search Generative Experience and Bard AI chatbot [6].",
+  "tokens_in": 3479,
+  "tokens_out": 48,
+  "seconds": 1.0889174938201904,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

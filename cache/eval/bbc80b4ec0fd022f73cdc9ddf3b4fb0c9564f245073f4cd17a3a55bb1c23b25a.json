@@ -1,0 +1,9 @@
+{
+  "key": "bbc80b4ec0fd022f73cdc9ddf3b4fb0c9564f245073f4cd17a3a55bb1c23b25a",
+  "text": "Chelsea, the club experienced a home defeat in the Premier League and had late checks made on the fitness of Reece James [1, 6].",
+  "tokens_in": 3195,
+  "tokens_out": 29,
+  "seconds": 4.6434009075164795,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

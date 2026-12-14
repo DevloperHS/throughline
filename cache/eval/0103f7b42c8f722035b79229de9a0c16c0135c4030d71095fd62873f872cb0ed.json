@@ -1,0 +1,9 @@
+{
+  "key": "0103f7b42c8f722035b79229de9a0c16c0135c4030d71095fd62873f872cb0ed",
+  "text": "Yes, the article from The Verge states that you need to make sure the Alexa app is always open and running in the background for the Echo Frames, while the TechCrunch article discusses the Explore with Alexa feature without specifying such a requirement [1, 6].",
+  "tokens_in": 3995,
+  "tokens_out": 52,
+  "seconds": 1.547494649887085,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "c4877b0dbccadf72cadf16b3c40ec1578759bc4fb9f20da58021e53f65ce9a7c",
+  "text": "Yes, the company's management estimates that the effect of the war will be reflected in the company's annual NOI and FFO within the forecast, and the Fortune article indicates that Egypt is wrestling with its worst economic outlook in decades as President Abdel-Fattah El-Sisi prepares for elections [1, 2].",
+  "tokens_in": 4121,
+  "tokens_out": 67,
+  "seconds": 0.7458400726318359,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

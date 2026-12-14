@@ -1,0 +1,9 @@
+{
+  "key": "4152f50da98488605d0ef14d4253958054ee8e918149c094b82078ccd0003aa2",
+  "text": "Sam Bankman-Fried, the founder of failed cryptocurrency exchange FTX, was repeatedly scolded by Judge Lewis Kaplan for not answering questions and is alleged by the prosecution to have committed fraud for personal gain [2, 3, 7].",
+  "tokens_in": 3300,
+  "tokens_out": 47,
+  "seconds": 3.022798776626587,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

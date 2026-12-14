@@ -1,0 +1,9 @@
+{
+  "key": "2bd1179d6ef78345466ef222d889ced36687788a968d61620ac710750132ac5f",
+  "text": "Yes, Bankman-Fried told people he wanted to make money to give it away, while The Verge reports he claimed he did not learn about the $8 billion liability until October 2022, and prosecutors allege he stole customer funds for personal gain [3, 4, 5].",
+  "tokens_in": 3421,
+  "tokens_out": 61,
+  "seconds": 1.2485260963439941,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

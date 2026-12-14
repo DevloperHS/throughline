@@ -1,0 +1,9 @@
+{
+  "key": "3d26452592f9bb202a11332807f70aff2988610d06080a5d404956953a8222a2",
+  "text": "No, JD Bertrand brought down Jones for a loss of four and giving the Fighting Irish the ball at their own 33, and the Sporting News reports on Cristian Romero do not contain the words possession change [2, 3, 5].",
+  "tokens_in": 4601,
+  "tokens_out": 50,
+  "seconds": 16.17134428024292,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

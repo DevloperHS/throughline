@@ -1,0 +1,9 @@
+{
+  "key": "37bef77327eeee146f1affb542477d5ab9da7906e3f6b61fb074e766eb358e36",
+  "text": "Yes, the Fortune article claims Bankman-Fried used Caroline Ellison as a front for misusing customer funds at Alameda Research, which aligns with the TechCrunch article's allegation that he committed fraud for personal gain [1, 6]. These claims do not contrast with The Verge article's portrayal of Sam Bankman-Fried, as it describes him as a defendant on trial for wire fraud and conspiracy [2, 4].",
+  "tokens_in": 4250,
+  "tokens_out": 87,
+  "seconds": 1.3982064723968506,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

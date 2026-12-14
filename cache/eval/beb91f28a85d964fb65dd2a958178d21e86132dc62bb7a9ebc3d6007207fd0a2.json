@@ -1,0 +1,9 @@
+{
+  "key": "beb91f28a85d964fb65dd2a958178d21e86132dc62bb7a9ebc3d6007207fd0a2",
+  "text": "No, the Fortune article states Denise George says she was fired for her dogged pursuit of Jeffrey Epstein's estate, while the Sporting News article discusses a yellow card for Reece James after an elbowing incident [1, 6].",
+  "tokens_in": 3246,
+  "tokens_out": 46,
+  "seconds": 1.103780746459961,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

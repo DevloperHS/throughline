@@ -1,0 +1,9 @@
+{
+  "key": "44fcd9035d2846ddbf1ef6cbed20108316ce8024eff46bd4a5de5c46b766e8bb",
+  "text": "No, the TechCrunch article stated that Google did not release the full model, Gemini Ultra, but only a lite version called Gemini Pro [1]. The other TechCrunch article accuses Google of anticompetitive behavior towards news publishers [3], and the article from The Age suggests a general willingness of people to accept foul play allegations against Google [5].",
+  "tokens_in": 4210,
+  "tokens_out": 71,
+  "seconds": 5.234601974487305,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

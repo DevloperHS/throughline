@@ -1,0 +1,9 @@
+{
+  "key": "0c21e80bab718df1745a4f0f1ffd056910a8c3f0ef4bdd0f361a0c5cfa4f895d",
+  "text": "Sam Altman, he has been the face of generative AI technology whose departure from OpenAI was shocking, was not the subject of an attempt to remove him by the co-founders of Anthropic, was not consistently candid in his communications with the board, and is planning to launch a new venture [1, 2, 3, 5].",
+  "tokens_in": 3519,
+  "tokens_out": 69,
+  "seconds": 1.5246596336364746,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

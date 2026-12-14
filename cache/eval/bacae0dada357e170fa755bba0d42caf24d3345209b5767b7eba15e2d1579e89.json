@@ -1,0 +1,9 @@
+{
+  "key": "bacae0dada357e170fa755bba0d42caf24d3345209b5767b7eba15e2d1579e89",
+  "text": "Google, because it faces accusations of anticompetitive behavior regarding news publishers' content and ad revenue, and also faces suspicions of manipulating search results to maximize ad revenue [1, 6].",
+  "tokens_in": 3604,
+  "tokens_out": 39,
+  "seconds": 0.9781951904296875,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

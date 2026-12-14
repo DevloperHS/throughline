@@ -1,0 +1,9 @@
+{
+  "key": "4db819662c9e73961a0b34c28f2a3f1993e8c7cf8c5e3d267dfa580670ac2527",
+  "text": "Yes, they refer to different versions of the Gemini project, as Google released a lite version called Gemini Pro while the more capable model, Gemini Ultra, is set to launch next year [1, 4].",
+  "tokens_in": 4438,
+  "tokens_out": 42,
+  "seconds": 3.483901023864746,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "e4815f07f75b1187d12553696985651b209ead3ae01da53686146cc034edfdf9",
+  "text": "No, both reports state that new customers are eligible to receive up to a $1,000 bonus bet if their first bet loses [1, 2].",
+  "tokens_in": 4658,
+  "tokens_out": 34,
+  "seconds": 13.080156326293945,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "c919009179454b5e184872dc39b33acabd1ed71d482752324f158284dc282ef4",
+  "text": "Yes, the Fortune article states that in the year since Altman catapulted ChatGPT to global fame, he has become Silicon Valley’s sought-after voice on artificial intelligence, while the TechCrunch article reports that the board concluded Altman wasn’t consistently candid in his communications with other board members [1, 4].",
+  "tokens_in": 4198,
+  "tokens_out": 63,
+  "seconds": 5.632812023162842,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

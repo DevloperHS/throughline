@@ -1,0 +1,9 @@
+{
+  "key": "dd311c159e17b8d389c242983b578a2b8de204a35fd711336781d844ed269346",
+  "text": "Google, the tech giant paid $26.3 billion in 2021 to be the default search engine [1]. Google is involved in an antitrust lawsuit where it will attempt to argue that it restrains competition within two separate markets, including the distribution of apps to Android users and the market for payment processing solutions for content inside Android apps [5]. A new class action lawsuit accuses Google of anticompetitive behavior on behalf of news publishers, arguing that Google is starving the free press by sharing publishers’ content on Google, losing them billions of dollars [2].",
+  "tokens_in": 3910,
+  "tokens_out": 116,
+  "seconds": 1.1042311191558838,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

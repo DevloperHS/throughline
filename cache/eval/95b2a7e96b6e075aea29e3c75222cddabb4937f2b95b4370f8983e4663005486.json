@@ -1,0 +1,9 @@
+{
+  "key": "95b2a7e96b6e075aea29e3c75222cddabb4937f2b95b4370f8983e4663005486",
+  "text": "Yes, the portrayal of Google's business practices expanded from a focus on search engine defaults and advertising to include allegations of misappropriating content and harming news publishers through AI technologies [1, 5].",
+  "tokens_in": 4152,
+  "tokens_out": 40,
+  "seconds": 4.114972352981567,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

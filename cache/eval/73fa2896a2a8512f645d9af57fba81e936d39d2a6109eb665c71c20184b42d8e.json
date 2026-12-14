@@ -1,0 +1,9 @@
+{
+  "key": "73fa2896a2a8512f645d9af57fba81e936d39d2a6109eb665c71c20184b42d8e",
+  "text": "No, the Polygon article describes the film as a nihilistic meditation on technology and human relationships that presages an advent of loneliness in a world growing more and more connected, and the TalkSport article does not discuss the nature of Paul Mitchell and Ralf Rangnick's relationship or whether their friendship has been maintained [1, 4].",
+  "tokens_in": 4281,
+  "tokens_out": 67,
+  "seconds": 2.404437303543091,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

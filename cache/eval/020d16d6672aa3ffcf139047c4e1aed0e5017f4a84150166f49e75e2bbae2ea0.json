@@ -1,0 +1,9 @@
+{
+  "key": "020d16d6672aa3ffcf139047c4e1aed0e5017f4a84150166f49e75e2bbae2ea0",
+  "text": "Google, it is the tech giant set to go to trial with Epic Games and is accused by news publishers in a class action antitrust suit of anticompetitive behavior [1, 2]. A federal jury decided that Google has an illegal monopoly over Android app distribution and in-app payment systems [3].",
+  "tokens_in": 4408,
+  "tokens_out": 62,
+  "seconds": 1.3196980953216553,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

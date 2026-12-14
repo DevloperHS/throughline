@@ -1,0 +1,9 @@
+{
+  "key": "d283e8dc4b8c9124562211b66a399631a58e498e3777afee7f17dc440f4ecc49",
+  "text": "No, the evidence does not describe a change in the portrayal of Google's impact on the industry, as both reports characterize Google's actions as anticompetitive [1, 2, 3, 4]. The TechCrunch articles on Gemini focus on its performance failures, while the antitrust reports detail how Google's search and AI products harm publishers and competition [2, 3, 5, 6].",
+  "tokens_in": 4290,
+  "tokens_out": 87,
+  "seconds": 3.8705923557281494,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

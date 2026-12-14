@@ -1,0 +1,9 @@
+{
+  "key": "40caa5af4fa3dbc85d50c2d6fb20dae950bd515c4c0a32339eea909beb78114b",
+  "text": "Yes, Sir Geoff Boycott stated the team were paying the price for poor preparation and shoddy team selection [1, 4], and the Zee Business article indicates that Steve Smith and Aaron Finch were the guiding forces for Australia in their 2015 World Cup semi-final match [2].",
+  "tokens_in": 4157,
+  "tokens_out": 61,
+  "seconds": 1.4123384952545166,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

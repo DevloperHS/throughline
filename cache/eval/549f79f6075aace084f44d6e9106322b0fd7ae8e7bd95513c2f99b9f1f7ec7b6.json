@@ -1,0 +1,9 @@
+{
+  "key": "549f79f6075aace084f44d6e9106322b0fd7ae8e7bd95513c2f99b9f1f7ec7b6",
+  "text": "Google, a company criticized for anticompetitive practices towards news publishers and for the underwhelming architecture of its Gemini AI, also ensures its search engine's dominance through deals and introduces new hardware at an annual event [1, 2, 3].",
+  "tokens_in": 3784,
+  "tokens_out": 51,
+  "seconds": 0.9330463409423828,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

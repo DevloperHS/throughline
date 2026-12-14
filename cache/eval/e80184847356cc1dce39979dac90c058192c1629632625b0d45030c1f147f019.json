@@ -1,0 +1,9 @@
+{
+  "key": "e80184847356cc1dce39979dac90c058192c1629632625b0d45030c1f147f019",
+  "text": "Amazon, the company is known for its Kindle lineup and provides a platform described by sellers as a life-changing opportunity [1, 2, 3].",
+  "tokens_in": 4448,
+  "tokens_out": 32,
+  "seconds": 1.0754616260528564,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

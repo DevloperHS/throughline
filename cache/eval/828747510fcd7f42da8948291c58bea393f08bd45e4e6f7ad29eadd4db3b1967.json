@@ -1,0 +1,9 @@
+{
+  "key": "828747510fcd7f42da8948291c58bea393f08bd45e4e6f7ad29eadd4db3b1967",
+  "text": "Yes, the U.S. presidential election could herald a seismic change in the attitude toward and support for Kyiv [4], and any illusion of the success of globalization, or of the twenty-first century representing a break from the brutal twentieth century, was stripped away with Russia’s most recent invasion of Ukraine [2].",
+  "tokens_in": 4503,
+  "tokens_out": 65,
+  "seconds": 1.2242727279663086,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

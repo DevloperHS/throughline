@@ -1,0 +1,9 @@
+{
+  "key": "dfa68c92897836db213885617dacfcf4b9568e38e4a704def4c838f49c504eb7",
+  "text": "Google, because it argues that if all phones and app stores are considered the relevant market, it does not have a monopoly [3]. Google is also criticized for harming news publishers' revenue through anticompetitive practices and for not planning additional measures on its video platform [6]. Insufficient information.",
+  "tokens_in": 3097,
+  "tokens_out": 60,
+  "seconds": 3.2992098331451416,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

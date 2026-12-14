@@ -1,0 +1,9 @@
+{
+  "key": "5de8d2656715aae15beacfdc40acbfcbcf2fcf0ea0404e9e48df8e883dd4d681",
+  "text": "Google, the complaint argues that Google siphons off news publishers’ content and ad revenue [1]. Megan Grey maintains that Google manipulates Search to maximise ad revenue [2].",
+  "tokens_in": 3824,
+  "tokens_out": 36,
+  "seconds": 1.3471119403839111,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

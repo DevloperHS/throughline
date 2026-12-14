@@ -1,0 +1,9 @@
+{
+  "key": "4476604bbd10c547733f3ddfaefbee6f4a67cea7b66cc51eed66f40d88f316c7",
+  "text": "Google, the company spent $26.3 billion in 2021 to be the default search engine across platforms and is facing a class action lawsuit regarding its generative AI technologies and anticompetitive practices affecting news publishers [1, 2, 3].",
+  "tokens_in": 3643,
+  "tokens_out": 55,
+  "seconds": 2.2167389392852783,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

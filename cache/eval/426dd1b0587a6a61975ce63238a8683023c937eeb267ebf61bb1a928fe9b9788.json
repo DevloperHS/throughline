@@ -1,0 +1,9 @@
+{
+  "key": "426dd1b0587a6a61975ce63238a8683023c937eeb267ebf61bb1a928fe9b9788",
+  "text": "Apple, defended in court by Eddy Cue as the only viable option for search engine services, holds an annual hardware event showcasing new developments [1]. Apple is also accused of harming news publishers' revenue through anticompetitive practices [2, 5].",
+  "tokens_in": 3437,
+  "tokens_out": 51,
+  "seconds": 8.364209413528442,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

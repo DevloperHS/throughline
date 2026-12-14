@@ -1,0 +1,9 @@
+{
+  "key": "fd6652f88599bfb39c1cca7701f70133eaa1fe1a6d6e0873ee6f0dca04f3cfcd",
+  "text": "Insufficient information.",
+  "tokens_in": 2607,
+  "tokens_out": 3,
+  "seconds": 0.8388214111328125,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

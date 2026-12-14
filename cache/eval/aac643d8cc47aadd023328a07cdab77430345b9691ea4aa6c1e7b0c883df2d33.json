@@ -1,0 +1,9 @@
+{
+  "key": "aac643d8cc47aadd023328a07cdab77430345b9691ea4aa6c1e7b0c883df2d33",
+  "text": "Google, the company claims its Gemini model meets or exceeds the performance of OpenAI's GPT-4 and is the subject of a class action antitrust lawsuit regarding its business practices and impact on news publishers' revenues [3, 6].",
+  "tokens_in": 4246,
+  "tokens_out": 47,
+  "seconds": 1.0829439163208008,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "2c14125972835e2a2b024d97d8c2841aaa5ecb86066c93e0f1fa98d264cb2cdb",
+  "text": "No, both reports describe Google as facing accusations of anticompetitive behavior in violation of U.S. antitrust law [1, 3].",
+  "tokens_in": 3124,
+  "tokens_out": 30,
+  "seconds": 2.307730197906494,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

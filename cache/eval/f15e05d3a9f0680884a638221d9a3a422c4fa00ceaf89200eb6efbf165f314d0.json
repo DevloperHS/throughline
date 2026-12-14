@@ -1,0 +1,9 @@
+{
+  "key": "f15e05d3a9f0680884a638221d9a3a422c4fa00ceaf89200eb6efbf165f314d0",
+  "text": "Sam Bankman-Fried, the individual is on trial for fraud and conspiracy charges, and allegations include permitting withdrawals from a trading account as long as they did not exceed the platform's total trading revenue [3, 4, 6].",
+  "tokens_in": 4319,
+  "tokens_out": 49,
+  "seconds": 0.7459697723388672,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

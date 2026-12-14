@@ -1,0 +1,9 @@
+{
+  "key": "4540a014900d447232eb6b05c7426fb6e39007ec687a8914d63c745d17ac5cb2",
+  "text": "Sam Bankman-Fried, the prosecution painted him as someone who knowingly committed fraud to achieve great wealth, power and influence [5]. The defense depicted Sam and his colleagues as in over their heads as FTX collapsed around them, while managing the credit risk of their customers and building out its systems [2]. Caroline Ellison claimed she took $14 billion from customers to repay debts to lenders under the instruction of SBF [2].",
+  "tokens_in": 4473,
+  "tokens_out": 86,
+  "seconds": 1.4081566333770752,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

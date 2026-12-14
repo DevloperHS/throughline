@@ -1,0 +1,9 @@
+{
+  "key": "c21ffbef89f42085110e1f49f6782b0d8e3452a7140c651b53519a591635ea04",
+  "text": "Taylor Swift, because she has stated that she does not have the time or bandwidth to get pressed about paparazzi and has the Eras Tour booked through next year [2, 3].",
+  "tokens_in": 4367,
+  "tokens_out": 36,
+  "seconds": 0.7524740695953369,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

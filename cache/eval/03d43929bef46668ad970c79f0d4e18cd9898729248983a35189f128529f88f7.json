@@ -1,0 +1,9 @@
+{
+  "key": "03d43929bef46668ad970c79f0d4e18cd9898729248983a35189f128529f88f7",
+  "text": "No, the caution and academic reserve that the previous board exerted gives way to an unseemly lust for markets and customers [1].",
+  "tokens_in": 3591,
+  "tokens_out": 27,
+  "seconds": 25.558706521987915,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

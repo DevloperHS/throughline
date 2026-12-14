@@ -1,0 +1,9 @@
+{
+  "key": "0315b9cd08546c0594b72ff2146d49cc68dd88fc35995ab232ca37b64d2f7b5e",
+  "text": "Sony WF-1000XM5 earbuds, the discount on these earbuds was reported as the first discount seen for the top pick in the wireless earbuds buying guide [5].",
+  "tokens_in": 4118,
+  "tokens_out": 36,
+  "seconds": 2.0064616203308105,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,36 @@
+# 32 of 200 questions were not run by at least one system.
+# The pinned model's free daily quota (500 requests a day) ran out; rerun `make eval`
+# on a fresh quota day to fill them in (finished questions replay from the cache).
+# id<TAB>type<TAB>systems that did not run it
+q2076	comparison_query	graph
+q2143	comparison_query	graph,vector
+q2155	temporal_query	graph,vector
+q2170	comparison_query	graph,vector
+q2180	comparison_query	graph,vector
+q2190	inference_query	graph,vector
+q2261	comparison_query	graph,vector
+q2272	temporal_query	graph,vector
+q2276	comparison_query	graph,vector
+q2285	inference_query	graph,vector
+q2291	temporal_query	graph,vector
+q2294	temporal_query	graph,vector
+q2311	comparison_query	graph,vector
+q2312	inference_query	graph,vector
+q2316	inference_query	graph,vector
+q2328	inference_query	graph,vector
+q2334	inference_query	graph,vector
+q2336	inference_query	graph,vector
+q2349	inference_query	graph,vector
+q2352	temporal_query	graph,vector
+q2379	temporal_query	graph,vector
+q2388	comparison_query	graph,vector
+q2407	comparison_query	graph,vector
+q2408	comparison_query	graph,vector
+q2453	null_query	graph,vector
+q2489	temporal_query	graph,vector
+q2506	temporal_query	graph,vector
+q2513	comparison_query	graph,vector
+q2527	null_query	graph,vector
+q2530	inference_query	graph,vector
+q2536	comparison_query	graph,vector
+q2537	temporal_query	graph,vector

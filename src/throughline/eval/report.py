@@ -5,6 +5,11 @@ percentiles (linear interpolation between ranks) use only rows that made at leas
 provider call; replayed cache hits are reported separately. Cost: mean tokens per question, spend
 $0.00 (free tier), and a list-price equivalent only when ``config/eval.toml`` or
 ``config/answer.toml`` holds a price for the model, else ``n/a``.
+
+Incomplete runs (D-130): a row whose error is the daily-quota LLMError means the question was never
+answered, so it is ``not_run`` and left out of every accuracy figure (it is not "wrong"). Any other
+error stays wrong. A paired view over the questions both systems finished carries an exact
+two-sided McNemar test (D-131).
 """
 
 from __future__ import annotations
@@ -13,6 +18,7 @@ import csv
 import json
 import math
 import statistics
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from datetime import date
 from pathlib import Path
@@ -26,9 +32,11 @@ from throughline.eval.sample import dataset_sha256
 from throughline.ingest.corpus import Query
 
 Z95 = 1.959964
+QUOTA_ERROR_PREFIX = "LLMError: daily quota exhausted"
+NOT_RUN_FILE = "not_run.txt"
 SLICES = ("overall", *QUESTION_TYPES)
 SUMMARY_COLUMNS = [
-    "system", "slice", "n", "correct", "accuracy", "wilson_lo", "wilson_hi", "errors",
+    "system", "slice", "n", "correct", "accuracy", "wilson_lo", "wilson_hi", "errors", "not_run",
     "abstain_rate", "abstain_precision", "tokens_in_mean", "tokens_out_mean",
     "evidence_hit_rate", "uncached_n", "wall_p50", "wall_p95", "llm_p50", "llm_p95",
     "cached_n", "cached_wall_p50",
@@ -41,6 +49,8 @@ Notes on what this does and does not show:
   2,556 questions. The 30-question dev draw is the only data used for tuning; nothing was tuned
   on the sample after its first full run.
 - Per-type results are reported as they are, including the types where the graph loses.
+- Questions the pinned model had no quota left to answer are `not_run`, listed in `not_run.txt`
+  and left out of accuracy; they are not counted as wrong and no other model filled them in.
 - "Beats vector RAG" is claimed only if the graph wins overall on the full set. A sample result
   is an estimate with the interval shown, not that claim.
 - Scoring is automatic (see `eval/scoring.py`): a few gold answers are comparison words
@@ -71,6 +81,59 @@ def percentile(values: Sequence[float], q: float) -> float | None:
     return s[lo] + (s[hi] - s[lo]) * (rank - lo)
 
 
+def is_not_run(row: Mapping[str, str]) -> bool:
+    """The question was never answered because the pinned model's daily quota ran out (D-130)."""
+    return row["state"] == "error" and row["error"].startswith(QUOTA_ERROR_PREFIX)
+
+
+def mcnemar_exact(graph_only: int, vector_only: int) -> float:
+    """Exact two-sided McNemar p-value: binomial(b + c, 1/2) on the discordant pairs.
+
+    p = min(1, 2 * P(X <= min(b, c))); 1.0 when there are no discordant pairs. Integer
+    arithmetic only (no scipy).
+    """
+    n = graph_only + vector_only
+    if n == 0:
+        return 1.0
+    k = min(graph_only, vector_only)
+    tail = sum(math.comb(n, i) for i in range(k + 1))
+    return min(1.0, 2 * tail / 2**n)
+
+
+def paired_view(rows: Sequence[Mapping[str, str]], slice_name: str = "overall") -> dict[str, Any]:
+    """Graph against vector on the questions BOTH systems completed (not ``not_run``)."""
+    by: dict[str, dict[str, Mapping[str, str]]] = {}
+    for r in rows:
+        if r["system"] in ("graph", "vector") and not is_not_run(r):
+            if slice_name == "overall" or r["type"] == slice_name:
+                by.setdefault(r["id"], {})[r["system"]] = r
+    pairs = [d for d in by.values() if "graph" in d and "vector" in d]
+    g = [int(d["graph"]["correct"]) for d in pairs]
+    v = [int(d["vector"]["correct"]) for d in pairs]
+    both = sum(1 for a, b in zip(g, v, strict=True) if a and b)
+    g_only = sum(1 for a, b in zip(g, v, strict=True) if a and not b)
+    v_only = sum(1 for a, b in zip(g, v, strict=True) if b and not a)
+    return {
+        "slice": slice_name,
+        "n_paired": len(pairs),
+        "graph_correct": sum(g),
+        "vector_correct": sum(v),
+        "both": both,
+        "graph_only": g_only,
+        "vector_only": v_only,
+        "neither": len(pairs) - both - g_only - v_only,
+        "p_value": mcnemar_exact(g_only, v_only),
+    }
+
+
+def paired_ids(rows: Sequence[Mapping[str, str]]) -> set[str]:
+    done: dict[str, set[str]] = {}
+    for r in rows:
+        if not is_not_run(r):
+            done.setdefault(r["id"], set()).add(r["system"])
+    return {i for i, s in done.items() if {"graph", "vector"} <= s}
+
+
 def is_uncached(row: Mapping[str, str]) -> bool:
     """A row whose answer cost at least one real provider call (latency counts only these)."""
     return int(row["calls"]) > 0 and not int(row["cache_hit"])
@@ -91,6 +154,8 @@ def summarise(rows: Sequence[Mapping[str, str]], system: str, slice_name: str) -
     pool = [r for r in rows if r["system"] == system]
     if slice_name != "overall":
         pool = [r for r in pool if r["type"] == slice_name]
+    not_run = sum(is_not_run(r) for r in pool)
+    pool = [r for r in pool if not is_not_run(r)]  # accuracy and cost are over RUN questions only
     n = len(pool)
     correct = sum(int(r["correct"]) for r in pool)
     lo, hi = wilson(correct, n)
@@ -104,6 +169,7 @@ def summarise(rows: Sequence[Mapping[str, str]], system: str, slice_name: str) -
         "system": system,
         "slice": slice_name,
         "n": n,
+        "not_run": not_run,
         "correct": correct,
         "accuracy": _round(correct / n if n else None),
         "wilson_lo": _round(lo if n else None),
@@ -218,20 +284,27 @@ def render_markdown(
         f"{s['vector_embed_model']}",
         f"- Seed {s['seed']}; sample {s['sample_size']} (dev draw {s['dev_size']}); dataset "
         f"sha256 {s['dataset_sha256'][:16]}...",
+        f"- Coverage: {coverage_line(s)}",
         "",
-        "## Accuracy",
+        "## Accuracy (run questions only)",
         "",
-        "| System | Slice | Correct / n | Accuracy | 95% Wilson | Abstain rate | Errors |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "Accuracy is correct over the questions the system actually answered; `not_run` questions "
+        "(quota ran out) are not counted as wrong. `Errors` are real, non-quota failures, which "
+        "count as wrong.",
+        "",
+        "| System | Slice | Correct / run | Accuracy | 95% Wilson | Not run "
+        "| Abstain rate | Errors |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in summaries:
-        if not r["n"]:
+        if not r["n"] and not r["not_run"]:
             continue
         out.append(
             f"| {r['system']} | {r['slice']} | {r['correct']} / {r['n']} | {_pct(r['accuracy'])} "
-            f"| {_pct(r['wilson_lo'])} to {_pct(r['wilson_hi'])} | {_pct(r['abstain_rate'])} "
-            f"| {r['errors']} |"
+            f"| {_pct(r['wilson_lo'])} to {_pct(r['wilson_hi'])} | {r['not_run']} "
+            f"| {_pct(r['abstain_rate'])} | {r['errors']} |"
         )
+    out += paired_markdown(rows, settings)
     out += ["", "## Null slice and evidence", ""]
     out += [
         "| System | Null abstained | Abstain precision | Evidence-hit rate |",
@@ -281,12 +354,89 @@ def render_markdown(
     return "\n".join(out)
 
 
+def coverage_line(settings: Mapping[str, Any]) -> str:
+    total, paired = settings["questions"], settings.get("paired_n", settings["questions"])
+    text = f"{paired} of {total} questions completed by both systems"
+    if paired < total:
+        text += (
+            f"; {total - paired} not run because the pinned model's free daily quota ran out; "
+            f"the unfinished questions are listed in data/results/{NOT_RUN_FILE}"
+        )
+    return text + "."
+
+
+def paired_markdown(rows: Sequence[Mapping[str, str]], settings: Mapping[str, Any]) -> list[str]:
+    systems = {r["system"] for r in rows}
+    if not {"graph", "vector"} <= systems:
+        return []
+    views = [paired_view(rows, sl) for sl in SLICES]
+    out = [
+        "",
+        "## Paired view (questions both systems completed)",
+        "",
+        "The same questions for both systems. `Graph only` and `Vector only` are the discordant "
+        "pairs; the p-value is an exact two-sided McNemar (binomial) test on them. Per-type rows "
+        "are not corrected for testing four slices.",
+        "",
+        "| Slice | Paired n | Graph correct | Vector correct | Both right | Graph only "
+        "| Vector only | Neither | McNemar p |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for v in views:
+        if v["n_paired"]:
+            out.append(
+                f"| {v['slice']} | {v['n_paired']} | {v['graph_correct']} | {v['vector_correct']} "
+                f"| {v['both']} | {v['graph_only']} | {v['vector_only']} | {v['neither']} "
+                f"| {v['p_value']:.4f} |"
+            )
+    counts_all, counts_pair = settings.get("type_counts", {}), settings.get("type_counts_paired")
+    if counts_all and counts_pair:
+        out += [
+            "",
+            "## Is the completed subset representative?",
+            "",
+            "| Type | In the 200 sample | Completed by both | Share of sample "
+            "| Share of completed |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+        tot_a, tot_p = sum(counts_all.values()), sum(counts_pair.values())
+        for t in QUESTION_TYPES:
+            a, p = counts_all.get(t, 0), counts_pair.get(t, 0)
+            out.append(
+                f"| {t} | {a} | {p} | {a / tot_a * 100:.1f}% "
+                f"| {(p / tot_p * 100) if tot_p else 0:.1f}% |"
+            )
+        gap = max(
+            abs(counts_all.get(t, 0) / tot_a - counts_pair.get(t, 0) / tot_p) * 100
+            for t in QUESTION_TYPES
+        )
+        out += [
+            "",
+            f"The completed questions keep the sample's type mix: the largest share difference is "
+            f"{gap:.1f} percentage points. The unfinished ones were simply the last in the run "
+            f"order when the quota ended, so the completed subset is a reasonable stand-in for the "
+            f"sample, but it is not the sample.",
+        ]
+    return out
+
+
 def claim_line(summaries: Sequence[Mapping[str, Any]], settings: Mapping[str, Any]) -> str:
     ov = {r["system"]: r for r in summaries if r["slice"] == "overall" and r["n"]}
     if "graph" not in ov or "vector" not in ov:
         return "Claim: not evaluated (both systems are needed)."
     g, v = ov["graph"], ov["vector"]
     if settings["mode"] != "full":
+        pv = settings.get("paired_overall")
+        if pv and pv["n_paired"]:
+            verdict = "is" if pv["p_value"] < 0.05 else "is not"
+            return (
+                f"Claim: none. This is the {settings['mode']} run, not the full set. On the "
+                f"{pv['n_paired']} questions both systems completed, graph "
+                f"{pv['graph_correct']}/{pv['n_paired']} vs vector "
+                f"{pv['vector_correct']}/{pv['n_paired']}; the difference {verdict} statistically "
+                f"significant at the 5% level (exact McNemar p={pv['p_value']:.3f}, "
+                f"{pv['graph_only']} graph-only vs {pv['vector_only']} vector-only)."
+            )
         return (
             f"Claim: none. This is the {settings['mode']} run, not the full set: graph "
             f"{_pct(g['accuracy'])} vs vector {_pct(v['accuracy'])} is an estimate only."
@@ -300,6 +450,45 @@ def claim_line(summaries: Sequence[Mapping[str, Any]], settings: Mapping[str, An
         f"Claim: none. On the full set the graph does not win overall "
         f"({_pct(g['accuracy'])} vs vector {_pct(v['accuracy'])})."
     )
+
+
+def coverage(
+    rows: Sequence[Mapping[str, str]], wanted: set[str] | None, systems: Sequence[str]
+) -> dict[str, Any]:
+    ids = wanted if wanted is not None else {r["id"] for r in rows}
+    paired = paired_ids(rows) & ids
+    type_of = {r["id"]: r["type"] for r in rows}
+    return {
+        "paired_n": len(paired),
+        "not_run": {
+            sysname: sum(is_not_run(r) for r in rows if r["system"] == sysname)
+            for sysname in systems
+        },
+        "type_counts": dict(Counter(type_of[i] for i in ids if i in type_of)),
+        "type_counts_paired": dict(Counter(type_of[i] for i in paired)),
+        "paired_overall": paired_view(rows),
+    }
+
+
+def not_run_text(
+    rows: Sequence[Mapping[str, str]], wanted: set[str] | None, systems: Sequence[str], total: int
+) -> str:
+    """One line per unfinished question: id, type, systems that did not run it (sorted by id)."""
+    ids = wanted if wanted is not None else {r["id"] for r in rows}
+    type_of = {r["id"]: r["type"] for r in rows}
+    ran = {(r["id"], r["system"]) for r in rows if not is_not_run(r)}
+    lines = []
+    for qid in sorted(ids):
+        missing = [s for s in systems if (qid, s) not in ran]
+        if missing:
+            lines.append(f"{qid}\t{type_of.get(qid, '')}\t{','.join(missing)}")
+    head = [
+        f"# {len(lines)} of {total} questions were not run by at least one system.",
+        "# The pinned model's free daily quota (500 requests a day) ran out; rerun `make eval`",
+        "# on a fresh quota day to fill them in (finished questions replay from the cache).",
+        "# id<TAB>type<TAB>systems that did not run it",
+    ]
+    return "\n".join([*head, *lines]) + "\n"
 
 
 def generate(
@@ -319,8 +508,13 @@ def generate(
     rows = [r for (qid, _), r in latest.items() if wanted is None or qid in wanted]
     systems = sorted({r["system"] for r in rows}, key=lambda s: (s != "graph", s))
     summaries = [summarise(rows, sysname, sl) for sysname in systems for sl in SLICES]
-    settings = settings_dict(cfg, mode, len(wanted) if wanted is not None else len(rows), rows)
+    n_questions = len(wanted) if wanted is not None else len({r["id"] for r in rows})
+    settings = settings_dict(cfg, mode, n_questions, rows)
+    settings.update(coverage(rows, wanted, systems))
     md = render_markdown(settings, summaries, rows, systems, cfg)
+    (out / NOT_RUN_FILE).write_text(
+        not_run_text(rows, wanted, systems, settings["questions"]), encoding="utf-8"
+    )
     with (out / "summary.csv").open("w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=SUMMARY_COLUMNS)
         writer.writeheader()

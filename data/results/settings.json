@@ -1,0 +1,52 @@
+{
+  "answerable_gate": false,
+  "chunk_overlap_tokens": 64,
+  "chunk_tokens": 512,
+  "context_budget_tokens": 4000,
+  "dataset_sha256": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff",
+  "date": "2026-12-15",
+  "dev_size": 30,
+  "graph_depth": 3,
+  "graph_k_seeds": 20,
+  "graph_rerank": "lexical",
+  "graph_retrieval_budget_tokens": 6000,
+  "max_output_tokens": 120,
+  "mode": "sample",
+  "model": "gemini-3.1-flash-lite",
+  "not_run": {
+    "graph": 32,
+    "vector": 31
+  },
+  "paired_n": 168,
+  "paired_overall": {
+    "both": 65,
+    "graph_correct": 90,
+    "graph_only": 25,
+    "n_paired": 168,
+    "neither": 63,
+    "p_value": 0.1538599441628321,
+    "slice": "overall",
+    "vector_correct": 80,
+    "vector_only": 15
+  },
+  "pinned_model": "gemini-3.1-flash-lite",
+  "prompt": "answer.v1 sha256:8f6b2e99149271df",
+  "questions": 200,
+  "sample_size": 200,
+  "seed": 20261215,
+  "temperature": 0.0,
+  "type_counts": {
+    "comparison_query": 67,
+    "inference_query": 64,
+    "null_query": 23,
+    "temporal_query": 46
+  },
+  "type_counts_paired": {
+    "comparison_query": 55,
+    "inference_query": 55,
+    "null_query": 21,
+    "temporal_query": 37
+  },
+  "vector_embed_model": "BAAI/bge-small-en-v1.5",
+  "vector_k": 7
+}

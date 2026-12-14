@@ -1,0 +1,9 @@
+{
+  "key": "6cb172476e22acd7b45fbc1f3552a0ed365ffa59e3891a63e6722d9e06408704",
+  "text": "Sam Altman, a Silicon Valley wunderkind seen as such since his early 20s, was pushed out as CEO of OpenAI after the board found he was not consistently candid in his communications [2, 3].",
+  "tokens_in": 3570,
+  "tokens_out": 44,
+  "seconds": 1.537193775177002,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

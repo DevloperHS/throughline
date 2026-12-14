@@ -1,0 +1,9 @@
+{
+  "key": "9992116aa1a721f1d3cc0d4af0fb3b5b8064bab2de3090b48b642715d54fac67",
+  "text": "Google, the tech giant paid $26.3 billion in 2021 to be the default search engine and is accused of anticompetitive behavior that siphons off news publishers’ content and ad revenue [1, 3].",
+  "tokens_in": 3821,
+  "tokens_out": 51,
+  "seconds": 23.306827068328857,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

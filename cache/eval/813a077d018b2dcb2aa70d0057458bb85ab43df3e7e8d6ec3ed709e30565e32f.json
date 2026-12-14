@@ -1,0 +1,9 @@
+{
+  "key": "813a077d018b2dcb2aa70d0057458bb85ab43df3e7e8d6ec3ed709e30565e32f",
+  "text": "Amazon, the FTC’s complaint is a lawsuit and sellers wrote selling on Amazon is a life-changing opportunity [2, 3]. Amazon introduced invite-only deals to help make it easier for Prime members to access deals [1].",
+  "tokens_in": 4352,
+  "tokens_out": 48,
+  "seconds": 1.490992546081543,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

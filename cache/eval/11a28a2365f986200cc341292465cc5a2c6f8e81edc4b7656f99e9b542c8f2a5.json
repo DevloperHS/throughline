@@ -1,0 +1,9 @@
+{
+  "key": "11a28a2365f986200cc341292465cc5a2c6f8e81edc4b7656f99e9b542c8f2a5",
+  "text": "Sam Bankman-Fried, the founder of failed cryptocurrency exchange FTX, is accused of building the company's success on falsehoods and facing allegations of committing fraud for personal gain, power, and influence [2]. He was once considered the wealthiest individual under 30 [2]. He expressed intentions to form an expert board for the company, despite a preference against investor directors [2].",
+  "tokens_in": 3618,
+  "tokens_out": 78,
+  "seconds": 0.8322906494140625,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

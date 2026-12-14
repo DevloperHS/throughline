@@ -1,0 +1,9 @@
+{
+  "key": "03a2754b6c96358cab2bd0b58d2f8fe1d6499a546db6605fe5dd22baa1005a59",
+  "text": "Google, because it has been involved in antitrust actions regarding default search engine positions and news publishers' revenues, and it has invested in new hardware developments during an annual event [1, 2, 5].",
+  "tokens_in": 3614,
+  "tokens_out": 42,
+  "seconds": 1.0115141868591309,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

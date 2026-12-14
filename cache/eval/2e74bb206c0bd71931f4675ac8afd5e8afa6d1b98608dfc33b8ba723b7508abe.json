@@ -1,0 +1,9 @@
+{
+  "key": "2e74bb206c0bd71931f4675ac8afd5e8afa6d1b98608dfc33b8ba723b7508abe",
+  "text": "Sam Bankman-Fried, he persuaded Adam Yedidia to join him at Alameda and FTX and is accused of stealing billions of dollars from customers [1, 2].",
+  "tokens_in": 4265,
+  "tokens_out": 34,
+  "seconds": 1.363257884979248,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

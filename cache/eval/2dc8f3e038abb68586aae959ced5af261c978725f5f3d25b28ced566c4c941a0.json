@@ -1,0 +1,9 @@
+{
+  "key": "2dc8f3e038abb68586aae959ced5af261c978725f5f3d25b28ced566c4c941a0",
+  "text": "Sam Bankman-Fried, the former CEO of FTX oversaw a supposedly thriving crypto exchange that was built on lies [2]. The prosecution alleged that Bankman-Fried stole customer funds to facilitate his jet-setting lifestyle, donate millions to political candidates, and finance risky bets [2].",
+  "tokens_in": 4453,
+  "tokens_out": 57,
+  "seconds": 1.7533433437347412,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

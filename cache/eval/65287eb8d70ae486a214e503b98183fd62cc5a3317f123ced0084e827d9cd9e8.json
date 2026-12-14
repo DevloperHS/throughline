@@ -1,0 +1,9 @@
+{
+  "key": "65287eb8d70ae486a214e503b98183fd62cc5a3317f123ced0084e827d9cd9e8",
+  "text": "No, previous work showed that adding salts to hydrogels upped how much water they could absorb, and the hydrogel used in aqueous zinc iodine batteries has functional groups that make it both zincophilic and iodophilic [1, 5].",
+  "tokens_in": 3818,
+  "tokens_out": 47,
+  "seconds": 0.8135535717010498,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

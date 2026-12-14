@@ -1,0 +1,9 @@
+{
+  "key": "f6986dde8128d453aceff930fa32dac0a10c131d0fc7bc856adaf2cb80b5e090",
+  "text": "Yes, Abdool Karim said we need to continue our investments to find a vaccine, to find a cure [2]. Business Line states that by engineering bNAbs, HIV cure may be on the horizon [1]. Insufficient information.",
+  "tokens_in": 4476,
+  "tokens_out": 48,
+  "seconds": 1.0665922164916992,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "cfa9ab5e8f01aa773e85c3b36298b4a9d91de397fc75ca7339309deb183a4f17",
+  "text": "Sam Bankman-Fried, he persuaded Adam Yedidia to join him at Alameda and FTX, directed Caroline Ellison to use customer funds to repay debts, and is alleged by the prosecution to have committed fraud for personal gain [2, 3, 5].",
+  "tokens_in": 4262,
+  "tokens_out": 52,
+  "seconds": 1.1105568408966064,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

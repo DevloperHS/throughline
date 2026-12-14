@@ -1,0 +1,9 @@
+{
+  "key": "0235144a8eb991010c706314b444ec4cebe28b1c31aa44a778e1db5d0ee3f237",
+  "text": "Sam Altman, his departure is considered shocking as he has been the face of generative AI technology and is the subject of a prevailing theory suggesting he was not consistently candid in his communications with the board [3, 5].",
+  "tokens_in": 3614,
+  "tokens_out": 44,
+  "seconds": 6.394052267074585,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "d815a2f6e88f7799d1c4548ce59bb3d8142df2342d63146dcc737dd2317c0c56",
+  "text": "Yes, Eddy Cue stated that there was no valid alternative to Google at the time and that there still is not one [4]. Insufficient information.",
+  "tokens_in": 3439,
+  "tokens_out": 30,
+  "seconds": 1.8215816020965576,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

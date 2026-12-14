@@ -1,0 +1,9 @@
+{
+  "key": "45ae6759931e165320e265d89f3c4e204184bd2921b221a4010b227e9469f5b8",
+  "text": "Chelsea, because the club is expanding its profile and reach in the U.S. under American Todd Boehly’s co-ownership, has a player named Reece James who may undergo a late fitness check, and experienced a Champions League defeat at Lens [1, 2, 3].",
+  "tokens_in": 4521,
+  "tokens_out": 59,
+  "seconds": 2.392580986022949,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

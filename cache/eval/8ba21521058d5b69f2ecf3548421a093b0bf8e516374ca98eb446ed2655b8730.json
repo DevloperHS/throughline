@@ -1,0 +1,9 @@
+{
+  "key": "8ba21521058d5b69f2ecf3548421a093b0bf8e516374ca98eb446ed2655b8730",
+  "text": "Sam Altman, the individual associated with the rise of generative AI technology, was fired from OpenAI after the board concluded he was not consistently candid in his communications [2, 3, 4, 5]. His departure was considered shocking, and he has stated he will have more to say about what is next later [3, 4, 5]. There was no attempt to remove him by the co-founders of Anthropic [1].",
+  "tokens_in": 3651,
+  "tokens_out": 90,
+  "seconds": 1.2195806503295898,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

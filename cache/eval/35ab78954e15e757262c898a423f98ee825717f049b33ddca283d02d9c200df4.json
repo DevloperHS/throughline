@@ -1,0 +1,9 @@
+{
+  "key": "35ab78954e15e757262c898a423f98ee825717f049b33ddca283d02d9c200df4",
+  "text": "The Independent - Life and Style, Will Smith has spoken out about his “tumultuous” relationship with his wife, Jada Pinkett Smith [2].",
+  "tokens_in": 4092,
+  "tokens_out": 32,
+  "seconds": 1.238370656967163,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

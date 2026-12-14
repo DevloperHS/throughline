@@ -1,0 +1,9 @@
+{
+  "key": "4ffeedc736f3aa55dff930e527c475d59ca3c250d430f7637bd994a8cd0a9d76",
+  "text": "Google, it spent $26.3 billion in 2021 making itself the default search engine and Epic Games hopes to prove that Google engages in anticompetitive behavior with regard to its Android app store, Google Play [1, 2]. A class action lawsuit accuses Google of anticompetitive behavior and argues that Google siphons off news publishers’ content, their readers and ad revenue [4].",
+  "tokens_in": 4316,
+  "tokens_out": 86,
+  "seconds": 1.3142907619476318,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "19779fb26155b7af509c1ff25f4128abdb18eb208cecf8399725c3e549a84546",
+  "text": "Yes, coaches expressed frustration that the Big Ten is not taking action regarding the Wolverines and noted that clouds will follow the team regardless of what happens [2, 6]. The coaches are grappling with the competitive advantage Michigan allegedly has and are concerned about whether the team should represent the Big Ten [6].",
+  "tokens_in": 3816,
+  "tokens_out": 60,
+  "seconds": 4.458015441894531,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

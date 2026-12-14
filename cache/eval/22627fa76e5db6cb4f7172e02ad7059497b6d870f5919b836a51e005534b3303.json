@@ -1,0 +1,9 @@
+{
+  "key": "22627fa76e5db6cb4f7172e02ad7059497b6d870f5919b836a51e005534b3303",
+  "text": "Yes, the Sporting News states United have the edge in the historical head-to-head, helped by their run of seven wins and only one defeat in the first 12 meetings between the teams, from 1905 to 1913 [1].",
+  "tokens_in": 4649,
+  "tokens_out": 56,
+  "seconds": 3.254401683807373,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

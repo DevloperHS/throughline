@@ -1,0 +1,9 @@
+{
+  "key": "a93225d8d7822d4094df1820634503e46e49132141bcf386f7a620b687a17bb2",
+  "text": "Sam Bankman-Fried, the founder of FTX, presented himself as the trustworthy face of the industry before his fall and is accused of directing the use of customer funds to repay debts and commit fraud [1, 2, 3, 4]. Caroline Ellison claimed she took $14 billion from customers to repay debts under his instruction, and he is facing prosecution for wire fraud and conspiracy [2, 3, 4].",
+  "tokens_in": 4287,
+  "tokens_out": 88,
+  "seconds": 1.1595346927642822,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

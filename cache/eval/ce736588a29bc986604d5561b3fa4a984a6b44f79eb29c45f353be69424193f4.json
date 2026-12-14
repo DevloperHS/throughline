@@ -1,0 +1,9 @@
+{
+  "key": "ce736588a29bc986604d5561b3fa4a984a6b44f79eb29c45f353be69424193f4",
+  "text": "Sam Bankman-Fried, before his fall, made himself out to be the Good Boy of crypto — the trustworthy face of a sometimes-shady industry [1]. Bankman-Fried directed the group to pay back the lenders using FTX customer funds, and Caroline Ellison claimed she took $14 billion from customers to repay debts to lenders under the instruction of SBF [2, 5]. Sam Bankman-Fried is on trial for seven counts of wire fraud and conspiracy [3, 4].",
+  "tokens_in": 4523,
+  "tokens_out": 102,
+  "seconds": 1.1971192359924316,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

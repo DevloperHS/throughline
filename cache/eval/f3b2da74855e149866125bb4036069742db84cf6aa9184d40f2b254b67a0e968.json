@@ -1,0 +1,9 @@
+{
+  "key": "f3b2da74855e149866125bb4036069742db84cf6aa9184d40f2b254b67a0e968",
+  "text": "All Blacks, they suffered home defeats to Ireland, South Africa, and Argentina [4]. They were previously beaten by Argentina for the first time in Sydney before losing again in Christchurch [5].",
+  "tokens_in": 4338,
+  "tokens_out": 38,
+  "seconds": 1.0978140830993652,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

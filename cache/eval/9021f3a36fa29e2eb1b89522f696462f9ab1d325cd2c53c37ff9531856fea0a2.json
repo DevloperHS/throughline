@@ -1,0 +1,9 @@
+{
+  "key": "9021f3a36fa29e2eb1b89522f696462f9ab1d325cd2c53c37ff9531856fea0a2",
+  "text": "Yes, the New York Times article indicates that Connor Bedard's junior hockey performance suggested he could dominate in the NHL, while the Yardbarker article credits Dean Evason with helping guide future NHL stalwarts [1, 2].",
+  "tokens_in": 4775,
+  "tokens_out": 48,
+  "seconds": 1.1199924945831299,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

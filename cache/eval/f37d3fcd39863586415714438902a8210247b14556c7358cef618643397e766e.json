@@ -1,0 +1,9 @@
+{
+  "key": "f37d3fcd39863586415714438902a8210247b14556c7358cef618643397e766e",
+  "text": "Yes, the government has argued that Google uses its platforms and deals with partners to block out any competition in search or advertising, while a new class action lawsuit argues that Google siphons off news publishers’ content and ad revenue through anticompetitive means [1, 5].",
+  "tokens_in": 4332,
+  "tokens_out": 57,
+  "seconds": 9.069293022155762,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

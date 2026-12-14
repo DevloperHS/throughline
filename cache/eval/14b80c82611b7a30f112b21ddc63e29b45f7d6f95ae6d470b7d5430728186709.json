@@ -1,0 +1,9 @@
+{
+  "key": "14b80c82611b7a30f112b21ddc63e29b45f7d6f95ae6d470b7d5430728186709",
+  "text": "Yes, TechCrunch describes North America's EV market as size- and range-obsessed and notes that high-priced EVs face softening demand, while The Verge reports that Donald Trump argued EVs are too expensive, lack range, and will spur American job losses [1, 4, 5].",
+  "tokens_in": 4309,
+  "tokens_out": 61,
+  "seconds": 1.4849417209625244,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

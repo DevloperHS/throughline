@@ -1,0 +1,9 @@
+{
+  "key": "d9c29e703b340c8e9ce361441712153721d3df0c7b441c8f9ad1f899c3b3bc24",
+  "text": "No, the TechCrunch articles do not report an increase in revenue related to payment and subscription models for software companies [2, 3, 4, 6, 7]. The Epoch Times reported $76 million in subscription revenue in 2021, compared to nearly $7 million in 2019 [1].",
+  "tokens_in": 3307,
+  "tokens_out": 70,
+  "seconds": 4.38379693031311,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

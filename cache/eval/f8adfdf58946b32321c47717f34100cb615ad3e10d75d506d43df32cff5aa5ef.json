@@ -1,0 +1,9 @@
+{
+  "key": "f8adfdf58946b32321c47717f34100cb615ad3e10d75d506d43df32cff5aa5ef",
+  "text": "Sam Bankman-Fried, he is the individual who struggled with managing two companies and decided to use $1 billion of customer funds for a buyout [2, 5]. Yes, he is the same person mentioned by TechCrunch as having pleaded not-guilty to charges of fraud and conspiracy, with allegations of committing fraud for personal gain [2, 5].",
+  "tokens_in": 4324,
+  "tokens_out": 74,
+  "seconds": 1.0546541213989258,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

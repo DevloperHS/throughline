@@ -1,0 +1,9 @@
+{
+  "key": "e489dffccd85ccf73ec510ca58b9cd237f94fd22265cf07f9148ae51f2ee1a92",
+  "text": "No, the article about the Sydney Kings mentions a game-high lead after Sydney had lost Jaylin Galloway and Jonah Bolden, but the article about Eddie Jones does not discuss his win-loss record for the year [1, 2].",
+  "tokens_in": 4453,
+  "tokens_out": 49,
+  "seconds": 2.5510659217834473,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

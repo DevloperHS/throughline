@@ -1,0 +1,9 @@
+{
+  "key": "22d4546078c7b19d7516173e12b98c7aac81653f76a0b45fb22bbc89ea43b0d7",
+  "text": "The Independent - Life and Style, provided insights into the personal reflections of Will Smith and Jada Pinkett Smith regarding the challenges within their marriage [5].",
+  "tokens_in": 3934,
+  "tokens_out": 31,
+  "seconds": 1.018237829208374,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

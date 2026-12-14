@@ -1,0 +1,9 @@
+{
+  "key": "779048000a74bbd01c997ad20a00ac62d75f8feb563a6762883497f320d3e17b",
+  "text": "Google, because it uses relevance, distance, and prominence to rank local search results and faces a class action lawsuit for anticompetitive practices that affect news publishers' content, readers, and ad revenue [1, 2].",
+  "tokens_in": 3517,
+  "tokens_out": 46,
+  "seconds": 1.1786575317382812,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

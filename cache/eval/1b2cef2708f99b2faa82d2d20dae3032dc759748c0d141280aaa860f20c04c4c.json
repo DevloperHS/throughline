@@ -1,0 +1,9 @@
+{
+  "key": "1b2cef2708f99b2faa82d2d20dae3032dc759748c0d141280aaa860f20c04c4c",
+  "text": "No, TechCrunch reported on both dates that Google faces antitrust claims regarding its business tactics and the impact of its search technologies on publishers [1, 4].",
+  "tokens_in": 3429,
+  "tokens_out": 32,
+  "seconds": 4.427374362945557,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

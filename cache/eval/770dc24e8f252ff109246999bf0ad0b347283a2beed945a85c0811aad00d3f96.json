@@ -1,0 +1,9 @@
+{
+  "key": "770dc24e8f252ff109246999bf0ad0b347283a2beed945a85c0811aad00d3f96",
+  "text": "No, Polygon describes both Spider-Man: Across the Spider-Verse and Spider-Man 2 as stories involving multiple Spider-Men [1, 3].",
+  "tokens_in": 3838,
+  "tokens_out": 33,
+  "seconds": 2.4180142879486084,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

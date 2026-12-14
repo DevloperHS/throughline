@@ -1,0 +1,9 @@
+{
+  "key": "f10b11a7284fca5da70d7f98e0fea6e2ef7438dc4075286edd63ff004f5a71e7",
+  "text": "The Independent - Life and Style, this news source provided insights into the personal reflections of a celebrity on the challenges within their marriage [1, 4].",
+  "tokens_in": 3853,
+  "tokens_out": 31,
+  "seconds": 0.8599846363067627,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

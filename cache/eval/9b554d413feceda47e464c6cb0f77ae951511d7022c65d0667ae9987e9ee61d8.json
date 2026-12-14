@@ -1,0 +1,9 @@
+{
+  "key": "9b554d413feceda47e464c6cb0f77ae951511d7022c65d0667ae9987e9ee61d8",
+  "text": "Sam Bankman-Fried, the prosecution painted him as someone who knowingly committed fraud to achieve great wealth, power and influence [5]. He is the founder of failed cryptocurrency exchange FTX, and the defense depicted him and his colleagues as in over their heads while managing the growth of his company alongside Alameda Research [2, 6]. He was implicated in directing a $14 billion customer fund misappropriation [2].",
+  "tokens_in": 4222,
+  "tokens_out": 83,
+  "seconds": 1.5068254470825195,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

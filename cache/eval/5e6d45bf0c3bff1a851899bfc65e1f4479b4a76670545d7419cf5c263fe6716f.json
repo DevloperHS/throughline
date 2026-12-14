@@ -1,0 +1,9 @@
+{
+  "key": "5e6d45bf0c3bff1a851899bfc65e1f4479b4a76670545d7419cf5c263fe6716f",
+  "text": "Google, a company accused of harming news publishers' revenue through anticompetitive practices and defended by Eddy Cue as the only viable option for search engine services, also holds an annual hardware event showcasing new developments [1, 4, 5].",
+  "tokens_in": 3584,
+  "tokens_out": 50,
+  "seconds": 1.6228828430175781,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}
