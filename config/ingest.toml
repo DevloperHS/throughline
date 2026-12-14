@@ -1,0 +1,12 @@
+# User ingestion settings (issues #17 to #19). Eval never reads this file and never uses these
+# calls: the benchmark has its own pinned model and committed cache (D-007).
+
+# Provider calls per day (Pacific day) that adding sources may spend on extraction. The meter
+# counts only real extraction calls; cache hits cost nothing. Past the cap, new articles wait with
+# status "quota_wait" and resume after the reset or with a refresh.
+daily_extraction_cap = 300
+
+pack_size = 3             # articles per extraction call
+fetch_concurrency = 4     # URLs fetched in parallel; extraction is serial
+max_urls_per_request = 25
+min_paste_chars = 80      # shortest pasted text accepted

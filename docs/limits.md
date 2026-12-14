@@ -39,3 +39,7 @@ Notes:
 - Where the page was fetched, the extracted text is within about 10% of the dataset body in most cases (equal for BusinessWorld, TechCrunch, Advanced Science News). Shorter by 25 to 45% for Mashable, Business Today and The Roar (trafilatura dropped list or embedded blocks); longer for Sydney Morning Herald (+34%) and The Verge (+7%), where it keeps extra page text.
 - Mashable's date came from a `<time>` tag and reads 2026-11-30 for a 2023 article: the live page was updated since. Pages that carry both a JSON-LD date and a visible updated time are safe; pages with only a `<time>` tag can be wrong. Editable in the UI (W-05).
 - Sample is small (20) and from 2023 URLs; today's success rate on fresh URLs may differ. Not measured: robots.txt (not consulted, one request per URL), outlets behind consent walls in the EU.
+
+## Add sources (live check, 2026-12-15, issues #17 to #19)
+
+Three real URLs of the OpenAI story added to My workspace on HydraDB (`user_my`): all three `ready`, dates found on the page for all three (`page`), 1 extraction call for the three (packed), 5,578 tokens in, 3,390 out, about 7 s of model time, 19 relations written. Re-adding a URL with a tracking parameter cost 0 fetches, 0 calls. Asking "Is Sam Altman the CEO of OpenAI?" answered "No, the OpenAI board ousted CEO Sam Altman" with the 21 November TechCrunch article as source: correct for these three articles, which stop before his return on 22 November.
