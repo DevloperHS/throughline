@@ -35,7 +35,7 @@ Hard rule: nothing is paid and no card is charged. Anything needing a card is a 
 
 | Piece | Choice | Fallback |
 | --- | --- | --- |
-| LLM (extraction + answers) | Gemma 4 on the Gemini API free tier. Limits: 30 RPM, 14,400 RPD (third-party figure, **unverified**; Harsh reads his own numbers in AI Studio, issue #2) | Gemini Flash-Lite free (15 RPM, 500 RPD) → Cloudflare Workers AI (10,000 neurons/day) → OpenRouter `:free` (50 RPD) |
+| LLM (extraction + answers) | Gemini API free tier, limits read from AI Studio on Dec 14 (`config/providers.toml`). Extraction: `gemini-3.5-flash-lite` (15 RPM, 250K TPM, 500 RPD). Answers and eval: `gemma-4-31b-it` (30 RPM, **16K TPM**, 14.4K RPD) | Extraction: `gemini-3.1-flash-lite`, then Gemma. Answers outside eval: `gemma-4-26b-a4b-it` (returned 503 in a test). Last resorts: Cloudflare Workers AI (10,000 neurons/day), OpenRouter `:free` (50 RPD) |
 | Embeddings (baseline only) | bge-small-en-v1.5 via fastembed on the box CPU. Measured: 500 chunks in 21.9 s | Gemini Embedding 2 free |
 | Graph store | HydraDB 0.5.0 via Docker on the box (needs Harsh's ok to install Docker) | GitHub Codespaces; dev always on SelfGraph `SQLiteStore` |
 | Graph retrieval | SelfGraph BM25 seeds plus graph walk, no embeddings | none |
@@ -46,8 +46,8 @@ Quota clocks (IST): Gemini daily requests reset 1:30 PM IST, so only one day's a
 ### LLM call budget
 
 - Stock SelfGraph LLM extraction = 4 calls per 512-token chunk. On this corpus that is 3,735 chunks = **14,940 calls**: does not fit any free tier.
-- **Chosen: 1 extraction call per article** (609 calls for the built-in workspace, about 20 min at 30 RPM if the limit holds). Stock would need about 24.5 calls per article on average (computed in the PRD).
-- Answers: 500-question sample × 2 systems = 1,000 calls, about 35 min at 30 RPM. Full set 2,556 × 2 = 5,112 calls, best effort.
+- **Chosen: 1 extraction call per article**, packed 3 articles per call on Flash-Lite for the built-in workspace: about 203 calls, about 14 min at 15 RPM, about 9K tokens a call (inside 250K TPM and 500 RPD). On Gemma the same job is limited by 16K TPM to about 5 articles a minute, about 2 hours. Stock would need about 24.5 calls per article on average (computed in the PRD).
+- Answers: 500-question sample × 2 systems = 1,000 calls on Gemma 4 31B. At about 2K tokens a call, 16K TPM allows about 7 calls a minute (about 2.4 h); a retrieval context trimmed to about 1.2K tokens allows about 11 (about 1.5 h). Measured test calls took 12 to 15 s, so the runner must keep several calls in flight. Flash-Lite cannot run the eval (500 RPD). Full set 2,556 × 2 = 5,112 calls, best effort.
 - User ingestion has a daily cap (default 150 calls). The eval cache is committed first, so demo-time ingestion never spends eval quota.
 
 ## 4. Architecture

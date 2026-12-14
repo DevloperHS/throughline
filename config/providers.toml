@@ -1,0 +1,47 @@
+# Free-tier limits read from Google AI Studio on 2026-12-14 (issue #2).
+# Daily limits reset at midnight Pacific time (1:30 PM IST).
+# Every model id below answered a test call on 2026-12-14 unless a note says otherwise.
+
+[provider.gemini]
+api_key_env = "GEMINI_API_KEY"
+base_url = "https://generativelanguage.googleapis.com/v1beta"
+daily_reset_tz = "America/Los_Angeles"
+
+[provider.gemini.models."gemini-3.5-flash-lite"]
+rpm = 15
+tpm = 250000
+rpd = 500
+role = "extraction"
+note = "Pack 3 articles per call: about 203 calls for 609 articles. Test call 1.4 s."
+
+[provider.gemini.models."gemini-3.1-flash-lite"]
+rpm = 15
+tpm = 250000
+rpd = 500
+role = "fallback-extraction"
+note = "Test call 1.6 s."
+
+[provider.gemini.models."gemma-4-31b-it"]
+rpm = 30
+tpm = 16000
+rpd = 14400
+role = "answer-and-eval"
+thinking = { thinkingLevel = "minimal" }   # thinkingBudget=0 is rejected (400); default thinking burns output tokens
+note = "Tokens per minute binds, not requests. Test call took 12 to 15 s, so run several calls at once."
+
+[provider.gemini.models."gemma-4-26b-a4b-it"]
+rpm = 30
+tpm = 16000
+rpd = 14400
+role = "fallback-answer"
+thinking = { thinkingLevel = "minimal" }
+note = "Test call returned 503 high demand. Never used in eval."
+
+# Not used: gemini-2.5-flash-lite (10 RPM, 20 RPD) and gemini-2-flash-lite (0 quota).
+
+[roles]
+extraction = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma-4-31b-it"]
+answer = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]
+
+[eval]
+pinned_model = "gemma-4-31b-it"   # same model for graph and vector systems; no fallback in eval

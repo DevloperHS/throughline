@@ -81,3 +81,13 @@ jobs:
             fi
           done
           exit $bad
+
+  secret-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: .env.example must not contain secret values
+        run: |
+          bad="$(grep -E '^[A-Z0-9_]+=.+' .env.example | grep -Ev '^(HYDRADB_URL|THROUGHLINE_DAILY_CALL_CAP)=' || true)"
+          if [ -n "$bad" ]; then echo "Secret-looking value in .env.example (names only shown):"; echo "$bad" | cut -d= -f1; exit 1; fi
