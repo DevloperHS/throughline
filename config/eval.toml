@@ -1,0 +1,28 @@
+# Eval harness settings (issues #30 and #31). Printed at the top of every report.
+# Model, prompt, temperature and max tokens are NOT set here: both systems read them from
+# config/answer.toml and config/providers.toml ([eval].pinned_model), so only retrieval differs.
+
+[sample]
+seed = 20261215          # sample and dev draws: random.Random(f"{seed}:{question_type}")
+size = 200               # stratified sample, proportional over the four types (D-047)
+dev_size = 30            # separate dev draw, disjoint from the sample; the only data used for tuning
+queries = "data/raw/MultiHopRAG.json"
+ids_file = "data/sample_ids.json"
+
+[run]
+concurrency = 2          # questions in flight; the client's token bucket still enforces 15 RPM
+results_dir = "data/results"
+workspace = "builtin_multihop"
+purpose = "eval"         # prefix "eval": pinned model, no fallback, committed cache cache/eval/
+backend = "hydradb"      # graph backend for the graph system (read only)
+
+[vector]
+embed_model = "BAAI/bge-small-en-v1.5"   # fastembed, CPU
+chunk_tokens = 512       # SelfGraph chunk_text(body) defaults: 512 tokens, 64 overlap, as the graph passages
+overlap_tokens = 64
+k = 7                    # top chunks; 7 x (about 512 tokens + header) fits the 4,000-token prompt budget
+index_dir = ".cache/vector_index"
+
+# List-price equivalent in USD per million tokens as [price."<model>"] with input_per_million and
+# output_per_million. Deliberately empty: no verified price for gemini-3.1-flash-lite was checked
+# for this issue, so the report prints n/a and invents no number.
