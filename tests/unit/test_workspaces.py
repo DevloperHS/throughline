@@ -131,3 +131,13 @@ def test_real_config_loads_with_three_builtin_examples():
         "temporal_query",
     ]
     assert reg[USER_ID].examples == ()
+
+
+def test_demo_workspace_is_writable_and_independent_from_my():
+    reg = load_workspaces()
+    demo, mine = reg["demo"], reg[USER_ID]
+    assert demo.kind == "user" and not demo.read_only and demo.name == "Demo workspace"
+    assert demo.namespace == namespace_for_workspace("demo") == "user_demo"
+    assert demo.namespace != mine.namespace
+    assert demo.article_count == 0 and demo.examples == ()
+    assert require_writable(demo) is demo

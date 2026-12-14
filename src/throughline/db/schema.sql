@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS watch_check (
     changed INTEGER NOT NULL DEFAULT 0,
     new_source_ids TEXT NOT NULL DEFAULT '[]',
     status TEXT NOT NULL DEFAULT 'checked'
-        CHECK (status IN ('checked', 'not_checked_quota', 'error')),
+        CHECK (status IN ('checked', 'not_checked_quota', 'error', 'needs_review')),
     answer_json TEXT,
     diff_json TEXT,
     previous_id INTEGER,

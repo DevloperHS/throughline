@@ -87,3 +87,25 @@ def test_version_one_database_is_migrated_and_keeps_its_rows(tmp_path):
     assert old.verdict == "no" and old.answer_text == "No." and old.answer_json is None
     new = repo.insert_watch_check(1, status="error", error="x", checked_at="t2")
     assert repo.get_watch_check(new).status == "error"
+
+
+def test_version_two_database_is_rebuilt_to_allow_needs_review(tmp_path):
+    path = tmp_path / "v2.db"
+    repo = Repo(path)
+    repo.init()
+    repo.seed_workspaces()
+    wid = repo.insert_watch("my", "Q?")
+    repo.insert_watch_check(wid, checked_at="t1", verdict="no", status="checked")
+    conn = sqlite3.connect(path)
+    sql = conn.execute("SELECT sql FROM sqlite_master WHERE name = 'watch_check'").fetchone()[0]
+    conn.execute("ALTER TABLE watch_check RENAME TO old_wc")
+    conn.execute(sql.replace(", 'needs_review'", "").replace("watch_check", "watch_check", 1))
+    conn.execute("INSERT INTO watch_check SELECT * FROM old_wc")
+    conn.execute("DROP TABLE old_wc")
+    conn.commit()
+    conn.close()
+    repo2 = Repo(path)
+    repo2.init()
+    new = repo2.insert_watch_check(wid, checked_at="t2", status="needs_review", error="x")
+    assert repo2.get_watch_check(new).status == "needs_review"
+    assert repo2.list_watch_checks(wid)[0].verdict == "no"

@@ -39,18 +39,10 @@ A text-only search of the 609-article corpus (no model) found only 12 articles t
 
 The slow parts are the model calls (15 to 40 s each on the free tier, plus retries when the provider is busy). Do not record them cold.
 
-1. **Use a clean graph namespace for the recording.** The built-in `my` workspace maps to the HydraDB namespace `user_my`, which already holds the Altman articles, the Engadget article and the Dec 18 article from earlier live checks. We confirmed that an ask there is answered from those old facts even when the app database lists no sources ("Yes, CEO Sam Altman", citing the Dec 18 article). With the old facts present, the "before" answer is not the "before" answer. Add a second writable workspace to `config/workspaces.toml` (id `demo`, namespace `user_demo`) and record in it. For example:
+1. **Record in the `demo` workspace.** The `my` workspace maps to the HydraDB namespace `user_my`, which already holds the Altman articles, the Engadget article and the Dec 18 article from earlier live checks. An ask there is answered from those old facts even when the app database lists no sources ("Yes, CEO Sam Altman", citing the Dec 18 article), so the "before" answer would not be the "before" answer. `config/workspaces.toml` now has a second writable workspace, id `demo`, name "Demo workspace", namespace `user_demo`. Pick **Demo workspace** in the workspace switcher. Its graph namespace has never been written to, so it starts empty; keep it that way until the recording (do not rehearse in it). Never delete anything from the shared HydraDB container.
 
-   ```toml
-   [[workspace]]
-   id = "demo"
-   name = "My workspace"
-   kind = "user"
-   read_only = false
-   ```
-
-   Rehearse once in a different id (for example `demo_rehearsal`) and record in `demo`. Never delete anything from the shared HydraDB container.
-2. **Use a fresh app database for the recording**: `THROUGHLINE_DB_PATH=.cache/record.db`. The History list only shows asks since the server started, so restart the server just before recording.
+   To rehearse, add a throwaway `[[workspace]]` entry with another id (for example `demo_rehearsal`) to a copy of the config, or run the rehearsal on `my`, and record in `demo`.
+2. **Use a fresh app database for the recording**: point `THROUGHLINE_DB_PATH` at a new file, for example `THROUGHLINE_DB_PATH=.cache/record2.db` (a new name every time you start over; the file is created on first start). To reset the app side of `demo`, use a new file. The graph side cannot be reset from the app: if `user_demo` was written during a failed take, switch to a new workspace id instead of reusing it. The History list only shows asks since the server started, so restart the server just before recording.
 3. **Rehearse the exact flow once, end to end**, with the same article text and the same question wording. The model replies are cached on disk by prompt (`.cache/llm/`), so a second pass over identical inputs is served from the cache. In our rehearsal the repeat took 6 s to add the three articles (0 model calls), 0.5 s for the ask (0 calls) and about 5 s for the watch, against 49 s and 18 s the first time. The cache only helps if the inputs are identical: same URLs, same pasted text, same date, same question text.
 4. Check the quota: the meter in the left column and `GET /api/quota`. A full cold flow cost 5 to 11 real provider requests in the rehearsal (see timings). Keep at least 20 free.
 5. Run `python scripts/demo_article.py` and keep `.cache/demo/paste.txt` open in an editor so you can copy it in one go. Set the date field to `2023-11-18` (the dataset date) and leave the link and title as the form prefills them.

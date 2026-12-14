@@ -185,21 +185,33 @@ _WATCH_CHECK_COLUMNS = (
 )
 
 
+_WATCH_CHECK_ALL = _WATCH_CHECK_COLUMNS.split(", ") + [
+    "answer_json",
+    "diff_json",
+    "previous_id",
+    "error",
+    "marker",
+]
+
+
 def _migrate(conn: sqlite3.Connection) -> None:
     """Bring a version 1 database to version 2 (watch ``as_of``; watch_check answer, diff,
     previous and error, and the ``error`` status). Existing rows are kept."""
     if "as_of" not in {r["name"] for r in conn.execute("PRAGMA table_info(watch)")}:
         conn.execute("ALTER TABLE watch ADD COLUMN as_of TEXT")
     cols = {r["name"] for r in conn.execute("PRAGMA table_info(watch_check)")}
-    if "answer_json" in cols:
+    sql_row = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'watch_check'"
+    ).fetchone()
+    if "answer_json" in cols and "needs_review" in (sql_row["sql"] if sql_row else ""):
         return
-    # The CHECK on status cannot be altered in place, so the table is rebuilt.
+    # The CHECK on status cannot be altered in place, so the table is rebuilt (v1 to v2, and
+    # again to allow the ``needs_review`` status of D-170). Existing rows are kept.
     conn.execute("ALTER TABLE watch_check RENAME TO watch_check_v1")
     conn.executescript(_watch_check_ddl())
-    conn.execute(
-        f"INSERT INTO watch_check ({_WATCH_CHECK_COLUMNS}) "
-        f"SELECT {_WATCH_CHECK_COLUMNS} FROM watch_check_v1"
-    )
+    new_cols = {r["name"] for r in conn.execute("PRAGMA table_info(watch_check)")}
+    shared = ", ".join(c for c in _WATCH_CHECK_ALL if c in cols and c in new_cols)
+    conn.execute(f"INSERT INTO watch_check ({shared}) SELECT {shared} FROM watch_check_v1")
     conn.execute("DROP TABLE watch_check_v1")
 
 

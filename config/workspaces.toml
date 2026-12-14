@@ -64,3 +64,11 @@ id = "my"
 name = "My workspace"
 kind = "user"
 read_only = false
+
+# A second, empty and writable workspace for recording the demo. Its graph namespace
+# (user_demo) is derived from the id and has never been written to (D-171).
+[[workspace]]
+id = "demo"
+name = "Demo workspace"
+kind = "user"
+read_only = false

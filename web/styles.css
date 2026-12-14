@@ -114,6 +114,7 @@ textarea { width: 100%; resize: vertical; }
 .chip { display: inline-block; font-size: .75rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; background: var(--abstain-bg); color: var(--muted); }
 .chip.ready { background: var(--ok-bg); color: var(--ok); }
 .chip.failed { background: var(--err-bg); color: var(--err); }
+.chip.review { background: var(--warn-bg); color: var(--warn); }
 .chip.quota_wait { background: var(--warn-bg); color: var(--warn); }
 .add-form { display: grid; gap: .4rem; margin-top: .75rem; }
 .add-form label { font-weight: 600; font-size: .9rem; }
@@ -212,3 +213,9 @@ table.bench tr.overall th, table.bench tr.overall td { font-weight: 700; backgro
   border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite;
 }
 .stop-watch { display: block; margin-top: .4rem; color: var(--muted); }
+@media (max-width: 600px) {
+  /* the benchmark table scrolls inside its own box, never the page */
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  #view-bench, #bench-body { min-width: 0; max-width: 100%; }
+  .table-wrap { max-width: 100%; overflow-x: auto; }
+}
