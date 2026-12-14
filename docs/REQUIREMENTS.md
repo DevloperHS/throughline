@@ -34,11 +34,11 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 | A-01 | Question box is first on screen with 3 example questions per workspace; empty workspace shows "Add sources to start" | Manual | #14 | todo |
 | A-02 | Loading state; empty input not submittable; server error shows "Something failed, try again" and keeps the question | Manual + API error test | #13, #14 | todo |
 | A-03 | Session history list; clicking re-shows the card without re-running | Manual; no new `llm_call` rows | #13, #14 | todo |
-| A-04 | Card has short answer (Yes/No or entity where the question calls for it), path, sources | API schema test | #11, #14 | todo |
-| A-05 | Every factual sentence carries `[n]` matching a source row | Test on 20 stored answers | #11 | todo |
+| A-04 | Card has short answer (Yes/No or entity where the question calls for it), path, sources | API schema test | #11, #14 | wip |
+| A-05 | Every factual sentence carries `[n]` matching a source row | Test on 20 stored answers | #11 | done |
 | A-06 | Source row: number, title, outlet, date, URL, passage; clicking a path hop highlights its source rows | Manual | #14 | todo |
-| A-07 | Citation check runs on every answer; retry once on failure; still failing shows a visible "citation check failed" badge with sentences | Unit test with a scripted bad answer | #11 | todo |
-| A-08 | Path drawn left to right; more than 8 nodes collapses to 8 with "show all" | Unit test + manual | #11, #14 | todo |
+| A-07 | Citation check runs on every answer; retry once on failure; still failing shows a visible "citation check failed" badge with sentences | Unit test with a scripted bad answer | #11 | done |
+| A-08 | Path drawn left to right; more than 8 nodes collapses to 8 with "show all" | Unit test + manual | #11, #14 | wip |
 | A-09 | Each card shows seconds, tokens in/out, "$0.00 spent (free tier); list-price equivalent $X" | API field check | #15 | todo |
 
 ## Time travel
@@ -64,7 +64,7 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 | --- | --- | --- | --- | --- |
 | V-01 | Watch this question on any answer card; watchlist shows latest verdict, last checked, source count; survives restart | Restart test | #21 | todo |
 | V-02 | Refresh re-answers all watches; shows estimated calls first (at most one per watch; unchanged context = cache hit) | Estimate equals actual calls | #21 | todo |
-| V-03 | Answer changed = normalised verdict differs; wording-only change does not; abstain ↔ answered does | Unit tests for diff | #21 | todo |
+| V-03 | Answer changed = normalised verdict differs; wording-only change does not; abstain ↔ answered does | Unit tests for diff | #21 | wip |
 | V-04 | Changed question shows old vs new side by side (verdict, answer, citations) and the new source(s) that caused it | Fixture flip scenario | #22 | todo |
 | V-05 | Old answer reproduced with known-at read; single-value relation shows "superseded" when it applies | Integration test | #22 | todo |
 | V-06 | Unwatch keeps history visible in the brief | Test | #21, #23 | todo |
