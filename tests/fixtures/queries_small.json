@@ -1,0 +1,205 @@
+[
+ {
+  "query": "Did Acme or Globex speak first about the merger?",
+  "answer": "Acme",
+  "question_type": "comparison_query",
+  "evidence_list": [
+   {
+    "title": "Acme announces bid",
+    "author": "A. Writer",
+    "url": "https://example.test/news/1",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-09-26T05:26:05+00:00",
+    "fact": "Fixture fact 1."
+   },
+   {
+    "title": "Globex responds",
+    "author": "A. Writer",
+    "url": "https://example.test/news/2",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-10-03T10:00:00+00:00",
+    "fact": "Fixture fact 2."
+   }
+  ]
+ },
+ {
+  "query": "Is the regulator review reported before the share move?",
+  "answer": "Yes",
+  "question_type": "comparison_query",
+  "evidence_list": [
+   {
+    "title": "Regulators review deal",
+    "author": "A. Writer",
+    "url": "https://example.test/news/3",
+    "source": "Fixture Times",
+    "category": "technology",
+    "published_at": "2023-10-15T12:30:00+00:00",
+    "fact": "Fixture fact 3."
+   },
+   {
+    "title": "Shares move on rumours",
+    "author": "A. Writer",
+    "url": "https://example.test/news/4",
+    "source": "Fixture Times",
+    "category": "technology",
+    "published_at": "2023-11-02T08:00:00+00:00",
+    "fact": "Fixture fact 4."
+   }
+  ]
+ },
+ {
+  "query": "Who is the party that responded to the bid by Acme, per Example Wire?",
+  "answer": "Globex",
+  "question_type": "inference_query",
+  "evidence_list": [
+   {
+    "title": "Acme announces bid",
+    "author": "A. Writer",
+    "url": "https://example.test/news/1",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-09-26T05:26:05+00:00",
+    "fact": "Fixture fact 1."
+   },
+   {
+    "title": "Globex responds",
+    "author": "A. Writer",
+    "url": "https://example.test/news/2",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-10-03T10:00:00+00:00",
+    "fact": "Fixture fact 2."
+   }
+  ]
+ },
+ {
+  "query": "Which company bid for Globex, as reported by two outlets?",
+  "answer": "Acme",
+  "question_type": "inference_query",
+  "evidence_list": [
+   {
+    "title": "Acme announces bid",
+    "author": "A. Writer",
+    "url": "https://example.test/news/1",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-09-26T05:26:05+00:00",
+    "fact": "Fixture fact 1."
+   },
+   {
+    "title": "Regulators review deal",
+    "author": "A. Writer",
+    "url": "https://example.test/news/3",
+    "source": "Fixture Times",
+    "category": "technology",
+    "published_at": "2023-10-15T12:30:00+00:00",
+    "fact": "Fixture fact 3."
+   }
+  ]
+ },
+ {
+  "query": "A long inference question xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "answer": "A very long gold answer yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+  "question_type": "inference_query",
+  "evidence_list": [
+   {
+    "title": "Acme announces bid",
+    "author": "A. Writer",
+    "url": "https://example.test/news/1",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-09-26T05:26:05+00:00",
+    "fact": "Fixture fact 1."
+   },
+   {
+    "title": "Globex responds",
+    "author": "A. Writer",
+    "url": "https://example.test/news/2",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-10-03T10:00:00+00:00",
+    "fact": "Fixture fact 2."
+   }
+  ]
+ },
+ {
+  "query": "Was the Fixture Times report on regulators earlier than the rumour report?",
+  "answer": "Yes",
+  "question_type": "temporal_query",
+  "evidence_list": [
+   {
+    "title": "Regulators review deal",
+    "author": "A. Writer",
+    "url": "https://example.test/news/3",
+    "source": "Fixture Times",
+    "category": "technology",
+    "published_at": "2023-10-15T12:30:00+00:00",
+    "fact": "Fixture fact 3."
+   },
+   {
+    "title": "Shares move on rumours",
+    "author": "A. Writer",
+    "url": "https://example.test/news/4",
+    "source": "Fixture Times",
+    "category": "technology",
+    "published_at": "2023-11-02T08:00:00+00:00",
+    "fact": "Fixture fact 4."
+   }
+  ]
+ },
+ {
+  "query": "After the bid on Sep 26, did Globex reply the same month?",
+  "answer": "No",
+  "question_type": "temporal_query",
+  "evidence_list": [
+   {
+    "title": "Acme announces bid",
+    "author": "A. Writer",
+    "url": "https://example.test/news/1",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-09-26T05:26:05+00:00",
+    "fact": "Fixture fact 1."
+   },
+   {
+    "title": "Globex responds",
+    "author": "A. Writer",
+    "url": "https://example.test/news/2",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-10-03T10:00:00+00:00",
+    "fact": "Fixture fact 2."
+   }
+  ]
+ },
+ {
+  "query": "Which outlet covered the deal on Dec 25?",
+  "answer": "Example Wire",
+  "question_type": "temporal_query",
+  "evidence_list": [
+   {
+    "title": "Last article of the window",
+    "author": "A. Writer",
+    "url": "https://example.test/news/12",
+    "source": "Example Wire",
+    "category": "technology",
+    "published_at": "2023-12-25T23:36:00+00:00",
+    "fact": "Fixture fact 12."
+   }
+  ]
+ },
+ {
+  "query": "Who won the unrelated cup in 1999?",
+  "answer": "Insufficient information.",
+  "question_type": "null_query",
+  "evidence_list": []
+ },
+ {
+  "query": "What did the CEO say about unknown plans?",
+  "answer": "Insufficient information.",
+  "question_type": "null_query",
+  "evidence_list": []
+ }
+]
