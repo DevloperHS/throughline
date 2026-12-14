@@ -134,6 +134,22 @@ class RateLimiter:
         tmp.write_text(json.dumps(self._days), encoding="utf-8")
         os.replace(tmp, self._state_path)
 
+    def usage(self, model: str) -> dict[str, int]:
+        """Read-only view of the counters for the quota meter: requests and tokens in the last
+        minute and requests today. Changes no state."""
+        with self._lock:
+            now = self._clock()
+            win = [r for r in self._window.get(model, ()) if r.ts > now - WINDOW]
+            return {
+                "rpm_used": len(win),
+                "tpm_used": sum(r.tokens for r in win),
+                "rpd_used": self._count_today(model, now),
+            }
+
+    def reset_epoch(self, model: str) -> float:
+        """Epoch seconds of the next daily reset (midnight in the provider's timezone)."""
+        return self._clock() + self.seconds_until_reset(model)
+
     # --- pausing -------------------------------------------------------------------------
     def pause(self, model: str, seconds: float) -> None:
         """Hold every caller of `model` for `seconds` (used for Retry-After and backoff)."""

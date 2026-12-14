@@ -9,10 +9,11 @@ Local only (`127.0.0.1`), JSON, no auth. Base path `/api`. This is the data cont
 | `POST /api/workspaces/{id}/ask` | implemented (`as_of` included) | #13 |
 | `GET /api/workspaces/{id}/history` | implemented | #13 |
 | `GET /api/asks/{ask_id}` | implemented | #13 |
-| `POST /api/workspaces/{id}/sources` | planned | #17 |
-| `GET /api/workspaces/{id}/sources` | planned | #17 |
-| `POST /api/sources/{article_id}/retry`, `PATCH /api/sources/{article_id}` | planned | #17 |
-| `GET /api/quota` | planned | #17 |
+| `POST /api/workspaces/{id}/sources` (urls, text_items) | implemented | #17, #19 |
+| `GET /api/workspaces/{id}/sources`, `GET /api/jobs/{job_id}` | implemented | #17 |
+| `POST /api/workspaces/{id}/sources/resume` | implemented | #18 |
+| `POST /api/sources/{article_id}/retry`, `PATCH /api/sources/{article_id}` | implemented | #19 |
+| `GET /api/quota` | implemented | #18 |
 | `GET /api/workspaces/{id}/watches`, `POST /api/workspaces/{id}/watches`, `DELETE /api/workspaces/{id}/watches/{watch_id}` | planned | #20 |
 | `POST /api/workspaces/{id}/refresh?dry_run=true` | planned | #20 |
 | `GET /api/watches/{watch_id}/history` | planned | #20 |
@@ -32,8 +33,11 @@ Every error, whatever the status, has this body. `message` is safe to show; it n
 
 | Status | Code | When |
 | --- | --- | --- |
-| 404 | `workspace_not_found`, `ask_not_found`, `not_found` | unknown id or path |
+| 403 | `workspace_read_only` | adding or editing sources in the built-in workspace |
+| 404 | `workspace_not_found`, `ask_not_found`, `source_not_found`, `job_not_found`, `not_found` | unknown id or path |
+| 409 | `not_retryable` | retry on a row that is not `failed` or `quota_wait` |
 | 422 | `empty_question`, `invalid_as_of`, `invalid_request` | empty or blank question, `as_of` not `YYYY-MM-DD`, wrong body |
+| 422 | `no_sources`, `too_many_urls` (over 25), `invalid_date`, `text_too_short` | add-sources and edit requests |
 | 500 | `ask_failed` | the ask pipeline failed (provider, graph); body also carries `question` so the UI keeps it. The failed ask is not stored |
 | 500 | `internal_error` | anything else |
 
@@ -123,36 +127,64 @@ Newest first. Query: `limit` (default 50, max 200), `session=true` to keep only 
 
 One item exactly as in `history.items`. 404 `ask_not_found` if unknown.
 
-## Planned endpoints (contract)
+## Sources, quota and planned endpoints
 
-### POST /api/workspaces/{id}/sources
+### POST /api/workspaces/{id}/sources (implemented)
 
-Body is exactly one of `{"urls": ["https://..."]}`, `{"feed_url": "https://..."}`, `{"title": "...", "date": "2024-03-01", "text": "..."}`. A read-only workspace answers 403 `read_only`. Response `202`:
-
-```json
-{"jobs": [{"job_id": 3, "article_id": 11, "source_url": "https://...", "state": "queued"}]}
-```
-
-### GET /api/workspaces/{id}/sources
+Body: `{"urls": ["https://..."], "text_items": [{"title": "...", "text": "...", "url": null, "outlet": null, "published_at": "2024-03-01"}]}`; either key or both, at most 25 sources in all (422 `too_many_urls`). `feed_url` is not implemented. A read-only workspace answers 403 `workspace_read_only`. Response `202` returns at once, the work runs in the background (D-090):
 
 ```json
-{"items": [{"article_id": 11, "source_url": "https://...", "title": "...", "outlet": "...",
-            "published_at": "2024-03-01T00:00:00+00:00", "date_source": "page",
-            "status": "ready", "fail_reason": null, "calls": 1, "tokens_in": 2100,
-            "tokens_out": 180, "seconds": 3.2, "stock_calls_estimate": 4.0}]}
+{"job_id": 3, "state": "queued",
+ "articles": [{"article_id": 11, "source_url": "https://...", "status": "queued", "...": "row, see below"}],
+ "jobs": [{"job_id": 3, "article_id": 11, "source_url": "https://...", "state": "queued"}]}
 ```
 
-`status` is one of `queued`, `fetching`, `extracting`, `ready`, `failed`, `quota_wait`.
+A URL already in the workspace comes back with `already_added: true` and is not processed. `GET /api/jobs/{job_id}` returns `{"job_id", "workspace_id", "kind", "state": "queued|running|done|failed", "done": bool, "counts": {"ready": 2, "failed": 1}, "in_progress": 0, "error", "articles": [row, ...]}`; poll until `done`.
 
-### POST /api/sources/{article_id}/retry and PATCH /api/sources/{article_id}
-
-Retry returns `{"job_id": 4, "article_id": 11, "state": "queued"}`. PATCH body `{"published_at": "2024-03-01", "text": "..."}` (either key) edits the date and/or pasted text and re-queues; it returns the row as in `sources` items.
-
-### GET /api/quota
+### GET /api/workspaces/{id}/sources (implemented)
 
 ```json
-{"day": "2026-12-15", "calls_used": 303, "cap": 500, "reset_in_seconds": 47571, "model": "gemini-3.5-flash-lite"}
+{"items": [{"article_id": 11, "workspace_id": "my", "source_url": "https://...", "title": "...",
+            "outlet": "...", "published_at": "2024-03-01T00:00:00+00:00", "date_source": "page",
+            "date_warning": null, "date_edit_pending_rewrite": false,
+            "status": "ready", "fail_reason": null, "fail_message": null, "retry_hint": null,
+            "can_retry": false, "can_paste": false, "note": null, "text_source": "url",
+            "entities": 23, "relations": 8, "calls": 0.302, "tokens_in": 1683, "tokens_out": 1023,
+            "seconds": 2.09, "cost_usd": 0.0, "stock_calls_estimate": 12.0, "ingested_at": "..."}],
+ "totals": {"articles": 3, "calls": 1.0, "tokens_in": 5578, "tokens_out": 3390, "seconds": 6.9,
+            "cost_usd": 0.0, "stock_calls_estimate": 44},
+ "queued": 0}
 ```
+
+`status` is `queued`, `fetching`, `extracting`, `writing`, `ready` (added), `failed`, `duplicate` or `quota_wait` (waiting for quota, `fail_reason: "quota_reached"`, not a failure). `fail_reason` is one of `unreachable`, `timed_out`, `http_error`, `blocked_or_paywalled`, `not_html`, `too_large`, `redirected_to_homepage`, `too_short`, `non_english`, `extraction_failed`, `llm_error`, `write_failed`, `interrupted`, `duplicate_content`, `quota_reached`; `fail_message` and `retry_hint` are plain words for the row. `date_source` is `page`, `feed`, `user` or `unknown_today`; for `unknown_today` the date is today and `date_warning` says to edit it. `calls` is this article's share of a packed call (3 articles in one call show about 0.33 each; the totals add up). `stock_calls_estimate` is what the stock pipeline would need for this text (D-093).
+
+### POST /api/sources/{article_id}/retry (implemented)
+
+Failed or `quota_wait` row: `202 {"job_id": 4, "article_id": 11, "state": "queued", "article": row}`; stored text is not fetched again. A `ready` row whose date edit is `date_edit_pending_rewrite` repeats the graph rewrite and returns `200` with the row. Anything else is 409 `not_retryable`.
+
+### PATCH /api/sources/{article_id} (implemented)
+
+Body `{"published_at": "2024-03-01", "text": "...", "title": "..."}` (`published_at` or `text`). A date marks `date_source: "user"` and, for a `ready` article, re-writes it to the graph with its facts on the new date (no model call); it returns `200` with the row. If the graph rewrite fails the row keeps the date and `date_edit_pending_rewrite` is `true`. `text` (at least 80 characters) is the paste fallback for a failed row: it re-queues the row and the response is the row plus `job_id`. Invalid date: 422 `invalid_date`.
+
+### POST /api/workspaces/{id}/sources/resume (implemented)
+
+`202 {"job_id": 5, "queued": 2}`; `job_id` is `null` when nothing waits or quota is still out. The refresh (#20) calls the same `resume_queued` first. Nothing resumes on its own.
+
+### GET /api/quota (implemented)
+
+```json
+{"day": "2026-12-14", "calls_used": 1, "cap": 300, "reset_in_seconds": 46578,
+ "model": "gemini-3.5-flash-lite", "remaining": 299, "remaining_requests": 196,
+ "blocked_by": null, "resets_at": "2026-12-15T08:00:00+00:00",
+ "resets_at_ist": "2026-12-15T13:30:00+05:30", "articles_remaining": 588, "pack_size": 3,
+ "queued": 0,
+ "models": [{"model": "gemini-3.5-flash-lite", "role": "extraction", "eval_pinned": false,
+             "rpm": {"used": 0, "limit": 15, "remaining": 15},
+             "tpm": {"used": 0, "limit": 250000, "remaining": 250000},
+             "rpd": {"used": 301, "limit": 500, "remaining": 199}}]}
+```
+
+`calls_used` and `cap` are the ingestion meter (real extraction calls on the Pacific day; cache hits, eval and answer calls do not count). `remaining_requests` is the smaller of the cap left and the model's requests left today; `articles_remaining` is that times the pack size. `blocked_by` is `daily_cap`, `provider_quota`, `no_model` or `null`.
 
 ### Watches
 
