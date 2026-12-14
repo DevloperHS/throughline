@@ -17,10 +17,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5"]
+dev = ["pytest>=8", "ruff>=0.5", "numpy>=1.26"]  # numpy: the vector baseline tests (E-03)
 fetch = ["trafilatura>=2.0", "feedparser>=6.0", "readability-lxml>=0.8"]
 nlp = ["spacy>=3.7", "trafilatura>=2.0", "feedparser>=6.0", "readability-lxml>=0.8"]
-eval = ["fastembed>=0.3"]
+eval = ["fastembed>=0.3", "numpy>=1.26"]
 # SelfGraph from git: PyPI 0.3.0 has no SQLiteStore (D-023). Pinned by full commit SHA.
 graph = ["selfgraph @ git+https://github.com/hydra-db/selfgraph.git@c4008cd8863b7143299dc23a27da67edb8510eba"]
 
