@@ -85,7 +85,11 @@ def assemble(ctx: Any, body: BriefBody) -> tuple[list[dict[str, Any]], dict[str,
         w = ctx.repo.get_watch(watch_id)
         if w is None or w.workspace_id != body.workspace_id:
             raise ApiError(404, "watch_not_found", "Unknown watch.")
-        checks = [asdict(c) for c in ctx.repo.list_watch_checks(watch_id) if c.status == "checked"]
+        checks = [
+            asdict(c)
+            for c in ctx.repo.list_watch_checks(watch_id)
+            if c.status in ("checked", "needs_review")
+        ]
         if not body.include_changes:
             checks = [{**c, "changed": False} for c in checks]
         item: dict[str, Any] = {

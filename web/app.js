@@ -304,6 +304,7 @@
       if (it.stock_calls_estimate) bits.push(`the stock pipeline would use about ${num(Math.round(it.stock_calls_estimate))} calls`);
     }
     const detail = [];
+    if (it.outlet) detail.push(h("div", { class: "muted small", text: it.outlet }));
     if (bits.length) detail.push(h("div", { class: "muted small", text: bits.join("; ") }));
     if (it.date_warning) detail.push(h("div", { class: "muted small", text: it.date_warning }));
     if (it.status === "failed" || it.status === "quota_wait") {
@@ -412,6 +413,8 @@
     const item = { title: title || "Pasted text", text };
     const link = $("paste-url").value.trim();
     if (link) item.url = link;
+    const outlet = $("paste-outlet").value.trim();
+    if (outlet) item.outlet = outlet;
     if (date) item.published_at = date;
     const body = { text_items: [item] };
     $("paste-btn").disabled = true;
@@ -424,6 +427,7 @@
       $("paste-text").value = "";
       $("paste-url").value = "";
       $("paste-title").value = "";
+      $("paste-outlet").value = "";
       loadSources();
     }
   }
@@ -951,7 +955,8 @@
             { class: "src-meta" },
             lat ? `Last verdict: ${lat.verdict || "none"}. Checked ${day(lat.checked_at)}. ${(lat.evidence_ids || []).length} sources.` : "Not checked yet.",
             " ",
-            h("span", { class: "chip" + (w.state === "changed" ? " quota_wait" : ""), text: ({ changed: "Changed", no_change: "No change", not_checked_yet: "Not checked yet" })[w.state] || w.state }),
+            h("span", { class: "chip" + (w.state === "changed" ? " quota_wait" : w.state === "needs_review" ? " review" : ""), text: ({ changed: "Changed", no_change: "No change", needs_review: "Answer form changed, review", not_checked_yet: "Not checked yet" })[w.state] || w.state }),
+            w.state === "needs_review" && lat && lat.error ? h("span", { class: "muted small", text: ` ${lat.error}.` }) : null,
           ),
           w.active === false ? h("span", { class: "muted small", text: "Stopped watching" }) : null,
           w.state === "changed" && lat && lat.diff ? diffView(lat.diff) : null,
@@ -1059,7 +1064,7 @@
   async function checkView(c) {
     const box = h("div", { class: "watch-item", style: "margin-top:.6rem" });
     const q = c.question || (c.watch_id ? `Watch ${c.watch_id}` : "Watched question");
-    box.append(h("strong", { text: q }), " ", h("span", { class: "chip" + (c.changed ? " quota_wait" : " ready"), text: c.status === "quota_wait" || c.status === "not_checked" || c.status === "not_checked_quota" ? "Not checked yet" : c.status === "error" ? "Check failed" : c.changed ? "Changed" : "Unchanged" }));
+    box.append(h("strong", { text: q }), " ", h("span", { class: "chip" + (c.status === "needs_review" ? " review" : c.changed ? " quota_wait" : " ready"), text: c.status === "needs_review" ? "Answer form changed, review" : c.status === "quota_wait" || c.status === "not_checked" || c.status === "not_checked_quota" ? "Not checked yet" : c.status === "error" ? "Check failed" : c.changed ? "Changed" : "Unchanged" }));
     if (c.changed && c.diff) {
       box.append(diffView(c.diff));
     } else if (c.changed) {

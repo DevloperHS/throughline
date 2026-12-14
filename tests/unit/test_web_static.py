@@ -93,6 +93,17 @@ def test_paste_form_posts_text_items():
     assert not re.search(r"body\.date\b", JS)
 
 
+def test_paste_form_has_an_outlet_field_that_is_sent():
+    assert 'id="paste-outlet"' in HTML and 'for="paste-outlet"' in HTML
+    assert "item.outlet = outlet" in JS and '$("paste-outlet")' in JS
+
+
+def test_watch_ui_has_a_review_state_and_the_bench_table_scrolls_in_its_box():
+    assert "Answer form changed, review" in JS and "needs_review" in JS
+    assert ".chip.review" in CSS
+    assert "max-width: 600px" in CSS and ".table-wrap" in CSS
+
+
 def test_benchmark_tab_reads_the_read_only_route():
     assert "/api/benchmark" in JS and "honesty_note" in JS
     assert 'role="tab" id="tab-bench"' in HTML

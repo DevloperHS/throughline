@@ -277,6 +277,50 @@ def test_wording_only_change_is_not_flagged(env):
         assert new["new_source_ids"] == [] and "diff" not in new
 
 
+KIND_TEXTS = {
+    "yes_no": "No. OpenAI fired Sam Altman as chief executive [{n}].",
+    "yes": "Yes. OpenAI fired Sam Altman as chief executive [{n}].",
+    "entity": "Sam Altman [{n}].",
+    "text": "OpenAI fired Sam Altman as chief executive after the board lost confidence [{n}].",
+}
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [("yes_no", "entity"), ("entity", "yes_no"), ("text", "yes_no"), ("yes_no", "text")],
+)
+def test_kind_change_is_needs_review_not_a_change(env, first, second):
+    answers = [KIND_TEXTS[first], KIND_TEXTS[second]]
+
+    def kinds(call):
+        n = sup.numbers_with(call.prompt, "fired Sam Altman")[0]
+        later = "Commentators reacted" in call.prompt  # only after the new article arrives
+        return answers[1 if later else 0].format(n=n)
+
+    e = Env(env.tmp / "k", provider=FakeProvider(responder=kinds))
+    (env.tmp / "k").mkdir()
+    write(e.cfg, U1, U2, U3)
+    with e.app() as c:
+        repo = seed_rows(c)
+        made = c.post(base(c) + "/watches", json={"question": Q}).json()
+        assert made["check"]["status"] == "checked" and made["check"]["changed"] is False
+        write(e.cfg, UC)
+        row(repo, UC, "2023-11-30T00:00:00+00:00")
+        out = c.post(base(c) + "/refresh").json()
+        assert out["checked"] == 1 and out["changed"] == 0 and out["errors"] == 0
+        new = out["checks"][0]
+        assert new["status"] == "needs_review" and new["changed"] is False
+        assert "compare the two answers yourself" in new["error"]
+        assert "diff" not in new and new["new_source_ids"] == []
+        items = c.get(base(c) + "/watches").json()["items"]
+        assert items[0]["state"] == "needs_review"
+        # the watch is not stuck: nothing new means no further call, and the row survives a restart
+        again = c.post(base(c) + "/refresh").json()
+        assert again["checked"] == 0
+        hist = c.get(f"/api/watches/{made['watch_id']}/history").json()["checks"]
+        assert [h["status"] for h in hist] == ["checked", "needs_review"]
+
+
 def test_dry_run_math_and_quota_limited_partial_refresh(env):
     with env.app() as c:
         repo = seed_rows(c)

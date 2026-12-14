@@ -12,6 +12,8 @@
 
 ``verdicts_differ`` compares two verdicts: wording-only differences (case, citations, trailing
 punctuation, the explanation after "Yes.") never count; abstain versus an answer always does.
+``compare_verdicts`` adds the not-comparable case (D-170): two answers of different kinds
+(for example yes/no against a named entity) are neither a change nor the same.
 """
 
 from __future__ import annotations
@@ -133,3 +135,23 @@ def verdicts_differ(a: Verdict | dict[str, Any] | None, b: Verdict | dict[str, A
     if va.kind == "abstain":
         return False
     return va.value != vb.value
+
+
+SAME = "same"
+CHANGED = "changed"
+NOT_COMPARABLE = "not_comparable"
+
+
+def compare_verdicts(a: Verdict | dict[str, Any] | None, b: Verdict | dict[str, Any] | None) -> str:
+    """``changed``, ``same`` or ``not_comparable`` (D-170).
+
+    Abstain against an answer is a change (D-008). Two answers of different kinds cannot be
+    compared by value, so they are ``not_comparable`` and never a change. Same kind uses
+    ``verdicts_differ``.
+    """
+    va, vb = _coerce(a), _coerce(b)
+    if (va.kind == "abstain") != (vb.kind == "abstain"):
+        return CHANGED
+    if va.kind != vb.kind:
+        return NOT_COMPARABLE
+    return CHANGED if verdicts_differ(va, vb) else SAME

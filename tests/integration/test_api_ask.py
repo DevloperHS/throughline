@@ -76,7 +76,7 @@ def test_health_degraded_when_graph_unreachable(tmp_path, parts):
 def test_workspaces_list_and_examples(api):
     c, _ = api
     rows = {w["id"]: w for w in c.get("/api/workspaces").json()}
-    assert set(rows) == {"builtin_multihop", "my"}
+    assert set(rows) == {"builtin_multihop", "my", "demo"}
     b, m = rows["builtin_multihop"], rows["my"]
     assert b["read_only"] and b["kind"] == "builtin" and b["article_count"] > 0
     assert len(b["examples"]) == 3 and set(b["examples"][0]) == {"question", "question_type"}

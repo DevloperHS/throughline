@@ -103,7 +103,7 @@ make ingest                           # builds the built-in graph from the commi
 make app                              # uvicorn on http://127.0.0.1:8000
 ```
 
-Open http://127.0.0.1:8000 in a browser. `make ingest` replays the committed extraction replies in `cache/eval/`; it takes a while because spaCy runs on every article, and it makes no provider call. Tests and lint: `make test`, `make lint`.
+Open http://127.0.0.1:8000 in a browser. Besides the read-only built-in news workspace there are two writable ones: **My workspace** and an empty **Demo workspace** (namespace `user_demo`) used for recording the demo; point `THROUGHLINE_DB_PATH` at a new file for a clean start. `make ingest` replays the committed extraction replies in `cache/eval/`; it takes a while because spaCy runs on every article, and it makes no provider call. Tests and lint: `make test`, `make lint`.
 
 ## How it works
 

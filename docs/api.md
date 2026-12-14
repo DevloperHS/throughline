@@ -67,7 +67,7 @@ Every error, whatever the status, has this body. `message` is safe to show; it n
 
 ## GET /api/workspaces (implemented)
 
-A list. `article_count` for `builtin_multihop` comes from the raw corpus (`verified: false` when only the cached config value was available); for `my` it counts articles with status `ready`. Dates are `YYYY-MM-DD` or `null`. Gold answers are never returned.
+A list. `article_count` for `builtin_multihop` comes from the raw corpus (`verified: false` when only the cached config value was available); for the writable workspaces (`my` and `demo`) it counts articles with status `ready`. Dates are `YYYY-MM-DD` or `null`. Gold answers are never returned.
 
 ```json
 [
@@ -189,7 +189,7 @@ Body `{"published_at": "2024-03-01", "text": "...", "title": "..."}` (`published
 
 ### Watches
 
-`POST /api/workspaces/{id}/watches` body `{"question": "...", "as_of": null}` runs the first check and returns `{"watch_id": 2, "check": <check>}`. `GET .../watches` returns `{"items": [{"watch_id": 2, "question": "...", "created_at": "...", "active": true, "latest": <check|null>, "state": "changed|no_change|not_checked_yet"}]}`. `DELETE .../watches/{watch_id}` sets `active=false` and keeps history (204). A check:
+`POST /api/workspaces/{id}/watches` body `{"question": "...", "as_of": null}` runs the first check and returns `{"watch_id": 2, "check": <check>}`. `GET .../watches` returns `{"items": [{"watch_id": 2, "question": "...", "created_at": "...", "active": true, "latest": <check|null>, "state": "changed|no_change|needs_review|not_checked_yet"}]}`. `DELETE .../watches/{watch_id}` sets `active=false` and keeps history (204). A check:
 
 ```json
 {"check_id": 5, "checked_at": "...", "known_at": "...", "verdict": "yes", "verdict_kind": "yes_no",
@@ -209,7 +209,7 @@ Additive keys (D-120 to D-127): a check also has `watch_id`, `question`, `as_of`
           "explanation": "The answer changed from 'no' to 'yes' after \"...\" (Engadget, 2023-11-30) was added."}}
 ```
 
-`status` is `checked`, `not_checked_quota` or `error` (`error` holds a fixed safe message and is never a change). `POST .../watches` returns `already_watching: true` for a question already watched; at most 10 active watches per workspace (422 `too_many_watches`). History items also carry the stored `answer`, and a flip carries `previous` and `superseded_note`.
+`status` is `checked`, `needs_review`, `not_checked_quota` or `error` (`error` holds a fixed safe message and is never a change). `needs_review` (D-170) means the new answer is a different kind from the previous one (for example yes/no against a named entity, or a long text) so the two cannot be compared by value: `changed` is `false`, there is no `diff`, the plain note "The answer is worded differently; compare the two answers yourself" is in `error`, and the list `state` is `needs_review`. Abstain against an answer is still a change. A `needs_review` check counts as a finished check and is the baseline for the next one. `POST .../watches` returns `already_watching: true` for a question already watched; at most 10 active watches per workspace (422 `too_many_watches`). History items also carry the stored `answer`, and a flip carries `previous` and `superseded_note`.
 
 ### POST /api/workspaces/{id}/refresh
 

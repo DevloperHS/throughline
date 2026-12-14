@@ -5,8 +5,9 @@ Rules in short:
 - A check is one ``ask`` with ``known_at = now``. The stored check keeps the full answer JSON, so
   the old answer is shown exactly as it was (never regenerated). ``reread`` re-reads an old
   state with ``known_at = that check's time`` as a verification path.
-- *Changed* uses ``verdicts_differ`` only (D-008): wording never counts; abstain versus an
-  answer does.
+- *Changed* uses ``compare_verdicts`` only (D-008): wording never counts; abstain versus an
+  answer does. Two answers of different kinds are not comparable: the check is stored with status
+  ``needs_review`` and is never a change (D-170).
 - A watch is re-asked only when the workspace has something newer than its last good check (an
   article written at or after it), or its last check did not finish. Otherwise: 0 calls.
 - One watch failing never stops the others; a failed check is stored ``error`` and is never a
@@ -22,7 +23,7 @@ from datetime import UTC, date, datetime
 from typing import Any
 
 from throughline.answer import ask as run_ask
-from throughline.answer.verdict import verdicts_differ
+from throughline.answer.verdict import CHANGED, NOT_COMPARABLE, compare_verdicts
 from throughline.db.repo import Repo, WatchCheckRow, WatchRow
 from throughline.workspaces import Workspace
 
@@ -30,6 +31,8 @@ log = logging.getLogger("throughline.watch")
 
 CALLS_PER_WATCH = 2  # one answer call plus the occasional citation retry (SPEC 6.2)
 DEFAULT_MAX_WATCHES = 10
+REVIEW_NOTE = "The answer is worded differently; compare the two answers yourself"
+GOOD_STATUSES = ("checked", "needs_review")  # a check that finished with an answer
 CHECK_FAILED = "The check could not finish. It will be tried again on the next refresh."
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MIN_AS_OF = date(1900, 1, 1)
@@ -66,6 +69,10 @@ def _stamp(moment: datetime) -> str:
 
 def _verdict(kind: str | None, value: str | None) -> dict[str, str]:
     return {"kind": kind or "abstain", "value": value or "abstain"}
+
+
+def _verdict_of(verdict: dict[str, Any]) -> dict[str, str]:
+    return _verdict(verdict.get("kind"), verdict.get("value"))
 
 
 def _shown(row: WatchCheckRow | None) -> str:
@@ -153,8 +160,10 @@ class WatchService:
     def watch_item(self, w: WatchRow) -> dict[str, Any]:
         checks = self.repo.list_watch_checks(w.id)
         latest = checks[-1] if checks else None
-        if latest is None or latest.status != "checked":
+        if latest is None or latest.status not in GOOD_STATUSES:
             state = "not_checked_yet"
+        elif latest.status == "needs_review":
+            state = "needs_review"
         else:
             state = "changed" if latest.changed else "no_change"
         return {
@@ -226,7 +235,7 @@ class WatchService:
     # --- one check ---------------------------------------------------------------------
     def _last(self, watch_id: int, *, good_only: bool = False) -> WatchCheckRow | None:
         for row in reversed(self.repo.list_watch_checks(watch_id)):
-            if not good_only or row.status == "checked":
+            if not good_only or row.status in GOOD_STATUSES:
                 return row
         return None
 
@@ -275,10 +284,14 @@ class WatchService:
             }
         )
         verdict = payload.get("verdict") or {}
-        old = previous if previous is not None and previous.status == "checked" else None
-        changed = old is not None and verdicts_differ(
-            _verdict(old.verdict_kind, old.verdict), verdict
+        old = previous if previous is not None and previous.status in GOOD_STATUSES else None
+        outcome = (
+            compare_verdicts(_verdict(old.verdict_kind, old.verdict), _verdict_of(verdict))
+            if old is not None
+            else None
         )
+        changed = outcome == CHANGED
+        review = outcome == NOT_COMPARABLE
         old_urls = set(old.evidence_ids or []) if old is not None else set()
         new_ids = [u for u in urls if u not in old_urls] if changed else []
         diff = self._diff(ws, old, payload, new_ids, stamp) if changed and old else None
@@ -292,7 +305,8 @@ class WatchService:
             evidence_ids=urls,
             changed=changed,
             new_source_ids=new_ids,
-            status="checked",
+            status="needs_review" if review else "checked",
+            error=REVIEW_NOTE if review else None,
             answer_json=payload,
             diff_json=diff,
             previous_id=old.id if old is not None else None,
@@ -418,7 +432,7 @@ class WatchService:
         for w in active:
             last = self._last(w.id)
             good = self._last(w.id, good_only=True)
-            if last is None or last.status != "checked":
+            if last is None or last.status not in GOOD_STATUSES:
                 need.append(w)
             elif good is not None and good.marker != marker:
                 need.append(w)
@@ -474,7 +488,7 @@ class WatchService:
             except Exception as exc:  # a stored-state problem in one watch must not stop others
                 log.error("watch check crashed: %s", type(exc).__name__)
                 row = self._store_failure(w, _stamp(self._now()), previous, "error", CHECK_FAILED)
-            if row.status == "checked":
+            if row.status in GOOD_STATUSES:
                 checked += 1
                 changed += 1 if row.changed else 0
             else:

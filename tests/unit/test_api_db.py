@@ -119,3 +119,14 @@ def test_connections_are_per_call_so_threads_work(repo):
     with cf.ThreadPoolExecutor(4) as pool:
         ids = list(pool.map(lambda i: repo.insert_ask("my", f"q{i}", None, {"i": i}), range(12)))
     assert len(set(ids)) == 12 and len(repo.list_asks("my", limit=100)) == 12
+
+
+def test_demo_workspace_is_seeded_and_its_rows_do_not_mix_with_my(repo):
+    demo = repo.get_workspace("demo")
+    assert demo is not None and not demo.read_only and demo.namespace == "user_demo"
+    repo.insert_article(
+        load_workspaces()["my"], source_url="https://x.test/a", title="A", status="ready"
+    )
+    assert repo.count_articles("my") == 1
+    assert repo.count_articles("demo") == 0
+    assert repo.list_articles("demo") == []
