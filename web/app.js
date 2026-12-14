@@ -139,6 +139,7 @@
     $("card-area").textContent = "";
     $("ask-btn").disabled = state.asking;
     state.watchesOk = null;
+    syncAsOf();
     renderRail();
     renderExamples();
     loadSources();
@@ -168,6 +169,40 @@
       return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
     };
     return `${f(a)} to ${f(b)} ${b.slice(0, 4)}`;
+  }
+
+  /* ---------- as-of slider (issue #24) ---------- */
+  const DAY_MS = 86400000;
+  const toDay = (iso) => Math.round(Date.parse(iso.slice(0, 10) + "T00:00:00Z") / DAY_MS);
+  const fromDay = (n) => new Date(n * DAY_MS).toISOString().slice(0, 10);
+  function syncAsOf() {
+    const w = state.ws;
+    const range = $("as-of-range");
+    const input = $("as-of");
+    const ok = !!(w && w.min_published && w.max_published);
+    if (ok) {
+      range.min = String(toDay(w.min_published));
+      range.max = String(toDay(w.max_published));
+      input.min = w.min_published;
+      input.max = w.max_published;
+    } else {
+      input.removeAttribute("min");
+      input.removeAttribute("max");
+    }
+    range.disabled = !ok;
+    if (input.value && ok && (input.value < w.min_published || input.value > w.max_published)) input.value = "";
+    asOfChanged("input");
+  }
+  function asOfChanged(from) {
+    const range = $("as-of-range");
+    const input = $("as-of");
+    if (from === "range") input.value = fromDay(Number(range.value));
+    else if (input.value && !range.disabled) range.value = String(Math.min(Number(range.max), Math.max(Number(range.min), toDay(input.value))));
+    else if (!input.value) range.value = range.max;
+    $("as-of-clear").hidden = !input.value;
+    $("as-of-note").textContent = input.value
+      ? `Using only articles published on or before ${input.value}.`
+      : "Using every article.";
   }
 
   function renderExamples() {
@@ -257,6 +292,7 @@
       if (wr.ok && Array.isArray(wr.data)) {
         state.workspaces = wr.data;
         state.ws = wr.data.find((x) => x.id === w.id) || state.ws;
+        syncAsOf();
         renderExamples();
       }
     }
@@ -346,7 +382,10 @@
     tick();
     state.timer = setInterval(tick, 1000);
     const body = { question: q };
-    if (asOf) body.as_of = asOf;
+    if (asOf) {
+      body.as_of = asOf;
+      body.compare_now = true; // one extra retrieval, no model call: is there something newer?
+    }
     const r = await post(`/api/workspaces/${encodeURIComponent(state.ws.id)}/ask`, body);
     clearInterval(state.timer);
     state.asking = false;
@@ -451,6 +490,18 @@
     return h("span", { class: "pill verdict", title: "The short answer", text: t });
   }
 
+  function sinceNote(a) {
+    if (!a.as_of || a.changed_since_as_of === null || a.changed_since_as_of === undefined) return null;
+    if (!a.changed_since_as_of) return h("p", { class: "muted small", text: `No newer article changes the sources for this question after ${a.as_of}.` });
+    const newer = a.newer_sources || [];
+    return h(
+      "div",
+      { class: "since", role: "note" },
+      h("strong", { text: `Newer articles exist. Asking today could give a different answer than on ${a.as_of}.` }),
+      newer.length ? h("ul", null, newer.map((s) => h("li", null, ext(s.url, s.title || s.url), ` (${[s.outlet, day(s.published_at)].filter(Boolean).join(", ")})`))) : null,
+    );
+  }
+
   function answeredBody(a, id, unverified) {
     const out = [];
     const cc = a.citation_check || {};
@@ -461,6 +512,8 @@
     else if (cc.checked === false) top.append(h("span", { class: "pill", text: "Citations not checked" }));
     else top.append(h("span", { class: "pill ok", title: "Every claim was matched to its cited source", text: "Citations checked: passed" }));
     out.push(top);
+    const since = sinceNote(a);
+    if (since) out.push(since);
     out.push(h("h2", { class: "sr-only", tabindex: "-1", "data-focus": "1", style: "position:absolute;left:-9999px", text: "Answer" }));
     out.push(h("p", { class: "answer" }, renderMarked(a.answer || "", id)));
     if (unverified) out.push(problemsBox(cc.problems || []));
@@ -697,7 +750,10 @@
               onclick: () => {
                 $("question").value = it.question;
                 updateCount();
-                if (it.as_of) $("as-of").value = it.as_of;
+                if (it.as_of) {
+                  $("as-of").value = it.as_of;
+                  asOfChanged("input");
+                }
                 showCard(a);
               },
             },
@@ -753,6 +809,7 @@
             h("span", { class: "chip" + (w.state === "changed" ? " quota_wait" : ""), text: ({ changed: "Changed", no_change: "No change", not_checked_yet: "Not checked yet" })[w.state] || w.state }),
           ),
           w.active === false ? h("span", { class: "muted small", text: "Stopped watching" }) : null,
+          w.state === "changed" && lat && lat.diff ? diffView(lat.diff) : null,
         ),
       );
     }
@@ -807,11 +864,39 @@
     for (const c of d.checks || []) out.append(await checkView(c));
   }
 
+  const plain = (t) => String(t || "").replace(/\s*\[\d+(?:\s*[,;-]\s*\d+)*\]/g, "").trim();
+  function sideView(title, side) {
+    const srcs = (side.sources || []).filter((s) => s.url);
+    return h(
+      "div",
+      null,
+      h("h4", { text: `${title} (${day(side.checked_at)})` }),
+      side.verdict && side.verdict_kind !== "abstain" ? h("span", { class: "pill verdict", text: String(side.verdict) }) : h("span", { class: "pill", text: "No answer" }),
+      h("p", { text: plain(side.answer) || (side.state === "abstain" ? "The sources did not say." : "No answer text.") }),
+      srcs.length ? h("ul", { class: "diff-src" }, srcs.map((s) => h("li", null, ext(s.url, s.title || s.url), s.published_at ? ` (${day(s.published_at)})` : ""))) : null,
+    );
+  }
+  function diffView(d) {
+    const box = h("div", null);
+    box.append(h("p", { class: "diff-why", text: d.explanation || "The answer changed." }));
+    box.append(h("div", { class: "compare" }, sideView("Old answer", d.old), sideView("New answer", d.new)));
+    const causes = d.caused_by || [];
+    if (causes.length) {
+      box.append(
+        h("h3", { text: "Caused by" }),
+        h("ul", { class: "related" }, causes.map((s) => h("li", null, ext(s.url, s.title || s.url), ` (${[s.outlet, day(s.published_at)].filter(Boolean).join(", ")})`, s.n ? ` [source ${s.n}]` : ""))),
+      );
+    }
+    return box;
+  }
+
   async function checkView(c) {
     const box = h("div", { class: "watch-item", style: "margin-top:.6rem" });
     const q = c.question || (c.watch_id ? `Watch ${c.watch_id}` : "Watched question");
-    box.append(h("strong", { text: q }), " ", h("span", { class: "chip" + (c.changed ? " quota_wait" : " ready"), text: c.status === "quota_wait" || c.status === "not_checked" ? "Not checked yet" : c.changed ? "Changed" : "Unchanged" }));
-    if (c.changed) {
+    box.append(h("strong", { text: q }), " ", h("span", { class: "chip" + (c.changed ? " quota_wait" : " ready"), text: c.status === "quota_wait" || c.status === "not_checked" || c.status === "not_checked_quota" ? "Not checked yet" : c.status === "error" ? "Check failed" : c.changed ? "Changed" : "Unchanged" }));
+    if (c.changed && c.diff) {
+      box.append(diffView(c.diff));
+    } else if (c.changed) {
       let prev = c.previous || null;
       if (!prev && c.watch_id) {
         const hr = await api(`/api/watches/${c.watch_id}/history`);
@@ -868,10 +953,11 @@
       }
     });
     $("question").addEventListener("input", updateCount);
-    $("as-of").addEventListener("input", () => ($("as-of-clear").hidden = !$("as-of").value));
+    $("as-of").addEventListener("input", () => asOfChanged("input"));
+    $("as-of-range").addEventListener("input", () => asOfChanged("range"));
     $("as-of-clear").addEventListener("click", () => {
       $("as-of").value = "";
-      $("as-of-clear").hidden = true;
+      asOfChanged("input");
     });
     $("workspace").addEventListener("change", (e) => selectWorkspace(e.target.value));
     $("add-form").addEventListener("submit", addSources);

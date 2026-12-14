@@ -14,9 +14,9 @@ Local only (`127.0.0.1`), JSON, no auth. Base path `/api`. This is the data cont
 | `POST /api/workspaces/{id}/sources/resume` | implemented | #18 |
 | `POST /api/sources/{article_id}/retry`, `PATCH /api/sources/{article_id}` | implemented | #19 |
 | `GET /api/quota` | implemented | #18 |
-| `GET /api/workspaces/{id}/watches`, `POST /api/workspaces/{id}/watches`, `DELETE /api/workspaces/{id}/watches/{watch_id}` | planned | #20 |
-| `POST /api/workspaces/{id}/refresh?dry_run=true` | planned | #20 |
-| `GET /api/watches/{watch_id}/history` | planned | #20 |
+| `GET /api/workspaces/{id}/watches`, `POST /api/workspaces/{id}/watches`, `DELETE /api/workspaces/{id}/watches/{watch_id}` | implemented | #21 |
+| `POST /api/workspaces/{id}/refresh?dry_run=true` | implemented | #21, #22 |
+| `GET /api/watches/{watch_id}/history` | implemented | #21, #22 |
 | `POST /api/brief` | implemented | #23 |
 
 Run: `uvicorn throughline.api.app:app --host 127.0.0.1 --port 8000` (`make app`) or `create_app(Settings(...))` in code.
@@ -110,7 +110,7 @@ Request: `{"question": "...", "as_of": "2023-11-01"}`. `as_of` is optional and m
 }
 ```
 
-`state` is `answered` or `abstain` (an `error` state becomes the `ask_failed` error above). An abstain card has `answer: null`, `sources: []` and `abstain: {"reason": "...", "message": "...", "missing_terms": ["..."], "missing": ["..."], "related": [{"title": "...", "outlet": "...", "url": "...", "published_at": "..."}], "note": null}` (`missing` repeats `missing_terms`; `related` has at most 5 items). `changed_since_as_of` (SPEC 6.3) is not returned yet: it arrives with the as-of slider issue as an added top-level key.
+`state` is `answered` or `abstain` (an `error` state becomes the `ask_failed` error above). An abstain card has `answer: null`, `sources: []` and `abstain: {"reason": "...", "message": "...", "missing_terms": ["..."], "missing": ["..."], "related": [{"title": "...", "outlet": "...", "url": "...", "published_at": "..."}], "note": null}` (`missing` repeats `missing_terms`; `related` has at most 5 items). `changed_since_as_of` (SPEC 6.3, D-125) is `null` unless the body has `compare_now: true` with an `as_of`; then it is `true` or `false` and `newer_sources` lists up to 5 `{title, outlet, url, published_at}` published after the as-of date. A plain date means the whole day (D-126).
 
 ## GET /api/workspaces/{id}/history (implemented)
 
@@ -198,9 +198,21 @@ Body `{"published_at": "2024-03-01", "text": "...", "title": "..."}` (`published
 
 `GET /api/watches/{watch_id}/history` returns `{"watch_id": 2, "checks": [<check>, ...]}` oldest first; a flip also carries `previous: <check>` and `superseded_note`.
 
+Additive keys (D-120 to D-127): a check also has `watch_id`, `question`, `as_of`, `previous_check_id`, `error` and, when it flipped, `diff`:
+
+```json
+{"diff": {"old": {"answer": "No, ...", "verdict": "no", "verdict_kind": "yes_no", "state": "answered", "as_of": null,
+                  "checked_at": "...", "sources": [{"n": 1, "title": "...", "outlet": "...", "url": "...", "published_at": "..."}]},
+          "new": {"...": "same keys"},
+          "caused_by": [{"n": 3, "title": "...", "outlet": "Engadget", "url": "https://...", "published_at": "2023-11-30T14:00:50+00:00"}],
+          "explanation": "The answer changed from 'no' to 'yes' after \"...\" (Engadget, 2023-11-30) was added."}}
+```
+
+`status` is `checked`, `not_checked_quota` or `error` (`error` holds a fixed safe message and is never a change). `POST .../watches` returns `already_watching: true` for a question already watched; at most 10 active watches per workspace (422 `too_many_watches`). History items also carry the stored `answer`, and a flip carries `previous` and `superseded_note`.
+
 ### POST /api/workspaces/{id}/refresh
 
-`?dry_run=true` returns `{"estimated_calls": 2, "watches": 3, "nothing_new_since": null}` (or `nothing_new_since: "<time>"` with 0 calls). Without `dry_run` it returns `{"checked": 3, "changed": 1, "not_checked_quota": 0, "checks": [<check>, ...]}`.
+`?dry_run=true` returns `{"estimated_calls": 2, "watches": 3, "nothing_new_since": null}` (or `nothing_new_since: "<time>"` with 0 calls). Without `dry_run` it returns `{"checked": 3, "changed": 1, "not_checked_quota": 0, "errors": 0, "nothing_new_since": null, "checks": [<check>, ...]}`; `checks` holds only the watches that were re-asked or could not be. The estimate adds `active_watches` and `not_checked_quota`. A watch is re-asked only when the workspace has changed since its last good check (D-121).
 
 ### POST /api/brief
 

@@ -19,7 +19,7 @@ from typing import Any, TypeVar
 
 from throughline.workspaces import Workspace, load_workspaces, require_writable
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 SCHEMA_FILE = Path(__file__).with_name("schema.sql")
 DEFAULT_DB_PATH = "data/app.db"
 
@@ -90,6 +90,7 @@ class WatchRow:
     question: str
     created_at: str
     active: bool = True
+    as_of: str | None = None
 
 
 @dataclass(frozen=True)
@@ -105,6 +106,11 @@ class WatchCheckRow:
     changed: bool = False
     new_source_ids: list[Any] | None = None
     status: str = "checked"
+    answer_json: dict[str, Any] | None = None
+    diff_json: dict[str, Any] | None = None
+    previous_id: int | None = None
+    error: str | None = None
+    marker: str | None = None
 
 
 @dataclass(frozen=True)
@@ -141,6 +147,7 @@ class QuotaDayRow:
 
 _BOOL_FIELDS = {"read_only", "active", "changed", "cache_hit"}
 _JSON_FIELDS = {"evidence_ids", "new_source_ids"}
+_OBJECT_FIELDS = {"answer_json", "diff_json"}  # nullable JSON objects
 
 
 def _build(cls: type[T], row: sqlite3.Row) -> T:
@@ -153,6 +160,8 @@ def _build(cls: type[T], row: sqlite3.Row) -> T:
             v = bool(v)
         elif f.name in _JSON_FIELDS:
             v = json.loads(v) if v else []
+        elif f.name in _OBJECT_FIELDS:
+            v = json.loads(v) if v else None
         values[f.name] = v
     return cls(**values)
 
@@ -160,14 +169,44 @@ def _build(cls: type[T], row: sqlite3.Row) -> T:
 def _encode(values: Mapping[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for k, v in values.items():
-        if k in _JSON_FIELDS and not isinstance(v, str) and v is not None:
-            v = json.dumps(v)
+        if (k in _JSON_FIELDS or k in _OBJECT_FIELDS) and not isinstance(v, str) and v is not None:
+            v = json.dumps(v, ensure_ascii=False)
         elif isinstance(v, bool):
             v = int(v)
         elif isinstance(v, datetime | date):
             v = v.isoformat()
         out[k] = v
     return out
+
+
+_WATCH_CHECK_COLUMNS = (
+    "id, watch_id, checked_at, known_at, verdict, verdict_kind, answer_text, evidence_ids, "
+    "changed, new_source_ids, status"
+)
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Bring a version 1 database to version 2 (watch ``as_of``; watch_check answer, diff,
+    previous and error, and the ``error`` status). Existing rows are kept."""
+    if "as_of" not in {r["name"] for r in conn.execute("PRAGMA table_info(watch)")}:
+        conn.execute("ALTER TABLE watch ADD COLUMN as_of TEXT")
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(watch_check)")}
+    if "answer_json" in cols:
+        return
+    # The CHECK on status cannot be altered in place, so the table is rebuilt.
+    conn.execute("ALTER TABLE watch_check RENAME TO watch_check_v1")
+    conn.executescript(_watch_check_ddl())
+    conn.execute(
+        f"INSERT INTO watch_check ({_WATCH_CHECK_COLUMNS}) "
+        f"SELECT {_WATCH_CHECK_COLUMNS} FROM watch_check_v1"
+    )
+    conn.execute("DROP TABLE watch_check_v1")
+
+
+def _watch_check_ddl() -> str:
+    text = SCHEMA_FILE.read_text(encoding="utf-8")
+    start = text.index("CREATE TABLE IF NOT EXISTS watch_check")
+    return text[start : text.index(");", start) + 2]
 
 
 class Database:
@@ -199,6 +238,7 @@ class Database:
             except sqlite3.DatabaseError:
                 pass
             conn.executescript(SCHEMA_FILE.read_text(encoding="utf-8"))
+            _migrate(conn)
             conn.execute(
                 "INSERT OR IGNORE INTO schema_version (version, applied_at) VALUES (?, ?)",
                 (SCHEMA_VERSION, utc_now()),
@@ -357,11 +397,27 @@ class Repo:
         return self._update("job", "id", job_id, values)
 
     # --- watch and checks ------------------------------------------------------------
-    def insert_watch(self, workspace_id: str, question: str) -> int:
+    def insert_watch(self, workspace_id: str, question: str, as_of: str | None = None) -> int:
         return self._insert(
             "watch",
-            {"workspace_id": workspace_id, "question": question, "created_at": utc_now()},
+            {
+                "workspace_id": workspace_id,
+                "question": question,
+                "created_at": utc_now(),
+                "as_of": as_of,
+            },
         )
+
+    def article_marker(self, workspace_id: str) -> str | None:
+        """What a watch check saw of the workspace: newest ``ready`` write time and the count.
+        It changes when an article is added or re-written; None for a workspace with none."""
+        with self.db.connect() as conn:
+            row = conn.execute(
+                "SELECT MAX(ingested_at) AS t, COUNT(*) AS n FROM article "
+                "WHERE workspace_id = ? AND status = 'ready'",
+                (workspace_id,),
+            ).fetchone()
+        return f"{row['t']}|{row['n']}" if row and row["n"] else None
 
     def get_watch(self, watch_id: int) -> WatchRow | None:
         return self._one(WatchRow, "SELECT * FROM watch WHERE id = ?", (watch_id,))

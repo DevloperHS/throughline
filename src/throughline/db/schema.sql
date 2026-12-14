@@ -57,7 +57,8 @@ CREATE TABLE IF NOT EXISTS watch (
     workspace_id TEXT NOT NULL REFERENCES workspace(id),
     question TEXT NOT NULL,
     created_at TEXT NOT NULL,
-    active INTEGER NOT NULL DEFAULT 1
+    active INTEGER NOT NULL DEFAULT 1,
+    as_of TEXT
 );
 
 CREATE TABLE IF NOT EXISTS watch_check (
@@ -72,7 +73,13 @@ CREATE TABLE IF NOT EXISTS watch_check (
     evidence_ids TEXT NOT NULL DEFAULT '[]',
     changed INTEGER NOT NULL DEFAULT 0,
     new_source_ids TEXT NOT NULL DEFAULT '[]',
-    status TEXT NOT NULL DEFAULT 'checked' CHECK (status IN ('checked', 'not_checked_quota'))
+    status TEXT NOT NULL DEFAULT 'checked'
+        CHECK (status IN ('checked', 'not_checked_quota', 'error')),
+    answer_json TEXT,
+    diff_json TEXT,
+    previous_id INTEGER,
+    error TEXT,
+    marker TEXT
 );
 
 CREATE TABLE IF NOT EXISTS ask_history (

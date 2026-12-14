@@ -25,7 +25,7 @@ import re
 import time
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from throughline.answer import abstain as abstain_mod
@@ -100,6 +100,19 @@ def parse_cutoff(value: date | datetime | str | None) -> datetime | None:
     except ValueError:
         return None
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+
+
+def as_of_cutoff(value: date | datetime | str | None) -> datetime | None:
+    """The last instant an as-of date allows. A plain date (``2023-11-22``) means the whole day
+    (SPEC 6.3: nothing published after that date), so it ends at 23:59:59.999999 UTC; a full
+    timestamp is used as given (D-126)."""
+    cutoff = parse_cutoff(value)
+    if cutoff is None:
+        return None
+    day_only = (isinstance(value, date) and not isinstance(value, datetime)) or (
+        isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value.strip()) is not None
+    )
+    return cutoff + timedelta(days=1) - timedelta(microseconds=1) if day_only else cutoff
 
 
 def _after(meta: ArticleMeta | None, cutoff: datetime | None) -> bool:
@@ -393,7 +406,7 @@ async def ask(
         return finish()
 
     gate = cfg.answerable_gate if answerable_gate is None else answerable_gate
-    cutoff = parse_cutoff(as_of if as_of is not None else known_at)
+    cutoff = as_of_cutoff(as_of) if as_of is not None else parse_cutoff(known_at)
     try:
         await _run(
             result, tally, workspace, question, graph, catalog, client, as_of, known_at, purpose,

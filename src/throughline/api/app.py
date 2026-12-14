@@ -18,6 +18,7 @@ from pydantic import BaseModel
 
 from throughline import __version__
 from throughline.answer import ask as run_ask
+from throughline.answer import load_answer_config
 from throughline.answer.catalog import CorpusCatalog, SourceCatalog
 from throughline.api.catalog import DbCatalog
 from throughline.api.errors import (
@@ -29,9 +30,11 @@ from throughline.api.errors import (
 from throughline.api.graphs import GraphPool
 from throughline.api.routes_brief import router as brief_router
 from throughline.api.routes_sources import router as sources_router
+from throughline.api.routes_watch import router as watch_router
 from throughline.api.settings import GRAPH_PROBE_SECONDS, Settings
 from throughline.db.repo import AskRow, Repo
 from throughline.llm.ledger import summarize
+from throughline.watch.asof import changed_since
 from throughline.workspaces import Workspace, load_workspaces
 
 log = logging.getLogger("throughline.api")
@@ -44,6 +47,7 @@ _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 class AskBody(BaseModel):
     question: str
     as_of: str | None = None
+    compare_now: bool = False
 
 
 class AppState:
@@ -228,6 +232,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             log.warning("ask ended in error state: %s", (answer.error or "").split(":")[0])
             return _ask_failed(question)
         payload = answer.to_dict()
+        payload["changed_since_as_of"] = None  # unknown unless compare_now was asked (D-125)
+        payload["newer_sources"] = []
+        if body.compare_now and as_of is not None:
+            try:
+                graph = await c.pool.get(ws)
+                changed, newer = await changed_since(
+                    graph,
+                    c.catalog(ws),
+                    question,
+                    answer,
+                    c.settings.answer_config or load_answer_config(),
+                )
+                payload["changed_since_as_of"], payload["newer_sources"] = changed, newer
+            except Exception as exc:  # the answer stands; the note is simply absent
+                log.warning("compare_now failed: %s", type(exc).__name__)
         ask_id = c.repo.insert_ask(ws.id, question, payload["as_of"], payload)
         return {**payload, "ask_id": ask_id}
 
@@ -252,6 +271,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(router)
     app.include_router(brief_router)
     app.include_router(sources_router)  # issues #17 to #19
+    app.include_router(watch_router)  # issues #21, #22
     if (WEB_DIR / "index.html").is_file():
         app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
     return app

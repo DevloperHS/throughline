@@ -32,7 +32,7 @@ def test_schema_creates_every_table_and_version(tmp_path):
             r["name"] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
         }
     assert TABLES <= names
-    assert db.schema_version() == 1
+    assert db.schema_version() == 2
 
 
 def test_seed_is_idempotent_and_flags_read_only(repo):
