@@ -1,6 +1,56 @@
 # Limits ledger
 
-Measured limits of the product, one section per measurement. Add new sections below; keep numbers and the date they were taken.
+Every limit we hit while building Throughline on a $0 stack, how it was measured, what it cost, what we fixed and what we did not. The detailed per-measurement sections follow the ledger table. Numbers carry the date they were taken (2026-12-14 and 2026-12-15) and point at a file or decision.
+
+## Summary
+
+1. The free tier, not the code, set the shape of the system: one extraction call per article (213 real calls for 609 articles against an estimated 13,428 for the stock pipeline) and a pinned answer model with 500 requests a day.
+2. The benchmark is partial: 168 of 200 sample questions were completed by both systems because the daily quota ran out. Graph 90 right, vector 80, not significant (McNemar p=0.154). We make no claim over vector RAG.
+3. The answer path is slow on HydraDB: the optional answerable check cost 31 to 40 s, retrieval 3 to 7 s, graph wall time p50 11.86 s and p95 35.09 s.
+4. Extraction is the weakest part: strict precision 50% and lenient 83% on 30 hand-judged relations (small sample). Fixes (rules v3) apply only to new ingests, so the built-in graph stays as published.
+5. Scoring and data limits remain: no official split, both systems abstain about half the time, the vector baseline has no citation retry, and URL fetch worked on 15 of 20 URLs.
+
+## Ledger
+
+PR numbers link to `https://github.com/DevloperHS/throughline/pull/N`. D-numbers are rows in [DECISIONS.md](DECISIONS.md).
+
+| # | Limit | What happened | How measured | Impact | Fixed (PR, decision) | Not fixed, and why |
+|---|---|---|---|---|---|---|
+| 1 | Gemma 4 31B free tier: 16K tokens a minute | The first pinned answer model could hold about 1.6K tokens of evidence; asks took 70 to 130 s; 0 of 9 answerable live questions were answered | D-019, D-047 (live runs of 12 questions) | Answers abstained because the right chunk rarely fit in the context | Switched answers and eval to `gemini-3.1-flash-lite` (250K TPM): same 12 questions ran with about 4.1K tokens in, 14 s median per ask, 3 answered. [#53](https://github.com/DevloperHS/throughline/pull/53), D-047 | Gemma stays only as a last resort in the product answer chain |
+| 2 | Pinned model: 500 requests a day | The shared daily quota ran out near the end of the benchmark; 168 of 200 questions completed by both systems (32 not run) | `data/results/not_run.txt`, [results.md](results.md), D-132 | Partial benchmark; accuracy figures rest on 168 questions; no win claim | Sample cut from 500 to 200 plus a 30-question dev draw (D-047); not-run rows kept visible, never back-filled with another model; report counts them separately ([#61](https://github.com/DevloperHS/throughline/pull/61), D-130, D-132) | The 32 missing questions need a fresh quota day (`make eval` runs only the missing pairs). The quota was shared with live checks of other work; a reservation was not made |
+| 3 | HydraDB `check_answerable` scan | On HydraDB it spent 31 of 31 to 33 s in 5 paged `match_edges` calls (a scan of every relation, no cache); on SQLite the same call takes 0.15 s | D-048 (profiled on 12 real questions) | The gate never returned `not_answerable` and cost 31 to 40 s | Gate made optional and off by default; abstain comes from empty evidence or the model's own "Insufficient information." ([#53](https://github.com/DevloperHS/throughline/pull/53), D-048) | The store has no cheaper read. A SQLite copy would serve asks about 5 times faster, but that is an architecture choice left open |
+| 4 | HydraDB retrieve latency | `retrieve` costs 3 to 7 s (15 `match_edges` plus 22 `match_nodes` round trips); graph wall time p50 11.86 s, p95 35.09 s against vector 4.11 s and 24.63 s | D-048, [results.md](results.md) | Asks are 3 times slower at the median than the vector baseline | None on our side; one connection is already reused | Needs a change in the store or a SQLite read copy |
+| 5 | 512-token chunk holds the exact fact about 60% of the time | At the 6-passage budget the shown passages held 0.60 of the gold supporting sentences and 0.73 of the gold articles | D-049 (24 seeded questions, no LLM) | Many answerable questions abstain: the right article is present but the chunk shown lacks the fact | Budget raised to 6,000 tokens (6 passages, SelfGraph's cap) and prompt context to 4,000 ([#53](https://github.com/DevloperHS/throughline/pull/53), D-049). Adding 1,500 characters per article raised coverage by only 0.00 to 0.05, so it was not built | The chunk size is the real limit, not the model. Full article bodies would reach 0.73 at several thousand more tokens per call |
+| 6 | Word-level citation check rejects connectives | The check failed 2 of 3 answered questions on one connective word ("while") | D-049 | Correct answers were rejected or retried | Prompt `answer.v1` edited once to join facts with "and"; after: 2 answered, both passed ([#53](https://github.com/DevloperHS/throughline/pull/53), D-049). A failed check is still never hidden (D-112) | The check stays strict and word-level on purpose; other connectives may still trip it |
+| 7 | SelfGraph `TypeError` on rewrite | `'>' not supported between 'datetime.datetime' and 'int'` in `_ops.resettle_endpoints`: 4 articles failed in the full run; in the clean-clone SQLite rebuild 2 of 609 stay unwritten | D-040, [results.md](results.md) (607 of 609 written) | A full cache replay is not a no-op on the graph; SQLite rebuild is 2 articles short | Default is resume, not replay (skips done URLs, 0 writes); retry in the next resume run wrote the 4 (D-040) | Not fixed. SelfGraph is pinned (D-023). Not reported upstream: D-040 says "to report upstream", and the repo has no record that it was filed |
+| 8 | Free-tier 503s | 74 "high demand" 503 retries during the 609-article ingest, 0 429s, 213 calls, about 589 s of waiting; model latency mean 6.84 s, p95 12.66 s | `data/results/ingest_builtin_summary.json` | Ingest took 1,400 s wall (4 runs); 1 call error | Ratio-based stop rule and cooldown, resumable ingest ([#50](https://github.com/DevloperHS/throughline/pull/50), D-039) | Provider capacity is not ours to fix |
+| 9 | Extraction precision | Strict precision 15/30 = 50% (Wilson 95%: 33% to 67%); lenient 25/30 = 83%; dates ignored 18/30 = 60%. n is 30 | [extraction-spot-check.md](extraction-spot-check.md), section below | Wrong or stale facts can reach an answer | Rules `v3` (CEO_OF wording, former roles, date precision, ANNOUNCED): built-in 1,908 relations to 1,642 offline ([#62](https://github.com/DevloperHS/throughline/pull/62), D-140 to D-145) | Not applied to the built-in graph (frozen to match the benchmark). Precision on v3 and recall were not measured. Prompt fixes not applied (D-146) |
+| 10 | v3 rules only for new ingests | The published benchmark uses the v2 graph; user workspaces use v3 | D-140, D-145 | Benchmark numbers describe v2 extraction, not what a new user gets | Replay test pins v2 at 1,908 relations (`tests/unit/test_extract_replay.py`) | A rerun with v3 needs quota that is gone |
+| 11 | No official split | MultiHop-RAG has one split and no train or test partition | D-070, [results.md](results.md) | Cannot claim a held-out test | Seeded stratified sample (seed 20261215) and a disjoint 30-question dev draw; tuning only on the dev draw | Cannot be fixed; it is the dataset |
+| 12 | Both systems abstain about half the time | Abstain rate 51.8% (graph) and 54.4% (vector); abstain precision 24.1% and 21.7% | [results.md](results.md) | An abstain on an answerable question scores wrong; null slice (100% and 95.2%) looks better than it is | Reported, not hidden | Prompt loosening was tried and reverted (D-046): the abstains come from the evidence |
+| 13 | Vector baseline has no citation retry | Graph retries once when the citation check fails; vector does not | D-073, [results.md](results.md) | Small advantage to the graph side | Disclosed in the results | Left in place: the check needs the graph |
+| 14 | URL fetch | 15 of 20 URLs (75%) fetched and extracted; 2 blocked (403), 2 http errors (404, 406), 1 unreachable | Section below, D-086 | A quarter of URLs need a retry or pasted text | Per-URL failure reasons, Retry and Paste text ([#54](https://github.com/DevloperHS/throughline/pull/54), [#59](https://github.com/DevloperHS/throughline/pull/59)) | Plain GET only: no JavaScript, no login, robots.txt not consulted. Sample is 20 URLs from 2023 |
+| 15 | Wrong dates from pages | Mashable page gave 2026-11-30 for a 2023 article (from a `<time>` tag) | Section below | A wrong date moves a fact on the timeline | Date is editable by the user (D-097) | A page with only a `<time>` tag can still be wrong until corrected |
+| 16 | Date is a publication-date proxy | 95% of spot-checked facts carry the article's publication date, not the event date | [extraction-spot-check.md](extraction-spot-check.md) | "As of" answers use when something was reported, not when it happened | v3: month-only and bare-year dates fall back to the article date with `date_source` (D-143) | Event dates inside text are not extracted beyond that |
+| 17 | The weak flip | Adding the 2023-12-18 TechCrunch article alone did not flip the OpenAI answer; the 2023-11-30 Engadget piece did, and it rests on passing mentions, not a "returned as CEO" article | D-129 | The demo flip is real but thin | Demo uses base articles plus the Engadget article, and says so | No cleaner flip article was found in the time available |
+| 18 | Disk full incident | Not documented in the repository (no decision, issue comment or file records it) | none | Unknown | None recorded | Not verified; add the facts here if the owner has them |
+
+## What we would do next
+
+Ranked by expected effect on trust in the answers.
+
+1. Finish the benchmark: run the 32 missing questions on a fresh quota day, then the full 2,556-question set, with the quota reserved for the benchmark alone. Without this there is no claim to make.
+2. Re-extract with prompt `extract.v3` and re-measure precision on a fresh hand sample of 30 or more, plus a recall check. Today the fixes are measured only by how many relations change.
+3. Cut ask latency: a SQLite read copy of the graph (about 5 times faster in D-048) or a cheaper HydraDB read, so the answerable gate can be turned on.
+4. Fix the evidence limit: larger or sentence-aware chunks so the exact fact is in the passage shown (the 60% finding, D-049).
+5. Report the SelfGraph `TypeError` upstream with the reproduction from D-040, and drop the 2-article gap.
+6. Give the vector baseline the same citation retry, and score free-text yes/no answers more leniently, so the comparison is closer to like for like.
+7. Measure fetch success on a fresh list of URLs, and honour robots.txt.
+
+## Measurements
+
+Detail behind the ledger, one section per measurement.
+
 
 ## URL fetch success (M-02)
 

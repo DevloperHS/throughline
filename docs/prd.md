@@ -1,9 +1,9 @@
 # Throughline — Product Requirements (v3: product, $0 stack)
 
 Hackathon: Prove It, the HydraDB Hackathon (https://luma.com/hlswhrnt). Deadline **Dec 15, 2026, 9:00 AM IST**. Built by Harsh (@devloperhs).
-Inputs: [research.md](research.md), [scope.md](scope.md), [free-stack.md](free-stack.md). Facts are cited; anything unconfirmed is tagged **(unverified)** or sits in Open Questions.
+Inputs: research.md, scope.md, free-stack.md. Facts are cited; anything unconfirmed is tagged **(unverified)** or sits in Open Questions.
 
-**History.** v1: [prd-v1.md](prd-v1.md). v2: $0 stack, build → limits → fix → bench: [prd-v2.md](prd-v2.md). **v3 (Dec 14, ~3:45 PM IST):** v2 was a benchmark with a UI on one fixed corpus. Harsh approved turning it into a product: bring your own sources, watched questions, evidence brief. The benchmark is now the proof that runs on the built-in workspace, not the product. Conflict badge moved to stretch.
+**History.** v1: prd-v1.md. v2: $0 stack, build → limits → fix → bench: prd-v2.md. **v3 (Dec 14, ~3:45 PM IST):** v2 was a benchmark with a UI on one fixed corpus. Harsh approved turning it into a product: bring your own sources, watched questions, evidence brief. The benchmark is now the proof that runs on the built-in workspace, not the product. Conflict badge moved to stretch.
 
 ## Problem Statement
 Analysts who track news (comms and PR, OSINT, competitive intel, risk) keep a standing list of questions: "is X still the case?", "who is linked to whom?", "did anything change since last week?". Today they re-search and re-read by hand, can't show which report said what and when, and don't notice when a new article quietly changes an old answer. Keyword or vector search returns passages that look relevant but not how documents connect, which report is newer, or whether the sources say anything at all. Throughline lets an analyst point it at their own sources (URLs or an RSS feed), ask questions answered from a versioned graph with the path and numbered citations, **watch** the questions that matter so a new article that changes an answer is flagged with old vs new and the source that caused it, and export a dated evidence brief. The organizer's framing: RAG "can't tell you how documents connect, or which fact stopped being true last month" (announce post https://x.com/i/status/2131640619781312905).
@@ -18,7 +18,7 @@ Analysts who track news (comms and PR, OSINT, competitive intel, risk) keep a st
 **Why it recurs:** a watched question is a standing job that never finishes; every new article is a reason to come back and re-check. That recurring value is the hypothesis for a monthly per-seat subscription (comparable products are **(unverified)**; no customer interviews; no price is claimed). **Wedge: trust.** Every answer is checkable (path + numbered sources + citation check), refuses to guess, and costs the user nothing per added article on a free LLM tier (about one LLM call per article, counted and shown).
 
 ## Constraints: $0 stack
-Hard rule: no card charged, nothing paid. Anything that needs a card or a payment method is a **fallback only with Harsh's explicit ok**, not part of the plan. Status tags: [docs] = official docs fetched Dec 14 2026; [3rd] = third-party page, read by us, not official; [unverified] = could not confirm, Harsh must check. Full tables and quotes in [free-stack.md](free-stack.md).
+Hard rule: no card charged, nothing paid. Anything that needs a card or a payment method is a **fallback only with Harsh's explicit ok**, not part of the plan. Status tags: [docs] = official docs fetched Dec 14 2026; [3rd] = third-party page, read by us, not official; [unverified] = could not confirm, Harsh must check. Full tables and quotes in free-stack.md.
 
 | Piece | Primary (free) | Why / limits | Fallbacks (in order) |
 |---|---|---|---|
