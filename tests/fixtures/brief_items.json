@@ -1,0 +1,252 @@
+{
+ "workspace": {
+  "id": "my",
+  "name": "My workspace",
+  "article_count": 12,
+  "min_published": "2023-09-26",
+  "max_published": "2023-12-25"
+ },
+ "generated_at": "2023-12-26T10:00:00+00:00",
+ "items": [
+  {
+   "question": "Did Acme Corp acquire Beta Inc?",
+   "as_of": "2023-12-01",
+   "answer": {
+    "question": "Did Acme Corp acquire Beta Inc?",
+    "workspace_id": "my",
+    "as_of": "2023-12-01",
+    "state": "answered",
+    "answer": "Yes. Acme Corp agreed to buy Beta Inc in October [1], and the deal closed in November [2].",
+    "verdict": {
+     "kind": "yes_no",
+     "value": "yes"
+    },
+    "path": [
+     {
+      "from": "Acme Corp",
+      "relation": "ACQUIRED",
+      "date": "2023-11-02",
+      "to": "Beta Inc",
+      "sources": [
+       1,
+       2
+      ],
+      "reversed": false
+     }
+    ],
+    "path_truncated": false,
+    "sources": [
+     {
+      "n": 1,
+      "title": "Acme to buy Beta in $2bn deal",
+      "outlet": "Daily Wire Example",
+      "url": "https://news.example/acme-beta",
+      "published_at": "2023-10-07T00:00:00+00:00",
+      "passage": "Acme Corp said on Saturday it had agreed to acquire Beta Inc for $2 billion.",
+      "kind": "passage",
+      "how": "source_ids"
+     },
+     {
+      "n": 2,
+      "title": "Acme completes Beta purchase",
+      "outlet": "Example Times",
+      "url": "https://news.example/acme-closes",
+      "published_at": "2023-11-02T00:00:00+00:00",
+      "passage": "The acquisition of Beta Inc by Acme Corp closed on Thursday.",
+      "kind": "passage",
+      "how": "source_ids"
+     }
+    ],
+    "citation_check": {
+     "passed": true,
+     "problems": [],
+     "retried": false,
+     "checked": true
+    },
+    "cost": {
+     "calls": 1,
+     "tokens_in": 2100,
+     "tokens_out": 180,
+     "seconds": 3.2,
+     "spent_usd": 0.0,
+     "model": "gemini-3.1-flash-lite"
+    }
+   }
+  },
+  {
+   "question": "Who leads Gamma Ltd?",
+   "as_of": null,
+   "answer": {
+    "question": "Who leads Gamma Ltd?",
+    "workspace_id": "my",
+    "state": "answered",
+    "answer": "Gamma is led by Dana *Fox* [1] and <b>Lee</b> [3].",
+    "verdict": {
+     "kind": "entity",
+     "value": "dana fox"
+    },
+    "path": [],
+    "sources": [
+     {
+      "n": 1,
+      "title": "Gamma [names] new chief | profile",
+      "outlet": "Example_Outlet",
+      "url": "https://news.example/gamma?a=1&b=<2>",
+      "published_at": "2023-09-30",
+      "passage": "Dana Fox\n\ntook over as chief executive.\n# not a heading",
+      "kind": "passage",
+      "how": "source_ids"
+     },
+     {
+      "n": 3,
+      "title": "Gamma board shake-up",
+      "outlet": null,
+      "url": null,
+      "published_at": null,
+      "passage": "Lee joined the board.",
+      "kind": "passage",
+      "how": "source_ids"
+     }
+    ],
+    "citation_check": {
+     "passed": false,
+     "problems": [
+      {
+       "kind": "unsupported",
+       "sentence": "Lee leads Gamma",
+       "cited": [
+        3
+       ],
+       "missing": [
+        "leads"
+       ]
+      }
+     ],
+     "retried": true,
+     "checked": true
+    },
+    "cost": {
+     "calls": 2,
+     "tokens_in": 2100,
+     "tokens_out": 180,
+     "seconds": 3.2,
+     "spent_usd": 0.0,
+     "model": "gemini-3.1-flash-lite"
+    }
+   }
+  },
+  {
+   "question": "What did Delta announce on Mars?",
+   "as_of": "2023-10-01",
+   "answer": {
+    "question": "What did Delta announce on Mars?",
+    "workspace_id": "my",
+    "state": "abstain",
+    "answer": null,
+    "verdict": {
+     "kind": "abstain",
+     "value": "abstain"
+    },
+    "sources": [],
+    "citation_check": {
+     "passed": true,
+     "problems": [],
+     "checked": false
+    },
+    "abstain": {
+     "reason": "no_evidence",
+     "message": "Insufficient information in these sources.",
+     "missing": [
+      "any article about Delta on Mars"
+     ],
+     "related": [
+      {
+       "title": "Delta opens new office",
+       "url": "https://news.example/delta-office"
+      }
+     ]
+    },
+    "cost": {
+     "calls": 0,
+     "tokens_in": 2100,
+     "tokens_out": 180,
+     "seconds": 3.2,
+     "spent_usd": 0.0,
+     "model": "gemini-3.1-flash-lite"
+    }
+   }
+  },
+  {
+   "watch": {
+    "watch_id": 1,
+    "question": "Is Epsilon Corp still independent?",
+    "checks": [
+     {
+      "id": 1,
+      "watch_id": 1,
+      "checked_at": "2023-11-01T09:00:00+00:00",
+      "known_at": "2023-11-01T09:00:00+00:00",
+      "verdict": "yes",
+      "verdict_kind": "yes_no",
+      "answer_text": "Yes, Epsilon remains independent [1].",
+      "evidence_ids": [
+       "https://news.example/eps-1"
+      ],
+      "changed": false,
+      "new_source_ids": [],
+      "status": "checked"
+     },
+     {
+      "id": 2,
+      "watch_id": 1,
+      "checked_at": "2023-12-01T09:00:00+00:00",
+      "known_at": "2023-12-01T09:00:00+00:00",
+      "verdict": "no",
+      "verdict_kind": "yes_no",
+      "answer_text": "No, Epsilon was acquired by Zeta [1].",
+      "evidence_ids": [
+       "https://news.example/eps-1",
+       "https://news.example/eps-2"
+      ],
+      "changed": true,
+      "new_source_ids": [
+       "https://news.example/eps-2"
+      ],
+      "status": "checked"
+     }
+    ]
+   },
+   "caused_by": [
+    {
+     "id": "https://news.example/eps-2",
+     "title": "Zeta buys Epsilon",
+     "url": "https://news.example/eps-2",
+     "published_at": "2023-11-28"
+    }
+   ]
+  },
+  {
+   "watch": {
+    "watch_id": 2,
+    "question": "Is Theta Inc profitable?",
+    "checks": [
+     {
+      "id": 3,
+      "watch_id": 1,
+      "checked_at": "2023-12-01T09:00:00+00:00",
+      "known_at": "2023-12-01T09:00:00+00:00",
+      "verdict": "yes",
+      "verdict_kind": "yes_no",
+      "answer_text": "Yes [1].",
+      "evidence_ids": [
+       "https://news.example/theta"
+      ],
+      "changed": false,
+      "new_source_ids": [],
+      "status": "checked"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -16,7 +16,7 @@ Local only (`127.0.0.1`), JSON, no auth. Base path `/api`. This is the data cont
 | `GET /api/workspaces/{id}/watches`, `POST /api/workspaces/{id}/watches`, `DELETE /api/workspaces/{id}/watches/{watch_id}` | planned | #20 |
 | `POST /api/workspaces/{id}/refresh?dry_run=true` | planned | #20 |
 | `GET /api/watches/{watch_id}/history` | planned | #20 |
-| `POST /api/brief` | planned | #22 |
+| `POST /api/brief` | implemented | #23 |
 
 Run: `uvicorn throughline.api.app:app --host 127.0.0.1 --port 8000` (`make app`) or `create_app(Settings(...))` in code.
 
@@ -172,4 +172,4 @@ Retry returns `{"job_id": 4, "article_id": 11, "state": "queued"}`. PATCH body `
 
 ### POST /api/brief
 
-Body `{"ask_id": 7}` or `{"watch_id": 2}`. Returns `text/markdown` with `Content-Disposition: attachment; filename="throughline-brief-<n>.md"`.
+Body `{"workspace_id": "my", "ask_ids": [7], "watch_ids": [2], "include_changes": true, "title": null}` (D-110). Built from stored `ask_history` and `watch_check` rows only: no LLM call, no graph call. Returns `{"filename": "throughline-brief-my-2026-12-15.md", "markdown": "...", "item_count": 2, "generated_at": "..."}`; with `?format=md` it returns `text/markdown` and `Content-Disposition: attachment; filename="throughline-brief-<workspace>-<YYYY-MM-DD>.md"`. 422 `nothing_to_export` when no ids are given, 404 for an unknown workspace, ask or watch (or one from another workspace). `include_changes=false` renders watches as unchanged rows. `GET /api/brief/print?workspace_id=my&ask_ids=7,8&watch_ids=2` returns the same brief as a standalone printable HTML page (inline CSS, no scripts). A rendered sample is in [examples/brief-sample.md](examples/brief-sample.md).
