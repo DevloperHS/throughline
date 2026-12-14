@@ -54,8 +54,8 @@ The completed questions keep the sample's type mix: the largest share difference
 
 | System | Null abstained | Abstain precision | Evidence-hit rate |
 | --- | --- | --- | --- |
-| graph | 21 / 23 | 24.1% | 69.5% |
-| vector | 20 / 23 | 21.7% | 58.1% |
+| graph | 21 / 21 | 24.1% | 69.5% |
+| vector | 20 / 21 | 21.7% | 58.1% |
 
 ## Cost and latency
 

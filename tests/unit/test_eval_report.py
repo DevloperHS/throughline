@@ -160,3 +160,11 @@ def test_generate_reports_coverage_and_writes_not_run(tmp_path):
     assert "q3\tcomparison_query\tgraph,vector" in text and "q0" not in text.replace("# ", "")
     settings = json.loads((tmp_path / "settings.json").read_text(encoding="utf-8"))
     assert settings["paired_n"] == 3 and settings["not_run"] == {"graph": 1, "vector": 1}
+
+
+def test_null_recall_excludes_not_run():
+    rows = [
+        row(qid="a", qtype="null_query", correct="1", abstained="1", state="abstain"),
+        quota_row(qid="b", qtype="null_query"),
+    ]
+    assert report.null_recall(rows, "graph") == (1, 1)

@@ -195,7 +195,9 @@ def summarise(rows: Sequence[Mapping[str, str]], system: str, slice_name: str) -
 
 
 def null_recall(rows: Sequence[Mapping[str, str]], system: str) -> tuple[int, int]:
-    pool = [r for r in rows if r["system"] == system and r["type"] == "null_query"]
+    pool = [
+        r for r in rows if r["system"] == system and r["type"] == "null_query" and not is_not_run(r)
+    ]
     return sum(int(r["correct"]) for r in pool), len(pool)
 
 

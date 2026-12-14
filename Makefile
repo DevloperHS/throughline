@@ -1,4 +1,4 @@
-.PHONY: setup lint fmt test app ingest eval eval-full eval-fresh eval-dev eval-index
+.PHONY: setup lint fmt test app ingest eval eval-full eval-fresh eval-dev eval-index eval-replay
 
 setup:
 	python -m venv .venv && . .venv/bin/activate && pip install -e ".[dev,nlp,eval]"
@@ -39,3 +39,8 @@ eval-fresh:
 # The 30-question dev draw (the only data used for tuning).
 eval-dev:
 	python -m throughline.eval.runner --mode dev --systems graph,vector $(EVAL_ARGS)
+
+# Clean-checkout replay check (#34): re-answer the committed results from cache/eval/ with every
+# provider call blocked. Vector part needs `make eval-index`; graph part needs a HydraDB with the corpus.
+eval-replay:
+	bash scripts/verify_replay.sh
