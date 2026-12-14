@@ -32,8 +32,8 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
 | A-01 | Question box is first on screen with 3 example questions per workspace; empty workspace shows "Add sources to start" | Manual | #14 | todo |
-| A-02 | Loading state; empty input not submittable; server error shows "Something failed, try again" and keeps the question | Manual + API error test | #13, #14 | todo |
-| A-03 | Session history list; clicking re-shows the card without re-running | Manual; no new `llm_call` rows | #13, #14 | todo |
+| A-02 | Loading state; empty input not submittable; server error shows "Something failed, try again" and keeps the question | Manual + API error test | #13, #14 | wip |
+| A-03 | Session history list; clicking re-shows the card without re-running | Manual; no new `llm_call` rows | #13, #14 | wip |
 | A-04 | Card has short answer (Yes/No or entity where the question calls for it), path, sources | API schema test | #11, #14 | wip |
 | A-05 | Every factual sentence carries `[n]` matching a source row | Test on 20 stored answers | #11 | done |
 | A-06 | Source row: number, title, outlet, date, URL, passage; clicking a path hop highlights its source rows | Manual | #14 | todo |
