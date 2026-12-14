@@ -1,0 +1,31 @@
+# Answer pipeline settings (issue #11). Passed to `ask()` explicitly so eval can pin them.
+# Gemma 4 31B allows only 16K tokens a minute (config/providers.toml), so the whole prompt
+# (instructions + question + evidence) must stay small: the evidence budget below is the lever.
+
+[answer]
+prompt_version = "answer.v1"   # file src/throughline/prompts/answer.v1.txt, its hash is in the cache key
+role = "answer"                # model chain in providers.toml; eval purposes use eval.pinned_model
+max_output_tokens = 120
+temperature = 0.0
+# thinking = minimal comes from the model entry in providers.toml (thinkingLevel).
+
+[retrieval]
+k = 20                         # seed entities
+depth = 3
+retrieval_budget_tokens = 3000 # SelfGraph `budget_tokens`: it sets how many passages come back
+                               # (passages get 60% of it, about 480 tokens each; 1600 returns only one)
+context_budget_tokens = 1600   # what is put in the prompt after filtering: about 3 passages plus a
+                               # few relation lines, so one call is near 2K tokens in (Gemma: 16K/min)
+rerank = "lexical"             # off | lexical | embeddings; same passage recall, more relation recall
+kinds = ["passage", "relation"]  # record kinds shown to the model (entity rows are names only)
+
+[path]
+max_nodes = 8                  # more nodes collapse to the first 8, full list kept as path_all
+
+[abstain]
+related_titles = 3             # closest article titles listed on an abstain card
+
+# List-price equivalent in USD per million tokens, as `[price."<model>"]` with
+# `input_per_million` and `output_per_million`. Deliberately no entries: the price of
+# gemma-4-31b-it was not verifiable on the Gemini API pricing page for this issue (the model is
+# free tier only there), so `list_price_usd` is null and no number is invented.
