@@ -17,7 +17,8 @@ Local only (`127.0.0.1`), JSON, no auth. Base path `/api`. This is the data cont
 | `GET /api/workspaces/{id}/watches`, `POST /api/workspaces/{id}/watches`, `DELETE /api/workspaces/{id}/watches/{watch_id}` | implemented | #21 |
 | `POST /api/workspaces/{id}/refresh?dry_run=true` | implemented | #21, #22 |
 | `GET /api/watches/{watch_id}/history` | implemented | #21, #22 |
-| `POST /api/brief` | implemented | #23 |
+| `POST /api/brief` (`?format=md`), `GET /api/brief/print` | implemented | #23, #29 |
+| `GET /api/benchmark` | implemented | #29 |
 
 Run: `uvicorn throughline.api.app:app --host 127.0.0.1 --port 8000` (`make app`) or `create_app(Settings(...))` in code.
 
@@ -36,7 +37,7 @@ Every error, whatever the status, has this body. `message` is safe to show; it n
 | 403 | `workspace_read_only` | adding or editing sources in the built-in workspace |
 | 404 | `workspace_not_found`, `ask_not_found`, `source_not_found`, `job_not_found`, `not_found` | unknown id or path |
 | 409 | `not_retryable` | retry on a row that is not `failed` or `quota_wait` |
-| 422 | `empty_question`, `invalid_as_of`, `invalid_request` | empty or blank question, `as_of` not `YYYY-MM-DD`, wrong body |
+| 422 | `empty_question`, `question_too_long`, `invalid_as_of`, `invalid_request` | empty or blank question, a question over 500 characters (ask and watch), `as_of` not `YYYY-MM-DD`, wrong body |
 | 422 | `no_sources`, `too_many_urls` (over 25), `invalid_date`, `text_too_short` | add-sources and edit requests |
 | 500 | `ask_failed` | the ask pipeline failed (provider, graph); body also carries `question` so the UI keeps it. The failed ask is not stored |
 | 500 | `internal_error` | anything else |
@@ -217,3 +218,21 @@ Additive keys (D-120 to D-127): a check also has `watch_id`, `question`, `as_of`
 ### POST /api/brief
 
 Body `{"workspace_id": "my", "ask_ids": [7], "watch_ids": [2], "include_changes": true, "title": null}` (D-110). Built from stored `ask_history` and `watch_check` rows only: no LLM call, no graph call. Returns `{"filename": "throughline-brief-my-2026-12-15.md", "markdown": "...", "item_count": 2, "generated_at": "..."}`; with `?format=md` it returns `text/markdown` and `Content-Disposition: attachment; filename="throughline-brief-<workspace>-<YYYY-MM-DD>.md"`. 422 `nothing_to_export` when no ids are given, 404 for an unknown workspace, ask or watch (or one from another workspace). `include_changes=false` renders watches as unchanged rows. `GET /api/brief/print?workspace_id=my&ask_ids=7,8&watch_ids=2` returns the same brief as a standalone printable HTML page (inline CSS, no scripts). A rendered sample is in [examples/brief-sample.md](examples/brief-sample.md).
+
+The UI calls the brief like this: `POST /api/brief?format=md` with `{"workspace_id": "my", "ask_ids": [7], "watch_ids": [], "include_changes": true}`, takes the file name from `Content-Disposition`, and links `Print view` to `/api/brief/print?workspace_id=my&ask_ids=7`. It never sends `{ask_id}`.
+
+### GET /api/benchmark (implemented, D-150)
+
+Read-only. Reads `data/results/summary.csv` and `settings.json`; no model call, no graph call, no database. 404 `benchmark_not_found` when the files are missing.
+
+```json
+{"model": "gemini-3.1-flash-lite", "mode": "sample", "date": "2026-12-15", "questions": 200, "paired_n": 168,
+ "not_run": {"graph": 32, "vector": 31},
+ "paired_overall": {"graph_correct": 90, "vector_correct": 80, "both": 65, "graph_only": 25, "vector_only": 15, "p_value": 0.1539},
+ "rows": [{"system": "graph", "slice": "overall", "n": 168, "correct": 90, "accuracy": 0.536, "wilson_lo": 0.46, "wilson_hi": 0.609,
+           "not_run": 32, "abstain_rate": 0.518, "tokens_in_mean": 6476.6, "wall_p50": 11.86, "wall_p95": 35.09}],
+ "honesty_note": "Partial run: 168 of 200 sample questions were completed by both systems ... This is not a claim that the graph beats vector RAG. ...",
+ "source": "data/results/summary.csv", "report": "docs/results.md"}
+```
+
+`slice` is `overall`, `comparison_query`, `inference_query`, `temporal_query` or `null_query`; rows are ordered overall first, graph before vector. `honesty_note` is built from the stored numbers.
