@@ -10,3 +10,4 @@
 - ci: fail when `.env.example` contains a secret value.
 - feat(llm): LLM client with disk cache, token bucket, call ledger, Gemini adapter and scripted fake provider (#4).
 - feat(graph): SelfGraph pin as the `graph` extra, fixed schema, store factory with per-workspace namespaces, batching helper and verified SelfGraph notes (#5).
+- feat(ingest): MultiHop-RAG fetch script with pinned sha256, corpus and query loaders, workspace registry (read-only built-in and writable "My workspace"), example questions, `config/workspaces.toml` and `NOTICE` (#6).

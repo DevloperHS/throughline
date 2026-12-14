@@ -16,7 +16,7 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
-| W-01 | Two workspaces: built-in read-only (609 articles, Sep 26 to Dec 25 2023) and empty writable "My workspace"; switcher always visible; separate namespaces | API test + UI check; benchmark data untouched by user adds | #6, #14 | todo |
+| W-01 | Two workspaces: built-in read-only (609 articles, Sep 26 to Dec 25 2023) and empty writable "My workspace"; switcher always visible; separate namespaces | API test + UI check; benchmark data untouched by user adds | #6, #14 | wip |
 | W-02 | Add sources by pasting URLs, one per line | Add three fixture URLs, all reach `added` | #16, #17 | todo |
 | W-03 | Per-URL status rows (queued → fetching → extracting → analysing → added) and plain failure reasons; one failure never stops others | Batch with one bad URL: others still added | #17 | todo |
 | W-04 | Failed rows offer Retry and Paste text instead (title, date, text) | Manual: fail a URL, paste text, row becomes `added` | #19 | todo |
