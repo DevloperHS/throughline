@@ -1,4 +1,4 @@
-.PHONY: setup lint fmt test app ingest eval eval-full eval-fresh
+.PHONY: setup lint fmt test app ingest eval eval-full eval-fresh eval-dev eval-index
 
 setup:
 	python -m venv .venv && . .venv/bin/activate && pip install -e ".[dev,nlp,eval]"
@@ -18,11 +18,24 @@ app:
 ingest:
 	python -m throughline.ingest.builtin --backend hydradb $(INGEST_ARGS)
 
+EVAL_ARGS ?=
+
+# Vector index for the baseline: built once, 0 LLM calls, resumable (needs the `eval` extra).
+eval-index:
+	python -m throughline.eval.systems.vector build
+
+# 200-question seeded sample, both systems. Replays from the committed cache cache/eval/.
 eval:
-	@echo "not implemented yet: see issue #30"; exit 1
+	python -m throughline.eval.runner --mode sample --systems graph,vector $(EVAL_ARGS)
 
+# All 2,556 questions (best effort over several quota days).
 eval-full:
-	@echo "not implemented yet: see issue #33"; exit 1
+	python -m throughline.eval.runner --mode full --systems graph,vector $(EVAL_ARGS)
 
+# Bypass the cache: real calls, needs live quota on the pinned model.
 eval-fresh:
-	@echo "not implemented yet: see issue #30"; exit 1
+	python -m throughline.eval.runner --mode sample --systems graph,vector --fresh $(EVAL_ARGS)
+
+# The 30-question dev draw (the only data used for tuning).
+eval-dev:
+	python -m throughline.eval.runner --mode dev --systems graph,vector $(EVAL_ARGS)
