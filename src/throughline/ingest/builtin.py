@@ -52,6 +52,7 @@ from throughline.ingest.analyse import (
 )
 from throughline.ingest.candidates import Candidate, CandidatesUnavailable, find_candidates
 from throughline.ingest.corpus import Article, load_corpus
+from throughline.ingest.rules import BUILTIN_RULES_VERSION
 from throughline.llm.ledger import LedgerEntry, percentile
 from throughline.workspaces import Workspace, load_workspaces
 
@@ -397,7 +398,12 @@ async def run_ingest(
 
     def extract(chunk: list[Article]) -> list[ArticleExtraction]:
         return analyse_articles(
-            chunk, client=client, pack=pack, candidates=timed_candidates, purpose=PURPOSE_BUILTIN
+            chunk,
+            client=client,
+            pack=pack,
+            candidates=timed_candidates,
+            purpose=PURPOSE_BUILTIN,
+            rules_version=BUILTIN_RULES_VERSION,  # frozen to the benchmark graph (D-140)
         )
 
     stop = threading.Event()

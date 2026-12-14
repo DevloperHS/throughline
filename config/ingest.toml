@@ -10,3 +10,9 @@ pack_size = 3             # articles per extraction call
 fetch_concurrency = 4     # URLs fetched in parallel; extraction is serial
 max_urls_per_request = 25
 min_paste_chars = 80      # shortest pasted text accepted
+
+[extraction]
+# Validation rules for user-added sources: "v2" is the original behaviour, "v3" adds the checks
+# from the extraction spot-check (docs/extraction-spot-check.md, D-140). The built-in ingest and
+# the benchmark graph always use "v2" and ignore this setting.
+rules_version = "v3"
