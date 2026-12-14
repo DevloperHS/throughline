@@ -18,16 +18,16 @@ note = "Pack 3 articles per call: about 203 calls for 609 articles. Test call 1.
 rpm = 15
 tpm = 250000
 rpd = 500
-role = "fallback-extraction"
-note = "Test call 1.6 s."
+role = "eval-and-fallback"
+note = "Test call 1.6 s. Pinned eval model since D-047 (own quota, separate from 3.5 Flash-Lite which ingestion uses)."
 
 [provider.gemini.models."gemma-4-31b-it"]
 rpm = 30
 tpm = 16000
 rpd = 14400
-role = "answer-and-eval"
+role = "answer-last-resort"
 thinking = { thinkingLevel = "minimal" }   # thinkingBudget=0 is rejected (400); default thinking burns output tokens
-note = "Tokens per minute binds, not requests. Test call took 12 to 15 s, so run several calls at once."
+note = "Tokens per minute binds, not requests. Test call took 12 to 15 s. Last resort for answers since D-047 (context held to about 1.6K tokens, 70 to 130 s asks)."
 
 [provider.gemini.models."gemma-4-26b-a4b-it"]
 rpm = 30
@@ -41,7 +41,7 @@ note = "Test call returned 503 high demand. Never used in eval."
 
 [roles]
 extraction = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma-4-31b-it"]
-answer = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]
+answer = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma-4-31b-it"]
 
 [eval]
-pinned_model = "gemma-4-31b-it"   # same model for graph and vector systems; no fallback in eval
+pinned_model = "gemini-3.1-flash-lite"   # same model for graph and vector systems; no fallback in eval (D-047)

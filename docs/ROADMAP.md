@@ -12,7 +12,7 @@ Priority labels: **p0** never cut, **p1** needed for the demo flow, **p2** cut c
 | M1: Core ask | Dec 14, 8:00 PM | Ask works on the built-in workspace: answer card with path, sources, citation check, abstain. |
 | M2: Product loop | Dec 14, 11:30 PM | The full demo flow works once, even if ugly: add URLs, ask, watch, add newer article, flip, export brief, slider. |
 | M3: Limits and fix | Dec 15, 4:00 AM (feature freeze) | Measure limits, fix the top three, polish edge cases, rehearse the flow. |
-| M4: Bench | Dec 15, 7:00 AM (stop eval) | `make eval` on the 500 sample with committed cache; full run best effort. |
+| M4: Bench | Dec 15, 7:00 AM (stop eval) | `make eval` on the 200 sample with committed cache (500 requests a day on the pinned model, D-047); full run best effort. |
 | M5: Submit | Dec 15, 8:30 AM hard stop | README, write-up, video, X draft. Harsh submits by 9:00 AM. |
 | Stretch | no date | Print view, conflict badge, static replay site if time remains. |
 
@@ -56,7 +56,7 @@ Priority labels: **p0** never cut, **p1** needed for the demo flow, **p2** cut c
 | **M4: Bench** | | | | |
 | 30 | Eval harness: seeded sample, scorer, report | feature | p0 | 4, 11 |
 | 31 | Vector RAG baseline | feature | p0 | 6, 30 |
-| 32 | Run `make eval` on 500 and commit cache and results | test | p0 | 9, 30, 31 |
+| 32 | Run `make eval` on 200 and commit cache and results | test | p0 | 9, 30, 31 |
 | 33 | Run `make eval-full` best effort | test | p2 | 32 |
 | 34 | Clean-checkout cache replay check | test | p0 | 32 |
 | **M5: Submit** | | | | |
@@ -151,4 +151,4 @@ graph TD
 6. Per-article "stock calls" chip; show one workspace besides the built-in.
 7. Paste-text fallback and quota meter UI (#18, #19); keep the cap in code.
 
-**Never cut:** HydraDB-backed ask with path and sources (#11, #13, #14); the flip (#21, #22); adding a URL even one at a time (#17); the Markdown brief (#23); `make eval` on the 500 sample with cache (#30 to #32); the limits ledger (#26). If even these slip, cut in this order: ledger detail, brief fields, URL status polish. The eval and the flip stay.
+**Never cut:** HydraDB-backed ask with path and sources (#11, #13, #14); the flip (#21, #22); adding a URL even one at a time (#17); the Markdown brief (#23); `make eval` on the 200 sample with cache (#30 to #32); the limits ledger (#26). If even these slip, cut in this order: ledger detail, brief fields, URL status polish. The eval and the flip stay.

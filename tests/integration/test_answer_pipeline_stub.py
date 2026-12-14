@@ -108,7 +108,7 @@ def result_with(evidence, relations=(), entities=()):
 def test_empty_evidence_abstains_without_calling_the_model(tmp_path):
     provider = FakeProvider(default="never")
     graph = StubGraph(result=RetrievalResult(query="q", strategy="bfs", reason="no_seeds_matched"))
-    ans = run_ask(graph, provider, tmp_path=tmp_path)
+    ans = run_ask(graph, provider, tmp_path=tmp_path, answerable_gate=True)
     assert ans.state == "abstain" and provider.calls == [] and ans.cost.calls == 0
     assert ans.abstain["reason"] == "no_evidence" and "no_seeds_matched" in ans.abstain["note"]
     assert ans.answerable_verdict == "answerable" and ans.evidence_hash is None
@@ -118,7 +118,12 @@ def test_empty_evidence_abstains_without_calling_the_model(tmp_path):
 def test_partial_and_uncertain_continue_to_retrieval(tmp_path, verdict):
     ev1 = ev(1, "passage", "Acme Corp acquired Beta Inc.", "https://a.test/1")
     provider = FakeProvider(default="Acme Corp acquired Beta Inc [1].")
-    ans = run_ask(StubGraph(verdict, result=result_with([ev1])), provider, tmp_path=tmp_path)
+    ans = run_ask(
+        StubGraph(verdict, result=result_with([ev1])),
+        provider,
+        tmp_path=tmp_path,
+        answerable_gate=True,
+    )
     assert ans.state == "answered" and ans.answerable_verdict == verdict
     assert len(provider.calls) == 1
 
@@ -127,7 +132,7 @@ def test_not_answerable_lists_missing_terms_and_closest_titles(tmp_path):
     ev1 = ev(1, "passage", "Something else entirely.", "https://a.test/1")
     graph = StubGraph("not_answerable", ["weather", "mars"], result=result_with([ev1]))
     provider = FakeProvider(default="never")
-    ans = run_ask(graph, provider, tmp_path=tmp_path)
+    ans = run_ask(graph, provider, tmp_path=tmp_path, answerable_gate=True)
     assert ans.state == "abstain" and provider.calls == []
     assert ans.abstain["missing"] == ["weather", "mars"]
     assert ans.abstain["related"] == [{"title": "First", "url": "https://a.test/1"}]
@@ -139,7 +144,7 @@ def test_arguments_reach_check_answerable_and_retrieve(tmp_path):
     cfg = AnswerConfig(depth=2, rerank="lexical", retrieval_budget_tokens=2500)
     run_ask(
         graph, tmp_path=tmp_path, as_of="2023-10-05", known_at="2023-12-01T00:00:00Z",
-        k=7, retrieval_budget_tokens=2100, config=cfg,
+        k=7, retrieval_budget_tokens=2100, config=cfg, answerable_gate=True,
     )  # fmt: skip
     (_, _, a), (_, q, r) = graph.calls
     assert a == {"as_of": "2023-10-05", "known_at": "2023-12-01T00:00:00Z"}
@@ -153,16 +158,20 @@ def test_arguments_reach_check_answerable_and_retrieve(tmp_path):
 def test_defaults_come_from_the_config_file(tmp_path):
     graph = StubGraph()
     run_ask(graph, tmp_path=tmp_path)
-    (_, _, a), (_, _, r) = graph.calls
-    assert a == {"as_of": None, "known_at": None}
-    assert r["k"] == 20 and r["budget_tokens"] == 3000 and r["numbered"] is True
+    [(kind, _, r)] = graph.calls  # gate is off by default: check_answerable is not called
+    assert kind == "retrieve"
+    assert r["k"] == 20 and r["budget_tokens"] == 6000 and r["numbered"] is True
     assert r["rerank"] == "lexical"
 
 
 def test_error_state_for_store_failures_and_empty_question(tmp_path):
     ans = run_ask(StubGraph(boom=("retrieve", selfgraph.StoreError("down"))), tmp_path=tmp_path)
     assert ans.state == "error" and ans.error.startswith("StoreError")
-    ans = run_ask(StubGraph(boom=("answerable", OSError("socket closed"))), tmp_path=tmp_path)
+    ans = run_ask(
+        StubGraph(boom=("answerable", OSError("socket closed"))),
+        tmp_path=tmp_path,
+        answerable_gate=True,
+    )
     assert ans.state == "error" and "socket closed" not in ans.error
     ans = run_ask(StubGraph(), question="   ", tmp_path=tmp_path)
     assert ans.state == "error" and "empty" in ans.error
@@ -271,3 +280,18 @@ def test_evidence_hash_ignores_numbering_and_order_but_not_text():
         [a.model_copy(update={"text": "One text!"}), b], CATALOG, ("passage", "relation"), None
     )
     assert evidence_hash(changed) != evidence_hash(i1)
+
+
+def test_gate_on_via_config_runs_check_answerable_and_off_skips_it(tmp_path):
+    graph = StubGraph()
+    run_ask(graph, tmp_path=tmp_path, config=AnswerConfig(answerable_gate=True))
+    assert [c[0] for c in graph.calls] == ["answerable", "retrieve"]
+    graph = StubGraph("not_answerable")
+    run_ask(graph, tmp_path=tmp_path)  # off: the verdict is never asked for
+    assert [c[0] for c in graph.calls] == ["retrieve"]
+
+
+def test_gate_default_comes_from_the_config_file():
+    from throughline.answer import load_answer_config
+
+    assert load_answer_config().answerable_gate is False

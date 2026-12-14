@@ -63,12 +63,12 @@ def test_config_file_loads_and_matches_defaults():
     cfg = load_answer_config()
     assert cfg.prompt_version == "answer.v1" and cfg.role == "answer"
     assert cfg.max_output_tokens == 120 and cfg.temperature == 0.0
-    assert cfg.context_budget_tokens == 1600 and cfg.k >= 1 and cfg.path_max_nodes == 8
+    assert cfg.context_budget_tokens == 4000 and cfg.k >= 1 and cfg.path_max_nodes == 8
     assert "passage" in cfg.kinds
     assert cfg.rerank == "lexical"
     # no invented prices
     assert cfg.prices == {} and cfg.list_price("gemma-4-31b-it", 1000, 100) is None
-    assert AnswerConfig().context_budget_tokens == 1600
+    assert AnswerConfig().context_budget_tokens == 4000
 
 
 def test_list_price_from_a_configured_table(tmp_path):

@@ -79,8 +79,15 @@ def test_other_errors_and_missing_key() -> None:
 
 def test_repo_config_parses() -> None:
     cfg = load_config(DEFAULT_CONFIG_PATH)
-    assert cfg.pinned_model == "gemma-4-31b-it"
-    assert cfg.chain("answer")[0] == "gemma-4-31b-it"
+    # D-047: eval is pinned to 3.1 Flash-Lite, product answers try the Flash-Lite chain first
+    assert cfg.pinned_model == "gemini-3.1-flash-lite"
+    assert cfg.chain("answer") == [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemma-4-31b-it",
+    ]
+    pinned = cfg.model(cfg.pinned_model)
+    assert (pinned.rpm, pinned.tpm, pinned.rpd) == (15, 250000, 500) and pinned.thinking is None
     assert cfg.chain("extraction")[0] == "gemini-3.5-flash-lite"
     gemma = cfg.model("gemma-4-31b-it")
     assert (gemma.rpm, gemma.tpm, gemma.rpd) == (30, 16000, 14400)
@@ -89,3 +96,14 @@ def test_repo_config_parses() -> None:
     assert cfg.providers["gemini"].api_key_env == "GEMINI_API_KEY"
     assert cfg.providers["gemini"].daily_reset_tz == "America/Los_Angeles"
     assert all(m in cfg.models for chain in cfg.roles.values() for m in chain)
+
+
+def test_eval_purposes_resolve_to_the_pinned_flash_lite_and_asks_to_the_fast_chain() -> None:
+    from throughline.llm.client import LLMClient
+
+    cfg = load_config(DEFAULT_CONFIG_PATH)
+    client = LLMClient(cfg, cache=None, limiter=None, ledger=None, providers={})  # type: ignore[arg-type]
+    assert client._chain("eval_graph", None, "answer") == ["gemini-3.1-flash-lite"]
+    assert client._chain("ask", None, "answer")[0] == "gemini-3.5-flash-lite"
+    with pytest.raises(ValueError):
+        client._chain("eval_graph", "gemma-4-31b-it", "answer")

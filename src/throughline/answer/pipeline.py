@@ -344,6 +344,7 @@ async def ask(
     context_budget_tokens: int | None = None,
     retrieval_budget_tokens: int | None = None,
     k: int | None = None,
+    answerable_gate: bool | None = None,
     model: str | None = None,
     cache_scope: str | None = None,
 ) -> Answer:
@@ -384,11 +385,12 @@ async def ask(
         result.error = "The question is empty."
         return finish()
 
+    gate = cfg.answerable_gate if answerable_gate is None else answerable_gate
     cutoff = parse_cutoff(as_of if as_of is not None else known_at)
     try:
         await _run(
             result, tally, workspace, question, graph, catalog, client, as_of, known_at, purpose,
-            cfg, budget, fetch_budget, seeds_k, model, cache_scope, cutoff,
+            cfg, budget, fetch_budget, seeds_k, model, cache_scope, cutoff, gate,
         )  # fmt: skip
     except Exception as exc:
         if _is_programmer_error(exc):
@@ -427,6 +429,7 @@ async def _run(
     model: str | None,
     cache_scope: str | None,
     cutoff: datetime | None,
+    gate: bool,
 ) -> None:
     # 1 and 2. answerable? and retrieve numbered evidence. Both are reads; they run together
     # because check_answerable is slow on HydraDB (about 37 s, measured) and retrieve about 5 s.
@@ -441,12 +444,16 @@ async def _run(
     }
     if cfg.rerank:
         options["rerank"] = cfg.rerank
-    report, retrieved = await asyncio.gather(
-        graph.check_answerable(question, as_of=as_of, known_at=known_at),
-        graph.retrieve(question, **options),
-    )
-    result.answerable_verdict = report.verdict
-    missing = list(getattr(report, "missing", []) or [])
+    if gate:
+        report, retrieved = await asyncio.gather(
+            graph.check_answerable(question, as_of=as_of, known_at=known_at),
+            graph.retrieve(question, **options),
+        )
+        result.answerable_verdict = report.verdict
+        missing = list(getattr(report, "missing", []) or [])
+    else:
+        report, missing = None, []
+        retrieved = await graph.retrieve(question, **options)
     evidence = list(retrieved.evidence or [])
     usable, dropped = build_items(evidence, catalog, cfg.kinds, cutoff)
     items = trim_to_budget(usable, budget)
@@ -460,7 +467,7 @@ async def _run(
     result.evidence_urls = sorted({u for i in items for u in i.urls})
     related = _related(evidence, catalog, cutoff, cfg.related_titles)
 
-    if report.verdict == "not_answerable":
+    if report is not None and report.verdict == "not_answerable":
         _abstain(result, abstain_mod.REASON_NOT_ANSWERABLE, missing=missing, related=related)
         return
     if not items:

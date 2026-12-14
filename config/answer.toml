@@ -1,23 +1,28 @@
 # Answer pipeline settings (issue #11). Passed to `ask()` explicitly so eval can pin them.
-# Gemma 4 31B allows only 16K tokens a minute (config/providers.toml), so the whole prompt
-# (instructions + question + evidence) must stay small: the evidence budget below is the lever.
+# Answers run on the Flash-Lite chain (250K tokens a minute, D-047), so the evidence budget can be
+# 4,000 tokens or more. It was 1,600 on Gemma 4 31B (16K tokens a minute).
 
 [answer]
 prompt_version = "answer.v1"   # file src/throughline/prompts/answer.v1.txt, its hash is in the cache key
 role = "answer"                # model chain in providers.toml; eval purposes use eval.pinned_model
 max_output_tokens = 120
 temperature = 0.0
-# thinking = minimal comes from the model entry in providers.toml (thinkingLevel).
+# Thinking settings come from the model entry in providers.toml (none for Flash-Lite).
 
 [retrieval]
 k = 20                         # seed entities
 depth = 3
-retrieval_budget_tokens = 3000 # SelfGraph `budget_tokens`: it sets how many passages come back
-                               # (passages get 60% of it, about 480 tokens each; 1600 returns only one)
-context_budget_tokens = 1600   # what is put in the prompt after filtering: about 3 passages plus a
-                               # few relation lines, so one call is near 2K tokens in (Gemma: 16K/min)
+retrieval_budget_tokens = 6000 # SelfGraph `budget_tokens`: it sets how many passages come back
+                               # (passages get 60%, about 480 tokens each: 3000 -> 3, 6000 -> 6)
+context_budget_tokens = 4000   # what is put in the prompt after filtering: up to 6 passages plus
+                               # relation lines (about 4.4K tokens in per call; 3.1 Flash-Lite has 250K TPM)
 rerank = "lexical"             # off | lexical | embeddings; same passage recall, more relation recall
 kinds = ["passage", "relation"]  # record kinds shown to the model (entity rows are names only)
+
+[answerable]
+gate = false                   # true: run graph.check_answerable and abstain on not_answerable.
+                               # Off by default: 31 to 40 s on HydraDB (full relation scan), never
+                               # returned not_answerable on 12 real questions (D-048).
 
 [path]
 max_nodes = 8                  # more nodes collapse to the first 8, full list kept as path_all
