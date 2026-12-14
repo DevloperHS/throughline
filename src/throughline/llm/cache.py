@@ -13,8 +13,26 @@ from typing import Any
 EVAL_PREFIX = "eval"
 
 
+CACHE_SCOPES = ("committed", "local")
+
+
 def is_eval_purpose(purpose: str) -> bool:
     return purpose.startswith(EVAL_PREFIX)
+
+
+def resolve_scope(purpose: str, scope: str | None = None) -> str:
+    """Which cache root a call uses: `committed` (cache/eval/) or `local` (.cache/llm/).
+
+    With no explicit scope, eval purposes are committed and everything else is local. An eval
+    purpose can never be made local (its replies must be reproducible from the committed cache).
+    """
+    if scope is None:
+        return "committed" if is_eval_purpose(purpose) else "local"
+    if scope not in CACHE_SCOPES:
+        raise ValueError(f"cache_scope must be one of {CACHE_SCOPES}, not {scope!r}")
+    if scope == "local" and is_eval_purpose(purpose):
+        raise ValueError("eval purposes always use the committed cache")
+    return scope
 
 
 def cache_key(provider: str, model: str, prompt: str, params: dict[str, Any]) -> str:
@@ -45,22 +63,22 @@ class DiskCache:
         self.eval_root = Path(eval_root)
         self.other_root = Path(other_root)
 
-    def root_for(self, purpose: str) -> Path:
-        return self.eval_root if is_eval_purpose(purpose) else self.other_root
+    def root_for(self, purpose: str, scope: str | None = None) -> Path:
+        return self.eval_root if resolve_scope(purpose, scope) == "committed" else self.other_root
 
-    def path_for(self, purpose: str, key: str) -> Path:
-        return self.root_for(purpose) / f"{key}.json"
+    def path_for(self, purpose: str, key: str, scope: str | None = None) -> Path:
+        return self.root_for(purpose, scope) / f"{key}.json"
 
-    def get(self, purpose: str, key: str) -> CacheEntry | None:
-        path = self.path_for(purpose, key)
+    def get(self, purpose: str, key: str, scope: str | None = None) -> CacheEntry | None:
+        path = self.path_for(purpose, key, scope)
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
             return CacheEntry(**{k: data[k] for k in CacheEntry.__dataclass_fields__})
         except (OSError, ValueError, KeyError, TypeError):
             return None
 
-    def put(self, purpose: str, key: str, entry: CacheEntry) -> Path:
-        path = self.path_for(purpose, key)
+    def put(self, purpose: str, key: str, entry: CacheEntry, scope: str | None = None) -> Path:
+        path = self.path_for(purpose, key, scope)
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
         tmp.write_text(

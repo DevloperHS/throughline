@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .bucket import DailyQuotaExhausted, RateLimiter, estimate_tokens, parse_retry_after
-from .cache import CacheEntry, DiskCache, cache_key, is_eval_purpose
+from .cache import CacheEntry, DiskCache, cache_key, is_eval_purpose, resolve_scope
 from .config import LLMConfig, load_config
 from .ledger import JsonlLedger, Ledger, LedgerEntry
 from .providers.base import Provider
@@ -97,7 +97,12 @@ class LLMClient:
         temperature: float = 0.0,
         json_schema: JsonSchema | None = None,
         role: str | None = None,
+        cache_scope: str | None = None,
     ) -> Result:
+        # `cache_scope` picks the cache root only ("committed" or "local"); the model rules
+        # (pinned model, no fallback) still follow the purpose. `builtin_extract` uses the
+        # extraction chain with the committed root (D-029).
+        scope = resolve_scope(purpose, cache_scope)
         chain = self._chain(purpose, model, role)
         keys = {
             m: cache_key(
@@ -109,7 +114,7 @@ class LLMClient:
             for m in chain
         }
         for m in chain:
-            entry = self.cache.get(purpose, keys[m])
+            entry = self.cache.get(purpose, keys[m], scope)
             if entry is not None:
                 result = Result(
                     text=entry.text,
@@ -119,6 +124,7 @@ class LLMClient:
                     cache_hit=True,
                     model=entry.model,
                     provider=entry.provider,
+                    calls=0,
                 )
                 self._record(result, purpose, status="ok")
                 return result
@@ -127,7 +133,7 @@ class LLMClient:
         for m in chain:
             try:
                 result = self._generate(
-                    m, prompt, purpose, max_tokens, temperature, json_schema, keys[m]
+                    m, prompt, purpose, max_tokens, temperature, json_schema, keys[m], scope
                 )
             except _ModelUnavailable as exc:
                 failures.append(f"{m}: {exc}")
@@ -279,10 +285,12 @@ class LLMClient:
         temperature: float,
         json_schema: JsonSchema | None,
         key: str,
+        scope: str | None = None,
     ) -> Result:
         provider_name = self.config.model(model).provider
         raw, seconds = self._call_once(model, prompt, purpose, max_tokens, temperature, json_schema)
         text, tokens_in, tokens_out = raw.text, raw.tokens_in, raw.tokens_out
+        calls = 1
         if json_schema is not None:
             text, error = validate_json(text, json_schema)
             if error:
@@ -293,6 +301,7 @@ class LLMClient:
                 tokens_in += raw2.tokens_in
                 tokens_out += raw2.tokens_out
                 seconds += seconds2
+                calls = 2
                 text, error = validate_json(raw2.text, json_schema)
                 if error:
                     raise LLMError(f"{model} returned invalid JSON twice ({error})")
@@ -300,9 +309,12 @@ class LLMClient:
             purpose,
             key,
             CacheEntry(text, tokens_in, tokens_out, seconds, model, provider_name),
+            scope,
         )
         # The ledger already holds one line per provider call; the Result sums them.
-        return Result(text, tokens_in, tokens_out, seconds, False, model, provider_name)
+        return Result(
+            text, tokens_in, tokens_out, seconds, False, model, provider_name, calls=calls
+        )
 
 
 # --- default client ----------------------------------------------------------------------
@@ -367,6 +379,7 @@ def complete(
     temperature: float = 0.0,
     json_schema: JsonSchema | None = None,
     role: str | None = None,
+    cache_scope: str | None = None,
 ) -> Result:
     return get_default_client().complete(
         prompt,
@@ -376,4 +389,5 @@ def complete(
         temperature=temperature,
         json_schema=json_schema,
         role=role,
+        cache_scope=cache_scope,
     )
