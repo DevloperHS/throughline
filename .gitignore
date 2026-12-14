@@ -13,3 +13,4 @@ dist/
 out/
 .DS_Store
 .hydradb/
+data/raw/
