@@ -53,7 +53,7 @@ def populated(cfg):
 
 def test_answered_with_numbered_citations_sources_path_and_cost(tmp_path, populated):
     provider = FakeProvider(responder=passage_answer)
-    ans, _, _ = run_ask(tmp_path, populated, provider)
+    ans, _, _ = run_ask(tmp_path, populated, provider, answerable_gate=True)
     assert ans.state == "answered" and ans.answerable_verdict == "answerable"
     assert ans.citation_check.passed and not ans.citation_check.retried
     assert ans.citation_check.problems == []
@@ -93,7 +93,9 @@ def test_answered_with_numbered_citations_sources_path_and_cost(tmp_path, popula
 
 def test_not_answerable_abstains_with_zero_provider_calls(tmp_path, populated):
     provider = FakeProvider(default="should never be called")
-    ans, _, ledger = run_ask(tmp_path, populated, provider, "What is the weather on Mars?")
+    ans, _, ledger = run_ask(
+        tmp_path, populated, provider, "What is the weather on Mars?", answerable_gate=True
+    )
     assert ans.state == "abstain" and ans.answerable_verdict == "not_answerable"
     assert provider.calls == [] and ans.cost.calls == 0 and ledger.entries() == []
     assert ans.answer is None and ans.verdict == {"kind": "abstain", "value": "abstain"}
@@ -369,3 +371,12 @@ def test_every_citation_in_20_answers_matches_a_source_row(tmp_path, populated):
         assert ans.citation_check.passed, (ans.question, ans.citation_check.problems)
         stored = json.loads(json.dumps(ans.to_dict()))  # survives storage as JSON
         assert {s["n"] for s in stored["sources"]} == cited
+
+
+def test_gate_is_off_by_default_and_the_model_decides(tmp_path, populated):
+    """With the gate off an off-topic question is not stopped by check_answerable: retrieval
+    comes back empty here, so it still abstains with no LLM call; verdict is not recorded."""
+    provider = FakeProvider(default="never")
+    ans, _, _ = run_ask(tmp_path, populated, provider, "What is the weather on Mars?")
+    assert ans.state == "abstain" and ans.answerable_verdict is None
+    assert ans.abstain["reason"] == "no_evidence" and provider.calls == []

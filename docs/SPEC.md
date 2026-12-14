@@ -35,7 +35,7 @@ Hard rule: nothing is paid and no card is charged. Anything needing a card is a 
 
 | Piece | Choice | Fallback |
 | --- | --- | --- |
-| LLM (extraction + answers) | Gemini API free tier, limits read from AI Studio on Dec 14 (`config/providers.toml`). Extraction: `gemini-3.5-flash-lite` (15 RPM, 250K TPM, 500 RPD). Answers and eval: `gemma-4-31b-it` (30 RPM, **16K TPM**, 14.4K RPD) | Extraction: `gemini-3.1-flash-lite`, then Gemma. Answers outside eval: `gemma-4-26b-a4b-it` (returned 503 in a test). Last resorts: Cloudflare Workers AI (10,000 neurons/day), OpenRouter `:free` (50 RPD) |
+| LLM (extraction + answers) | Gemini API free tier, limits read from AI Studio on Dec 14 (`config/providers.toml`). Extraction: `gemini-3.5-flash-lite` (15 RPM, 250K TPM, 500 RPD). Product answers: chain `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, then `gemma-4-31b-it` (30 RPM, **16K TPM**, 14.4K RPD) as last resort. Eval and benchmark answers: pinned `gemini-3.1-flash-lite` (15 RPM, 250K TPM, **500 RPD**, own quota) (D-047) | Extraction: `gemini-3.1-flash-lite`, then Gemma. Last resorts: Cloudflare Workers AI (10,000 neurons/day), OpenRouter `:free` (50 RPD) |
 | Embeddings (baseline only) | bge-small-en-v1.5 via fastembed on the box CPU. Measured: 500 chunks in 21.9 s | Gemini Embedding 2 free |
 | Graph store | HydraDB 0.5.0 via Docker on the box (needs Harsh's ok to install Docker) | GitHub Codespaces; dev always on SelfGraph `SQLiteStore` |
 | Graph retrieval | SelfGraph BM25 seeds plus graph walk, no embeddings | none |
@@ -47,7 +47,7 @@ Quota clocks (IST): Gemini daily requests reset 1:30 PM IST, so only one day's a
 
 - Stock SelfGraph LLM extraction = 4 calls per 512-token chunk. On this corpus that is 3,735 chunks = **14,940 calls**: does not fit any free tier.
 - **Chosen: 1 extraction call per article**, packed 3 articles per call on Flash-Lite for the built-in workspace: about 203 calls, about 14 min at 15 RPM, about 9K tokens a call (inside 250K TPM and 500 RPD). On Gemma the same job is limited by 16K TPM to about 5 articles a minute, about 2 hours. Stock would need about 24.5 calls per article on average (computed in the PRD).
-- Answers: 500-question sample × 2 systems = 1,000 calls on Gemma 4 31B. At about 2K tokens a call, 16K TPM allows about 7 calls a minute (about 2.4 h); a retrieval context trimmed to about 1.2K tokens allows about 11 (about 1.5 h). Measured test calls took 12 to 15 s, so the runner must keep several calls in flight. Flash-Lite cannot run the eval (500 RPD). Full set 2,556 × 2 = 5,112 calls, best effort.
+- Answers: eval is pinned to `gemini-3.1-flash-lite` (D-047): 250K TPM allows a 4,000 to 6,000 token context, but **500 requests a day** is the limit. Sample of 200 questions × 2 systems = 400 calls, plus the 30-question dev draw × 2 = 60: about 460 calls, inside one day's 500 (no retries to spare, so reruns replay the committed cache). Calls take about 1.5 to 6 s. The first real run on Gemma 4 31B (16K TPM, context held to 1.6K tokens, 70 to 130 s per ask) answered 0 of 9 answerable questions, which is why Gemma is only the last resort. Full set 2,556 × 2 = 5,112 calls does not fit one day: best effort over several quota days.
 - User ingestion has a daily cap (default 150 calls). The eval cache is committed first, so demo-time ingestion never spends eval quota.
 
 ## 4. Architecture
@@ -202,7 +202,7 @@ Shown when `check_answerable` says the terms are not grounded, retrieval returns
 - **Cache:** on-disk JSON file per call, key = sha256 of (provider, model, prompt, params). Two roots: `cache/eval/` (committed) and `.cache/llm/` (ignored). Which root is chosen by `purpose`.
 - **Token bucket:** per-provider RPM, TPM, RPD from `config/providers.toml`. Honours `Retry-After`. Pre-flight quota probe on startup. 429 counts and wait time are written to `llm_call` (the limits ledger reads them).
 - **Provider chain:** extraction and UI may fall back down the chain. **Eval uses one pinned model; fallback is disabled; a rate-limited run waits and resumes, never swaps.**
-- **Fairness:** both eval systems use the same pinned model, prompt template, temperature and max output tokens. Thinking disabled.
+- **Fairness:** both eval systems use the same pinned model (`gemini-3.1-flash-lite`), prompt template, temperature and max output tokens. Thinking disabled.
 - **Ledger:** every call, cached or not, is recorded. Latency numbers use uncached calls only; cached replays are reported separately.
 
 ## 8. HTTP API
@@ -243,12 +243,12 @@ Design rules: abstain, error and failed-citation states are three different look
 
 Runs on the built-in workspace only. User workspaces and watches never enter it.
 
-- **Data:** MultiHop-RAG (`corpus.json` 609 articles, 2,556 queries; types comparison, inference, temporal, null; 301 null). **No official train/test split**: it is an eval-only set. We use a seeded stratified sample of 500 for fast reruns and report the full set if the quota clock allows.
-- **Sample:** `eval/sample.py` takes a seed and writes `data/sample_ids.json` (committed). A separate seeded 50-query dev draw is the only data used for tuning. No tuning on the 500 after the first full run.
+- **Data:** MultiHop-RAG (`corpus.json` 609 articles, 2,556 queries; types comparison, inference, temporal, null; 301 null). **No official train/test split**: it is an eval-only set. We use a seeded stratified sample of 200 (500 requests a day on the pinned model, D-047) for fast reruns and report the full set if the quota clock allows.
+- **Sample:** `eval/sample.py` takes a seed and writes `data/sample_ids.json` (committed). A separate seeded 30-query dev draw is the only data used for tuning. No tuning on the 200 after the first full run.
 - **Systems:** graph (this product's pipeline) and vector RAG baseline. Baseline = same article text, same chunk size, same top-k, same answer model and prompt; embeddings are bge-small via fastembed. Only retrieval differs. Settings are printed at the top of the output.
 - **Scoring:** exact-match style accuracy per MultiHop-RAG's answer formats overall and per type; null queries correct only on abstain.
 - **Outputs:** one table to stdout and to `data/results/summary.{csv,md}`; per-question file `data/results/questions.csv` (id, type, gold, answer, correct, tokens, seconds, system); settings file. Cost: tokens per question both systems, actual spend $0, list-price equivalent per 1,000 questions; extraction and indexing tokens reported separately. Latency p50 and p95 on uncached calls.
-- **Commands:** `make eval` (500 sample, cache replay), `make eval-full` (2,556), `make eval-fresh` (bypass cache, needs live quota).
+- **Commands:** `make eval` (200 sample, cache replay), `make eval-full` (2,556), `make eval-fresh` (bypass cache, needs live quota).
 - **Claim rule:** "beats vector RAG" only if graph wins overall on the full set. Per-type losses stay in the table.
 
 ## 11. Limits ledger
