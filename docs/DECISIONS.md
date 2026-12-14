@@ -23,3 +23,4 @@ Anyone picking this project up cold: read this file, then `docs/SPEC.md`, then `
 | D-015 | 2026-12-14 | Repo license stays Apache-2.0 (as created). Third-party code is copied only from MIT, Apache or BSD sources and listed in `NOTICE` | License hygiene |
 | D-016 | 2026-12-14 | Repo is private until just before submission; make public before Harsh submits | Judges need it only at submission |
 | D-017 | 2026-12-14 | Conflict badge, RSS input, print view, static replay site are stretch and cut in the order of ROADMAP.md | PRD cut order |
+| D-018 | 2026-12-14 | Run HydraDB 0.5.0 in Docker on the owner's laptop (Docker Desktop, 16 CPU, 15 GB), loopback only, token in `.hydradb/auth-token`, anonymous usage reporting off. Start with `scripts/hydradb_start.sh` | The PRD's Debian box is not the dev machine; the laptop already has Docker and the image pulled. Verified: write, `as_of` read and restart persistence (issue #3). Codespaces stays the fallback |
