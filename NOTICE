@@ -1,0 +1,19 @@
+Throughline
+Copyright 2026 the Throughline authors. Licensed under the Apache License 2.0 (see LICENSE).
+
+Third-party data
+----------------
+MultiHop-RAG dataset (corpus.json and MultiHopRAG.json)
+  Authors: Yixuan Tang and Yi Yang,
+           "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+           arXiv:2401.15391 (2024).
+  Source:  https://huggingface.co/datasets/yixuantt/MultiHopRAG
+  License: Open Data Commons Attribution License (ODC-By) v1.0,
+           https://opendatacommons.org/licenses/by/1-0/
+  Use:     The two files are downloaded unmodified by scripts/fetch_multihop.py into data/raw/
+           (not committed; sha256 pinned in config/workspaces.toml). Throughline parses them
+           read-only: the loader trims surrounding whitespace in text fields and normalises
+           dates to ISO 8601 in memory, and writes nothing back. The 609 articles are the
+           built-in read-only workspace and the 2,556 queries are the evaluation set. The
+           articles remain the copyright of their original publishers; the dataset
+           compilation is attributed to its authors under ODC-By.

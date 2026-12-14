@@ -1,0 +1,66 @@
+# Workspace registry and the pinned raw dataset files (issue #6).
+# Pinned hashes detect upstream changes; they were recorded on the first real download.
+
+[dataset]
+name = "MultiHop-RAG"
+repo = "yixuantt/MultiHopRAG"
+base_url = "https://huggingface.co/datasets/yixuantt/MultiHopRAG/resolve/main"
+license = "ODC-By 1.0"
+raw_dir = "data/raw"
+
+[dataset.files.corpus]
+name = "corpus.json"
+sha256 = "20b61b5ab84de84a927420c5d265b7ec8d859ae49980699958a787ade9e4d28f"
+
+[dataset.files.queries]
+name = "MultiHopRAG.json"
+sha256 = "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff"
+
+# Workspace registry. The built-in workspace is read-only; its date range and article count are
+# computed from the raw corpus at load time. The "cached" values are used only when
+# data/raw/corpus.json is absent, and the workspace is then marked unverified.
+
+[[workspace]]
+id = "builtin_multihop"
+name = "MultiHop-RAG news (built-in)"
+kind = "builtin"
+read_only = true
+
+[workspace.cached]
+article_count = 609
+min_published = "2023-09-26"
+max_published = "2023-12-25"
+
+# Example questions: one per type, drawn from MultiHopRAG.json with
+# throughline.ingest.corpus.select_examples(queries, seed=42): per type, candidates have a
+# question of at most 200 characters and a gold answer of at most 40 characters; the pick is
+# random.Random(f"{seed}:{type}").choice over candidates ordered by file index. They are
+# dataset questions, not a claim that the graph answers them yet.
+[workspace.examples]
+seed = 42
+
+[[workspace.examples.questions]]
+query_index = 54
+question_type = "comparison_query"
+question = "Does the TechCrunch article on Israel's tech employees suggest a different scale of impact from the war on workforce mobilization compared to the TechCrunch article on GitLab's workforce reduction?"
+gold_answer = "Yes"
+
+[[workspace.examples.questions]]
+query_index = 1394
+question_type = "inference_query"
+question = "What organization, founded in late 2015 and reported on by 'The Age', is also the subject of a 'TechCrunch' article discussing the launch of GPT-4 with vision and the GPT-4 Turbo API?"
+gold_answer = "OpenAI"
+
+[[workspace.examples.questions]]
+query_index = 2278
+question_type = "temporal_query"
+question = "After TechCrunch reported on Starz laying off more than 10% of its staff on September 28, 2023, did the same news source report a larger or smaller percentage of layoffs at Synapse on October 8, 2023?"
+gold_answer = "Larger"
+
+# The user workspace starts empty and writable; it has no example questions
+# (the UI shows "Add sources to start").
+[[workspace]]
+id = "my"
+name = "My workspace"
+kind = "user"
+read_only = false

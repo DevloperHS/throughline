@@ -1,0 +1,110 @@
+[
+ {
+  "title": "Acme announces bid",
+  "author": "A. Writer",
+  "source": "Example Wire",
+  "published_at": "2023-09-26T05:26:05+00:00",
+  "category": "technology",
+  "url": "https://example.test/news/1",
+  "body": "Article 1 is a hand-made fixture about a fictional merger between Acme and Globex. Article 1 is a hand-made fixture about a fictional merger between Acme and Globex. Article 1 is a hand-made fixture about a fictional merger between Acme and Globex. Article 1 is a hand-made fixture about a fictional merger between Acme and Globex. Article 1 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "Globex responds",
+  "author": null,
+  "source": "Example Wire",
+  "published_at": "2023-10-03T10:00:00+00:00",
+  "category": "technology",
+  "url": "https://example.test/news/2",
+  "body": "Article 2 is a hand-made fixture about a fictional merger between Acme and Globex. Article 2 is a hand-made fixture about a fictional merger between Acme and Globex. Article 2 is a hand-made fixture about a fictional merger between Acme and Globex. Article 2 is a hand-made fixture about a fictional merger between Acme and Globex. Article 2 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "Regulators review deal",
+  "author": "A. Writer",
+  "source": "Fixture Times",
+  "published_at": "2023-10-15T12:30:00+00:00",
+  "category": "business",
+  "url": "https://example.test/news/3",
+  "body": "Article 3 is a hand-made fixture about a fictional merger between Acme and Globex. Article 3 is a hand-made fixture about a fictional merger between Acme and Globex. Article 3 is a hand-made fixture about a fictional merger between Acme and Globex. Article 3 is a hand-made fixture about a fictional merger between Acme and Globex. Article 3 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "Shares move on rumours",
+  "author": "",
+  "source": "Fixture Times",
+  "published_at": "2023-11-02T08:00:00+00:00",
+  "category": "technology",
+  "url": "https://example.test/news/4",
+  "body": "Article 4 is a hand-made fixture about a fictional merger between Acme and Globex. Article 4 is a hand-made fixture about a fictional merger between Acme and Globex. Article 4 is a hand-made fixture about a fictional merger between Acme and Globex. Article 4 is a hand-made fixture about a fictional merger between Acme and Globex. Article 4 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "Missing outlet piece",
+  "author": "A. Writer",
+  "source": null,
+  "published_at": "2023-11-10T09:00:00+00:00",
+  "category": "technology",
+  "url": "https://example.test/news/5",
+  "body": "Article 5 is a hand-made fixture about a fictional merger between Acme and Globex. Article 5 is a hand-made fixture about a fictional merger between Acme and Globex. Article 5 is a hand-made fixture about a fictional merger between Acme and Globex. Article 5 is a hand-made fixture about a fictional merger between Acme and Globex. Article 5 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "Odd date format",
+  "author": "A. Writer",
+  "source": "Example Wire",
+  "published_at": "Nov 14, 2023",
+  "category": "technology",
+  "url": "https://example.test/news/6",
+  "body": "Article 6 is a hand-made fixture about a fictional merger between Acme and Globex. Article 6 is a hand-made fixture about a fictional merger between Acme and Globex. Article 6 is a hand-made fixture about a fictional merger between Acme and Globex. Article 6 is a hand-made fixture about a fictional merger between Acme and Globex. Article 6 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "RFC date format",
+  "author": "A. Writer",
+  "source": "Example Wire",
+  "published_at": "Tue, 21 Nov 2023 10:00:00 GMT",
+  "category": "technology",
+  "url": "https://example.test/news/7",
+  "body": "Article 7 is a hand-made fixture about a fictional merger between Acme and Globex. Article 7 is a hand-made fixture about a fictional merger between Acme and Globex. Article 7 is a hand-made fixture about a fictional merger between Acme and Globex. Article 7 is a hand-made fixture about a fictional merger between Acme and Globex. Article 7 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "Bad date",
+  "author": "A. Writer",
+  "source": "Fixture Times",
+  "published_at": "sometime last autumn",
+  "category": "technology",
+  "url": "https://example.test/news/8",
+  "body": "Article 8 is a hand-made fixture about a fictional merger between Acme and Globex. Article 8 is a hand-made fixture about a fictional merger between Acme and Globex. Article 8 is a hand-made fixture about a fictional merger between Acme and Globex. Article 8 is a hand-made fixture about a fictional merger between Acme and Globex. Article 8 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "Empty body",
+  "author": "A. Writer",
+  "source": "Example Wire",
+  "published_at": "2023-12-01T00:00:00+00:00",
+  "category": "technology",
+  "url": "https://example.test/news/9",
+  "body": ""
+ },
+ {
+  "title": "Original of duplicate",
+  "author": "A. Writer",
+  "source": "Fixture Times",
+  "published_at": "2023-12-10T00:00:00+00:00",
+  "category": "technology",
+  "url": "https://example.test/news/dup",
+  "body": "Article 10 is a hand-made fixture about a fictional merger between Acme and Globex. Article 10 is a hand-made fixture about a fictional merger between Acme and Globex. Article 10 is a hand-made fixture about a fictional merger between Acme and Globex. Article 10 is a hand-made fixture about a fictional merger between Acme and Globex. Article 10 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "Second copy of duplicate",
+  "author": "A. Writer",
+  "source": "Fixture Times",
+  "published_at": "2023-12-11T00:00:00+00:00",
+  "category": "technology",
+  "url": "https://example.test/news/dup",
+  "body": "Article 11 is a hand-made fixture about a fictional merger between Acme and Globex. Article 11 is a hand-made fixture about a fictional merger between Acme and Globex. Article 11 is a hand-made fixture about a fictional merger between Acme and Globex. Article 11 is a hand-made fixture about a fictional merger between Acme and Globex. Article 11 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ },
+ {
+  "title": "Last article of the window",
+  "author": "A. Writer",
+  "source": "Example Wire",
+  "published_at": "2023-12-25T23:36:00+00:00",
+  "category": "sports",
+  "url": "https://example.test/news/12",
+  "body": "Article 12 is a hand-made fixture about a fictional merger between Acme and Globex. Article 12 is a hand-made fixture about a fictional merger between Acme and Globex. Article 12 is a hand-made fixture about a fictional merger between Acme and Globex. Article 12 is a hand-made fixture about a fictional merger between Acme and Globex. Article 12 is a hand-made fixture about a fictional merger between Acme and Globex. "
+ }
+]
