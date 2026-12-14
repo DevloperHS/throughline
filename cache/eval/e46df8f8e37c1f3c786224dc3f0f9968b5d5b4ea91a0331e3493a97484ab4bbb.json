@@ -1,0 +1,9 @@
+{
+  "key": "e46df8f8e37c1f3c786224dc3f0f9968b5d5b4ea91a0331e3493a97484ab4bbb",
+  "text": "Amazon, during Prime Day this past summer the company introduced invite-only deals and some sellers consider selling on Amazon a life-changing opportunity [1, 2].",
+  "tokens_in": 4198,
+  "tokens_out": 33,
+  "seconds": 1.1679534912109375,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

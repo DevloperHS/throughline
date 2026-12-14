@@ -1,0 +1,9 @@
+{
+  "key": "2d57250aaccde9b0c0bf9b030a5555a9ba3d29aacf15d7192cb660008bae9dfc",
+  "text": "Yes, TechCrunch states that social networks are often run by large corporations like Meta, Snap and Google, while The Age reports that Google acquired DeepMind [1, 8].",
+  "tokens_in": 4094,
+  "tokens_out": 36,
+  "seconds": 1.0721795558929443,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

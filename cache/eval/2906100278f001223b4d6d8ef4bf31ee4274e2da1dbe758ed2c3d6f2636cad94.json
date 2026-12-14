@@ -1,0 +1,9 @@
+{
+  "key": "2906100278f001223b4d6d8ef4bf31ee4274e2da1dbe758ed2c3d6f2636cad94",
+  "text": "Yes, Bankman-Fried had secret access to customer money using Caroline Ellison as a front, and Bankman-Fried is on trial for wire fraud and conspiracy [1, 2, 6]. The Verge article does not portray Sam Bankman-Fried as a trustworthy figure, as it states he is on trial for seven counts of wire fraud and conspiracy [2, 4].",
+  "tokens_in": 4551,
+  "tokens_out": 78,
+  "seconds": 1.1973533630371094,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

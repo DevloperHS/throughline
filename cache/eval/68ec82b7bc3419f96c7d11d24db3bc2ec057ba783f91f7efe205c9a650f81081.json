@@ -1,0 +1,9 @@
+{
+  "key": "68ec82b7bc3419f96c7d11d24db3bc2ec057ba783f91f7efe205c9a650f81081",
+  "text": "Spider-Man: Across the Spider-Verse has an obsession with canon events [4]. Spider-Man 2 toys with Marvel history to be as much fun as possible [2, 4].",
+  "tokens_in": 4324,
+  "tokens_out": 40,
+  "seconds": 5.292992353439331,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

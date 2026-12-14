@@ -1,0 +1,9 @@
+{
+  "key": "cf5e5551697efd20f8b9f428884ec7d3cfe2397964effe95082958938c5339e6",
+  "text": "No, Caesars Sportsbook offers new sign-ups up to a $1,000 Bonus Bet if their first bet loses [1, 2].",
+  "tokens_in": 4811,
+  "tokens_out": 32,
+  "seconds": 98.60934972763062,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

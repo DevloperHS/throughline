@@ -1,0 +1,9 @@
+{
+  "key": "89f29a7488112b9f0cb4a2ef89582ba100cb1f92fe0ed77b5dd8ae651892a9a7",
+  "text": "Google, a company that spent $26.3 billion in 2021 to maintain its default search engine status and is accused of anticompetitive practices harming news publishers, provided court evidence against claims of improper spoliation of evidence regarding the destruction of chat messages [2, 7].",
+  "tokens_in": 3075,
+  "tokens_out": 62,
+  "seconds": 1.0796234607696533,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

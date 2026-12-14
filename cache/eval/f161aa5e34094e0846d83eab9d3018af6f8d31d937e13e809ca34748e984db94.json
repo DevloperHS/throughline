@@ -1,0 +1,9 @@
+{
+  "key": "f161aa5e34094e0846d83eab9d3018af6f8d31d937e13e809ca34748e984db94",
+  "text": "Yes, the Fortune article states that ChatGPT’s explosion into public consciousness thrust Altman into the spotlight as a face of generative AI, while the TechCrunch article focuses on the board’s conclusion that Altman was not consistently candid in his communications [2, 7].",
+  "tokens_in": 3561,
+  "tokens_out": 53,
+  "seconds": 4.0766754150390625,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

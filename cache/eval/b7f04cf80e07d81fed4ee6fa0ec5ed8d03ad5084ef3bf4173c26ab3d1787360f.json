@@ -1,0 +1,9 @@
+{
+  "key": "b7f04cf80e07d81fed4ee6fa0ec5ed8d03ad5084ef3bf4173c26ab3d1787360f",
+  "text": "No, the class action antitrust suit against Google specifically cites new AI technologies like Google’s Search Generative Experience and Bard AI as worsening the problem [6]. The lawsuit argues that Google siphons off news publishers’ content, their readers and ad revenue through anticompetitive means [6].",
+  "tokens_in": 4316,
+  "tokens_out": 60,
+  "seconds": 1.2816264629364014,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

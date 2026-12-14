@@ -1,0 +1,9 @@
+{
+  "key": "a760666e95566c7c3eab94401bef3849cfae642688c310be146c5fb0765eb3d3",
+  "text": "Yes, the reports consistently state that Richelle Cranston is a Western Bulldogs forward who has battled stage five chronic kidney disease while playing this season [1, 4].",
+  "tokens_in": 3902,
+  "tokens_out": 34,
+  "seconds": 1.8831799030303955,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

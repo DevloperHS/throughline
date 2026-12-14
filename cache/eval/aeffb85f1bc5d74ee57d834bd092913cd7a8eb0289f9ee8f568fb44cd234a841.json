@@ -1,0 +1,9 @@
+{
+  "key": "aeffb85f1bc5d74ee57d834bd092913cd7a8eb0289f9ee8f568fb44cd234a841",
+  "text": "No, the Sporting News article on the Marshall Thundering Herd does not indicate a change in the starting quarterback position, but rather notes that Cam Fancher is in the transfer portal [1].",
+  "tokens_in": 3857,
+  "tokens_out": 38,
+  "seconds": 2.327587842941284,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

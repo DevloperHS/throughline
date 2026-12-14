@@ -1,0 +1,9 @@
+{
+  "key": "7cb6c38b5195f65fb40fb549e490adc70691a407c9614ebbd3ea17f0839c008a",
+  "text": "Snapchat, it has been used for the indirect delivery of pills and as a source of firsthand information regarding events in Gaza due to trust issues with other platforms [1, 6, 12].",
+  "tokens_in": 4004,
+  "tokens_out": 41,
+  "seconds": 1.1494500637054443,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

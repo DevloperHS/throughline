@@ -1,0 +1,9 @@
+{
+  "key": "1865dd0447e576a6280c0c9e22451569d94a17f752ae4acd1e12f4319a2ed551",
+  "text": "Yes, FC Cincinnati won the Supporters' Shield as the regular season champion [1], and The Guardian article discusses Ratcliffe's approach to communication with Manchester United supporters without mentioning any achievement by the team [3].",
+  "tokens_in": 4130,
+  "tokens_out": 43,
+  "seconds": 1.0079748630523682,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

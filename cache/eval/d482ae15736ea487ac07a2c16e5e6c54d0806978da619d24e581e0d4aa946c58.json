@@ -1,0 +1,9 @@
+{
+  "key": "d482ae15736ea487ac07a2c16e5e6c54d0806978da619d24e581e0d4aa946c58",
+  "text": "Yes, the Cnbc | World Business News Leader article states that the U.S. presidential election could herald a seismic change in support for Ukraine, while the Engadget article indicates that Russia's invasion of Ukraine stripped away illusions of the success of globalization and the twenty-first century [2, 4].",
+  "tokens_in": 4284,
+  "tokens_out": 65,
+  "seconds": 1.2496435642242432,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

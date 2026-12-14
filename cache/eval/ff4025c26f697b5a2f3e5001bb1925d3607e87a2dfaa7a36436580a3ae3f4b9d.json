@@ -1,0 +1,9 @@
+{
+  "key": "ff4025c26f697b5a2f3e5001bb1925d3607e87a2dfaa7a36436580a3ae3f4b9d",
+  "text": "Sam Bankman-Fried, 31, worked at Jane Street and faces seven federal charges [2, 5]. The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence [4]. FTX customer money was used as political donations [3].",
+  "tokens_in": 4527,
+  "tokens_out": 60,
+  "seconds": 4.177433967590332,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

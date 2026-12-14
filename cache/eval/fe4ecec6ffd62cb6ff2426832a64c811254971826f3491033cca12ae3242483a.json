@@ -1,0 +1,9 @@
+{
+  "key": "fe4ecec6ffd62cb6ff2426832a64c811254971826f3491033cca12ae3242483a",
+  "text": "Taylor Swift, she has a tour booked for the next year and has stated that she has no awareness of if she is being shown too much and pissing off a few dads, Brads, and Chads [4, 5].",
+  "tokens_in": 3527,
+  "tokens_out": 48,
+  "seconds": 1.3683817386627197,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

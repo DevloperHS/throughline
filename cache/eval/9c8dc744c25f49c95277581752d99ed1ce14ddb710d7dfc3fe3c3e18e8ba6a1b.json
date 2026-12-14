@@ -1,0 +1,9 @@
+{
+  "key": "9c8dc744c25f49c95277581752d99ed1ce14ddb710d7dfc3fe3c3e18e8ba6a1b",
+  "text": "Sam Bankman-Fried, the prosecution claims he built a crypto exchange on lies and stole customer funds to finance his lifestyle and risky bets [1, 3, 7].",
+  "tokens_in": 3197,
+  "tokens_out": 36,
+  "seconds": 2.7627437114715576,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

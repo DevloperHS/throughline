@@ -1,0 +1,9 @@
+{
+  "key": "0e321722d5f0baa05aee72ea4c367e52720265974e3afb2d0a77395be31825ea",
+  "text": "No, both reports describe Google engaging in anticompetitive behavior [1, 2].",
+  "tokens_in": 4228,
+  "tokens_out": 19,
+  "seconds": 2.1093742847442627,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

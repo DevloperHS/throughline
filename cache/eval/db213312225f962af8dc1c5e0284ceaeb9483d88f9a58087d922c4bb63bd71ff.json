@@ -1,0 +1,9 @@
+{
+  "key": "db213312225f962af8dc1c5e0284ceaeb9483d88f9a58087d922c4bb63bd71ff",
+  "text": "Sam Bankman-Fried, he is the former CEO of FTX who is facing trial for seven counts of fraud and conspiracy and was called the white horse of crypto by many, though TechCrunch never did [3, 4, 6].",
+  "tokens_in": 4296,
+  "tokens_out": 49,
+  "seconds": 4.58225154876709,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

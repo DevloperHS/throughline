@@ -1,0 +1,9 @@
+{
+  "key": "e78f8336264d6af035d7183ecdc98ffccb124a14fab1e4a7897b50851e704a71",
+  "text": "Sam Altman, a billionaire and AI evangelist who has been recognized since his early twenties, was ejected from his CEO role at OpenAI after the board concluded he was not consistently candid in his communications [2, 3, 6]. He is also known for backing a teen's AI startup, as reported by TechCrunch [6].",
+  "tokens_in": 3769,
+  "tokens_out": 68,
+  "seconds": 1.4736413955688477,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

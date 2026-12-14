@@ -1,0 +1,9 @@
+{
+  "key": "0653f6629aa5a3f9ad6c156d4ef95de139efc1c8f2a25221d136db449f202afc",
+  "text": "No, both articles report on the circulation of false information and manipulated content on X [1, 2, 3, 4].",
+  "tokens_in": 3582,
+  "tokens_out": 28,
+  "seconds": 1.0939812660217285,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

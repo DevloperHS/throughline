@@ -1,0 +1,9 @@
+{
+  "key": "12075231281fc0c01784c3ce5319759aebb92060ab181d31813bfe74f042e175",
+  "text": "No, the Sporting News article describing the tackle by JD Bertrand on Jones states it resulted in giving the Fighting Irish the ball, and the Sporting News reports on Cristian Romero's tackles do not mention a possession change [2, 3, 5].",
+  "tokens_in": 4397,
+  "tokens_out": 51,
+  "seconds": 16.90155529975891,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

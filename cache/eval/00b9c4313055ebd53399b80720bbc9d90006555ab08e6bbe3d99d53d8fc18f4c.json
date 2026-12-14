@@ -1,0 +1,9 @@
+{
+  "key": "00b9c4313055ebd53399b80720bbc9d90006555ab08e6bbe3d99d53d8fc18f4c",
+  "text": "No, the Sporting News article does not suggest that T.J. Hockenson's participation in Week 10 is expected under similar circumstances as Dalton Kincaid's anticipated play in the Saturday game [1, 2].",
+  "tokens_in": 4223,
+  "tokens_out": 48,
+  "seconds": 2.5716097354888916,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

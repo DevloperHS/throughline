@@ -1,0 +1,9 @@
+{
+  "key": "dcd85d90c81312a5aad19a2180fc3c696aa07d25e0153de530ef655818b5125b",
+  "text": "Sportsbooks, they adjust moneyline odds to ensure they remain profitable, balance their book, and reflect the most current information about the event [3].",
+  "tokens_in": 3496,
+  "tokens_out": 30,
+  "seconds": 1.1737189292907715,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "49901306d7245fd7e679f2dd04e688ecdbad2c49758bcf42391cd5a8478ecf18",
+  "text": "Yes, the Cnbc article states that the U.S. presidential election could herald a seismic change in support for Kyiv, while the Engadget article implies that Russia's invasion of Ukraine stripped away any illusion of the success of globalization or of the twenty-first century representing a break from the brutal twentieth century [3, 4].",
+  "tokens_in": 3392,
+  "tokens_out": 70,
+  "seconds": 0.9633312225341797,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

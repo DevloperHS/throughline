@@ -1,0 +1,9 @@
+{
+  "key": "276577c754f6209f288fb649d5a49659dba18f5c75d30da34edec6a4b48a224a",
+  "text": "All Blacks, home defeats to Ireland, South Africa, and Argentina piled up [4]. Argentina knocking over the All Blacks last year in Christchurch, as well as a maiden defeat in 2020 in Sydney [5].",
+  "tokens_in": 4524,
+  "tokens_out": 46,
+  "seconds": 0.9318349361419678,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

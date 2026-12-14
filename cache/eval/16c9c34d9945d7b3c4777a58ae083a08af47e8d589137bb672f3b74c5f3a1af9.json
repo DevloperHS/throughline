@@ -1,0 +1,9 @@
+{
+  "key": "16c9c34d9945d7b3c4777a58ae083a08af47e8d589137bb672f3b74c5f3a1af9",
+  "text": "Sam Bankman-Fried, the prosecution painted him as someone who knowingly committed fraud to achieve great wealth, power and influence [5]. He was compared to Warren Buffet and called the white horse of crypto [1].",
+  "tokens_in": 4343,
+  "tokens_out": 43,
+  "seconds": 1.16446852684021,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

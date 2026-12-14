@@ -89,3 +89,82 @@ def test_generate_writes_files_and_honesty_note(tmp_path):
     with (tmp_path / "summary.csv").open(encoding="utf-8", newline="") as fh:
         got = list(csv.DictReader(fh))
     assert got[0]["system"] == "graph" and len(got) == 10
+
+
+QUOTA = "LLMError: daily quota exhausted for pinned model m; reset is 100s away"
+
+
+def quota_row(system="graph", qid="q9", qtype="comparison_query"):
+    return row(system=system, qid=qid, qtype=qtype, state="error", correct="0", calls="0",
+               error=QUOTA, answer="", tokens_in="0", tokens_out="0")  # fmt: skip
+
+
+def test_quota_error_is_not_run_and_other_errors_stay_wrong():
+    assert report.is_not_run(quota_row())
+    assert not report.is_not_run(row(state="error", correct="0", error="LLMError: bad json"))
+    assert not report.is_not_run(row())
+    rows = [
+        row(qid="a", correct="1"),
+        quota_row(qid="b"),
+        row(qid="c", state="error", correct="0", error="ValueError: boom", tokens_in="0"),
+    ]
+    s = report.summarise(rows, "graph", "overall")
+    assert (s["n"], s["correct"], s["not_run"], s["errors"]) == (2, 1, 1, 1)
+    assert s["accuracy"] == 0.5  # not_run is not in the denominator
+    assert s["tokens_in_mean"] == 50.0  # nor in the cost means
+
+
+def test_mcnemar_exact_known_values():
+    assert report.mcnemar_exact(0, 0) == 1.0
+    assert report.mcnemar_exact(5, 5) == 1.0
+    assert report.mcnemar_exact(10, 0) == pytest.approx(2 / 1024)
+    assert report.mcnemar_exact(0, 10) == pytest.approx(2 / 1024)
+    assert report.mcnemar_exact(8, 2) == pytest.approx(2 * 56 / 1024)  # P(X<=2), n=10
+    assert report.mcnemar_exact(25, 15) == pytest.approx(0.15386, abs=1e-5)
+    assert report.mcnemar_exact(1, 0) == 1.0  # capped at 1
+
+
+def test_paired_view_uses_only_questions_both_completed():
+    rows = [
+        row(system="graph", qid="a", correct="1"), row(system="vector", qid="a", correct="1"),
+        row(system="graph", qid="b", correct="1"), row(system="vector", qid="b", correct="0"),
+        row(system="graph", qid="c", correct="0"), row(system="vector", qid="c", correct="1"),
+        row(system="graph", qid="d", correct="0"), row(system="vector", qid="d", correct="0"),
+        row(system="graph", qid="e", correct="1"), quota_row(system="vector", qid="e"),
+        quota_row(system="graph", qid="f"), quota_row(system="vector", qid="f"),
+    ]  # fmt: skip
+    v = report.paired_view(rows)
+    assert (v["n_paired"], v["graph_correct"], v["vector_correct"]) == (4, 2, 2)
+    assert (v["both"], v["graph_only"], v["vector_only"], v["neither"]) == (1, 1, 1, 1)
+    assert v["p_value"] == 1.0
+    assert report.paired_ids(rows) == {"a", "b", "c", "d"}
+    assert report.paired_view(rows, "null_query")["n_paired"] == 0
+
+
+def test_generate_reports_coverage_and_writes_not_run(tmp_path):
+    rows = [row(system=s, qid=f"q{i}") for s in ("graph", "vector") for i in range(3)]
+    rows.append(quota_row(system="graph", qid="q3"))
+    rows.append(quota_row(system="vector", qid="q3"))
+    with (tmp_path / "questions.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLUMNS)
+        w.writeheader()
+        w.writerows(rows)
+    md = report.generate(
+        tmp_path, mode="sample", cfg=load_eval_config(), ids=[f"q{i}" for i in range(4)],
+        echo=False,
+    )  # fmt: skip
+    assert "3 of 4 questions completed by both systems; 1 not run because" in md
+    assert "daily quota ran out" in md and "not_run.txt" in md
+    assert "Claim: none" in md and "McNemar p=" in md
+    text = (tmp_path / "not_run.txt").read_text(encoding="utf-8")
+    assert "q3\tcomparison_query\tgraph,vector" in text and "q0" not in text.replace("# ", "")
+    settings = json.loads((tmp_path / "settings.json").read_text(encoding="utf-8"))
+    assert settings["paired_n"] == 3 and settings["not_run"] == {"graph": 1, "vector": 1}
+
+
+def test_null_recall_excludes_not_run():
+    rows = [
+        row(qid="a", qtype="null_query", correct="1", abstained="1", state="abstain"),
+        quota_row(qid="b", qtype="null_query"),
+    ]
+    assert report.null_recall(rows, "graph") == (1, 1)

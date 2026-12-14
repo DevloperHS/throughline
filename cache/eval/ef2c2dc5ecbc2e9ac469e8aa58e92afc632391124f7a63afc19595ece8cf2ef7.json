@@ -1,0 +1,9 @@
+{
+  "key": "ef2c2dc5ecbc2e9ac469e8aa58e92afc632391124f7a63afc19595ece8cf2ef7",
+  "text": "No, both articles report on illegal content and disinformation on X [1, 2, 4].",
+  "tokens_in": 4170,
+  "tokens_out": 21,
+  "seconds": 1.0667016506195068,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

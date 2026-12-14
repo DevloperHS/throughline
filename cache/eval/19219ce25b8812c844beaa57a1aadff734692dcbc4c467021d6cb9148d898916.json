@@ -1,0 +1,9 @@
+{
+  "key": "19219ce25b8812c844beaa57a1aadff734692dcbc4c467021d6cb9148d898916",
+  "text": "Sam Bankman-Fried, the former CEO of FTX, is the individual accused of instructing Caroline Ellison to use customer funds to repay debts and is alleged by the prosecution to have committed fraud for personal gains [1, 3, 4]. His defense attorney stated that he and his colleagues were in over their heads while managing two major companies, FTX and Alameda Research, as they were building the plane as they were flying it [1].",
+  "tokens_in": 4192,
+  "tokens_out": 88,
+  "seconds": 1.2630925178527832,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

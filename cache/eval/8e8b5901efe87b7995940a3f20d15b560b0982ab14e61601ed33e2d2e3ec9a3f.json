@@ -1,0 +1,9 @@
+{
+  "key": "8e8b5901efe87b7995940a3f20d15b560b0982ab14e61601ed33e2d2e3ec9a3f",
+  "text": "No, Google didn't release the full model, Gemini Ultra — only a “lite” version called Gemini Pro [1]. A class action lawsuit accuses Google of anticompetitive behavior towards news publishers [3]. The article from The Age shows just how willing people are to accept foul play on Google’s part [5].",
+  "tokens_in": 4463,
+  "tokens_out": 67,
+  "seconds": 2.788888454437256,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

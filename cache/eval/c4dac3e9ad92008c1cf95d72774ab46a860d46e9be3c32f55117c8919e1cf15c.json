@@ -1,0 +1,9 @@
+{
+  "key": "c4dac3e9ad92008c1cf95d72774ab46a860d46e9be3c32f55117c8919e1cf15c",
+  "text": "Google, the company spent $26.3 billion in 2021 to be the default search engine across platforms and is accused of harming news publishers’ revenue through anticompetitive means [1, 2, 3].",
+  "tokens_in": 4135,
+  "tokens_out": 49,
+  "seconds": 7.195636510848999,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

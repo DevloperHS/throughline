@@ -1,0 +1,9 @@
+{
+  "key": "1773eca4220b952fb0a02013e5e3bc8eefbbfc54828d0a09ef275e1332a96abb",
+  "text": "Google, the company was criticized for anticompetitive practices towards news publishers, the underwhelming architecture of its Gemini AI, its search engine dominance through deals, and for introducing new hardware at an annual event [1, 2, 4, 11].",
+  "tokens_in": 3425,
+  "tokens_out": 53,
+  "seconds": 1.7970235347747803,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

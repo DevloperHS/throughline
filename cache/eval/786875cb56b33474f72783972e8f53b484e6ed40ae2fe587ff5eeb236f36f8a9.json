@@ -1,0 +1,9 @@
+{
+  "key": "786875cb56b33474f72783972e8f53b484e6ed40ae2fe587ff5eeb236f36f8a9",
+  "text": "Sam Bankman-Fried, the former FTX co-founder is charged with fraud and money laundering, and he planned to have a board with experts [1, 4]. He struggled with managing the growth of his company alongside Alameda Research, and he is alleged by the prosecution to have committed fraud for personal gain [3, 4, 6]. He is also implicated in directing a $14 billion customer fund misappropriation [4].",
+  "tokens_in": 3457,
+  "tokens_out": 89,
+  "seconds": 1.2954354286193848,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "59c2682e3e07cd3fe58cd7463c6a1daa878fd5c8944e08805b2097fb96b8e43c",
+  "text": "No, the Sporting News article does not suggest Patrick Kane's move was motivated by a lack of interest in joining a playoff contender, as it states he wanted another shot at winning a Cup and was not interested in sticking around for Chicago's rebuild [3]. The Fortune article implies that Egypt's policy decisions are driven by a host of domestic and regional considerations, while noting that Israel and the U.S. hoped Egypt would accept economic incentives [1].",
+  "tokens_in": 4205,
+  "tokens_out": 93,
+  "seconds": 1.264965295791626,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

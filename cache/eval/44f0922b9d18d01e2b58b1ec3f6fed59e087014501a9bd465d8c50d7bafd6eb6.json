@@ -1,0 +1,9 @@
+{
+  "key": "44f0922b9d18d01e2b58b1ec3f6fed59e087014501a9bd465d8c50d7bafd6eb6",
+  "text": "Yes, Western Bulldogs forward Richelle Cranston has battled stage five chronic kidney disease while playing this season, and the Dogs are her third club after starting at Melbourne and having a stint with Geelong [1, 2].",
+  "tokens_in": 4454,
+  "tokens_out": 44,
+  "seconds": 1.2529735565185547,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

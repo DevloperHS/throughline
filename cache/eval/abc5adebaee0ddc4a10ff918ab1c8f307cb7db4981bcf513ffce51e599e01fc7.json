@@ -1,0 +1,9 @@
+{
+  "key": "abc5adebaee0ddc4a10ff918ab1c8f307cb7db4981bcf513ffce51e599e01fc7",
+  "text": "Yes, one article discusses Govee’s LED light strips on sale for the holiday season and the other details Amazon Prime shipping deadlines for holiday gifts [1, 4].",
+  "tokens_in": 3762,
+  "tokens_out": 36,
+  "seconds": 2.041231155395508,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

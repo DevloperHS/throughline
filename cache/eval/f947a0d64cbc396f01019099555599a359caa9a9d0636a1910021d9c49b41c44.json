@@ -1,0 +1,9 @@
+{
+  "key": "f947a0d64cbc396f01019099555599a359caa9a9d0636a1910021d9c49b41c44",
+  "text": "Yes, social networks are often run by large corporations — like Meta, Snap and Google [1]. Google -[ACQUIRED]-> DeepMind [8].",
+  "tokens_in": 4255,
+  "tokens_out": 32,
+  "seconds": 0.94557785987854,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

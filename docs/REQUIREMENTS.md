@@ -85,11 +85,11 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 | --- | --- | --- | --- | --- |
 | E-01 | Benchmark runs only on the built-in workspace | Runner refuses other namespaces | #30 | done |
 | E-02 | `make eval` (seeded 200) and `make eval-full` (2,556); same seed gives same ids, committed | Run twice; diff `sample_ids.json` | #30, #32, #33 | wip |
-| E-03 | Vector RAG baseline: same text, chunk size, top-k, answer model and prompt; only retrieval differs; settings printed first | Output header | #31 | wip |
-| E-04 | Per-question tokens, spend $0, list-price equivalent; latency p50/p95 on uncached calls; extraction cost separate | Report columns | #30, #32 | wip |
-| E-05 | Every call cached; rerun from committed cache reproduces accuracy and tokens for free; `make eval-fresh` bypasses | Clean-checkout replay | #4, #9, #34 | wip |
+| E-03 | Vector RAG baseline: same text, chunk size, top-k, answer model and prompt; only retrieval differs; settings printed first | Output header | #31 | done |
+| E-04 | Per-question tokens, spend $0, list-price equivalent; latency p50/p95 on uncached calls; extraction cost separate | Report columns | #30, #32 | done |
+| E-05 | Every call cached; rerun from committed cache reproduces accuracy and tokens for free; `make eval-fresh` bypasses | Clean-checkout replay | #4, #9, #32, #34 | wip |
 | E-06 | Same pinned model, prompt template, temperature, max tokens for both systems; no fallback in eval | Config check + test | #4, #30 | done |
-| E-07 | Per-question results file committed | File in `data/results/` | #32 | todo |
+| E-07 | Per-question results file committed | File in `data/results/` | #32 | done |
 | E-08 | Write-up states: no official split, seeded sample plus full set, no tuning after first full run | Text check in README | #35 | todo |
 
 ## Limits ledger

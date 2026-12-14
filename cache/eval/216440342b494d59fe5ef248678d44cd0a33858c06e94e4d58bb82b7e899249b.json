@@ -1,0 +1,9 @@
+{
+  "key": "216440342b494d59fe5ef248678d44cd0a33858c06e94e4d58bb82b7e899249b",
+  "text": "Apple, the company is hosting the Scary Fast event focused on Macs and chipsets, plans an 18-month appeal process against an ITC decision, learns from competitors before releasing polished products, and enforces uniform terms on developers through its store and payment system [1, 3, 4, 6].",
+  "tokens_in": 4164,
+  "tokens_out": 63,
+  "seconds": 5.515989542007446,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

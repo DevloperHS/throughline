@@ -1,0 +1,9 @@
+{
+  "key": "d59fb8ee1e4f8aa51dfb6a8d7cc80d95fa7a8897d299cd8eca55a1b8ff825108",
+  "text": "Yes, Taylor Swift revealed that she and Travis Kelce were already a couple when she first attended his game in September, whereas earlier reports focused on speculation about their dating status [1, 6].",
+  "tokens_in": 3783,
+  "tokens_out": 40,
+  "seconds": 0.8579256534576416,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

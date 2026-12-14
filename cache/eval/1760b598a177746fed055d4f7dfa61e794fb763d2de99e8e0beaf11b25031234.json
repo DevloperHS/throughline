@@ -1,0 +1,9 @@
+{
+  "key": "1760b598a177746fed055d4f7dfa61e794fb763d2de99e8e0beaf11b25031234",
+  "text": "iPad Air 5, it incorporates the M1 processor and supports the second-generation Apple Pencil [3, 7].",
+  "tokens_in": 4313,
+  "tokens_out": 25,
+  "seconds": 1.333420753479004,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

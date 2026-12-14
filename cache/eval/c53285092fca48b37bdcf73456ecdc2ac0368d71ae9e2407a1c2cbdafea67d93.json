@@ -1,0 +1,9 @@
+{
+  "key": "c53285092fca48b37bdcf73456ecdc2ac0368d71ae9e2407a1c2cbdafea67d93",
+  "text": "Google, because it paid $26.3 billion in 2021 to be the default search engine across platforms and is accused of siphoning off news publishers’ ad revenue [1, 4].",
+  "tokens_in": 3065,
+  "tokens_out": 44,
+  "seconds": 2.720121145248413,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

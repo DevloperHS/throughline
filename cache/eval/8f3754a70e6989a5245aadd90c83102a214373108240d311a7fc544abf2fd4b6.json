@@ -1,0 +1,9 @@
+{
+  "key": "8f3754a70e6989a5245aadd90c83102a214373108240d311a7fc544abf2fd4b6",
+  "text": "Taylor Swift, she said she does not have the time or bandwidth to get pressed about things that don’t matter and she has the Eras Tour booked all through next year [2, 3].",
+  "tokens_in": 4526,
+  "tokens_out": 40,
+  "seconds": 0.8652698993682861,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

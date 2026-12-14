@@ -1,0 +1,9 @@
+{
+  "key": "da195c2a126b0de3df44382ee1a5bafa025aa542d1015cc8c8969309d04745c8",
+  "text": "Rugby Australia, is attempting to usher through the game a centralised high-performance model and is being urged to reinstate the annual $1.7 million in funding to each of the Super Rugby franchises [1, 5]. Schmidt’s backing for the Wallabies coaching job would be largely supported by the Super Rugby franchises [4].",
+  "tokens_in": 4411,
+  "tokens_out": 67,
+  "seconds": 1.1016414165496826,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

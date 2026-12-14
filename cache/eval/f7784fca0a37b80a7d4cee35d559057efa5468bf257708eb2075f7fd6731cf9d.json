@@ -1,0 +1,9 @@
+{
+  "key": "f7784fca0a37b80a7d4cee35d559057efa5468bf257708eb2075f7fd6731cf9d",
+  "text": "Google, because it is accused of siphoning off news publishers’ content and ad revenue while critics contend it manipulates search to maximize ad revenue [1, 2].",
+  "tokens_in": 3657,
+  "tokens_out": 35,
+  "seconds": 1.1420960426330566,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

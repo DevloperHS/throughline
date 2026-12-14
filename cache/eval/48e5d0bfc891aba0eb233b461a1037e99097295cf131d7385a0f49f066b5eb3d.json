@@ -1,0 +1,9 @@
+{
+  "key": "48e5d0bfc891aba0eb233b461a1037e99097295cf131d7385a0f49f066b5eb3d",
+  "text": "Yes, the Fortune article claims Bankman-Fried used Caroline Ellison as a front for secret access to customer funds, and the Verge article states he used $1 billion of FTX customer funds to buy out Binance [2, 3, 4]. The TechCrunch article is not provided in the evidence [1, 2, 3, 4, 5, 6, 7].",
+  "tokens_in": 3739,
+  "tokens_out": 81,
+  "seconds": 2.129382371902466,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

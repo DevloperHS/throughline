@@ -1,0 +1,9 @@
+{
+  "key": "a705bef37533e62ccf5e6e37a7314d90e30645d9fa5614aaa1069f81743dc952",
+  "text": "No, different sportsbooks may price markets variably based on the action they have taken or their own interpretation of information [5, 6].",
+  "tokens_in": 4352,
+  "tokens_out": 29,
+  "seconds": 2.7264819145202637,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

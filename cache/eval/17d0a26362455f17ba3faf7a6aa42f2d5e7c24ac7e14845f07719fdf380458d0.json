@@ -1,0 +1,9 @@
+{
+  "key": "17d0a26362455f17ba3faf7a6aa42f2d5e7c24ac7e14845f07719fdf380458d0",
+  "text": "Yes, the Sporting News reports Johnny Cardoso has returned to fitness and is included on the squad, while Tyler Adams remains sidelined with a long-term hamstring injury [1, 2].",
+  "tokens_in": 3770,
+  "tokens_out": 37,
+  "seconds": 1.2887070178985596,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

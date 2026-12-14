@@ -1,0 +1,9 @@
+{
+  "key": "1987f14976719da4980b7a13dad2dfad8e3b4be567e1be1afadc7e2bd084f615",
+  "text": "Sam Bankman-Fried, he was the former FTX CEO who planned to have a board with experts instead of investor directors, was accused of using customer funds to buy out a competitor, and was found guilty of seven criminal fraud counts [1, 2, 6]. These events were reported by The Verge, CNBC, and TechCrunch [1, 2, 6, 10, 15].",
+  "tokens_in": 4423,
+  "tokens_out": 85,
+  "seconds": 0.9337024688720703,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

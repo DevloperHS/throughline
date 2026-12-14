@@ -1,0 +1,9 @@
+{
+  "key": "55bed95dd65fed860b80ad7580e639484f6b92197b979faf7c3b8ae50b292c9d",
+  "text": "No, the TechCrunch articles state that Google did not release the full model, Gemini Ultra, but only a lite version called Gemini Pro, which has proven to be mistake-prone [1, 7]. Insufficient information.",
+  "tokens_in": 3272,
+  "tokens_out": 46,
+  "seconds": 2.1082160472869873,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "0974c817a81fcc21f44380d7942f4d93dfece2847157303ddd30ee0fdc7897b8",
+  "text": "Google, the company is accused of anticompetitive behavior that siphons off news publishers’ content, their readers and ad revenue [1]. Google also faces a suspicion that it manipulates Search to maximise ad revenue [6].",
+  "tokens_in": 3777,
+  "tokens_out": 47,
+  "seconds": 1.2337760925292969,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

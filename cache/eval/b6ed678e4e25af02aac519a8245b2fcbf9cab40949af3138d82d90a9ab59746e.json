@@ -1,0 +1,9 @@
+{
+  "key": "b6ed678e4e25af02aac519a8245b2fcbf9cab40949af3138d82d90a9ab59746e",
+  "text": "Yes, the Sporting News article confirms Newcastle United was defeated by Manchester United in the 2023 final, and The Guardian article states Newcastle will face Chelsea in the quarter-finals [2, 5].",
+  "tokens_in": 4246,
+  "tokens_out": 43,
+  "seconds": 5.124437093734741,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

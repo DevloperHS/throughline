@@ -1,0 +1,9 @@
+{
+  "key": "04d6b3b2e5bd4bebd6d247bae2451dd8d7bbfc20e4329455ddb07438840a70f6",
+  "text": "All Blacks, the team attempted to utilize a numerical advantage by kicking for the corner in a controversial and dramatic final [3, 4].",
+  "tokens_in": 3685,
+  "tokens_out": 28,
+  "seconds": 1.0766525268554688,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

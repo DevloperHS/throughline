@@ -1,0 +1,9 @@
+{
+  "key": "3de3521a154ef855eeebde31409c87ce56c37949e68180ff2bd808b39d8db205",
+  "text": "Yes, Ayman Sadiq realized his idea was scalable after hitting a following of 100,000 people on YouTube, and the Music Business Worldwide articles discuss Sony Music's relationship with YouTube without mentioning scalability [2, 3, 4, 7].",
+  "tokens_in": 3702,
+  "tokens_out": 57,
+  "seconds": 1.4349429607391357,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

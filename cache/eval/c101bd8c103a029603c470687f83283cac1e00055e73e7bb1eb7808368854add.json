@@ -1,0 +1,9 @@
+{
+  "key": "c101bd8c103a029603c470687f83283cac1e00055e73e7bb1eb7808368854add",
+  "text": "Yes, the Sporting News described Manchester United's historical performance against Chelsea as better with seven wins and only one defeat in their first 12 encounters from 1905 to 1913 [1].",
+  "tokens_in": 4471,
+  "tokens_out": 45,
+  "seconds": 7.5211522579193115,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

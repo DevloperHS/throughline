@@ -1,0 +1,9 @@
+{
+  "key": "09fac7c8e5f8e8c9b9a9ce0ea90dcce339e8d426508cf7cdf8f22b52af5454e8",
+  "text": "Yes, FC Cincinnati won the Supporters' Shield as the regular season champion [1]. The Guardian article states Ratcliffe has a line into supporters, and it does not mention any achievement by the team [3].",
+  "tokens_in": 4311,
+  "tokens_out": 42,
+  "seconds": 1.5358586311340332,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

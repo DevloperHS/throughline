@@ -1,0 +1,9 @@
+{
+  "key": "e44b713bcaa876110e7216720999a31a038d31c1d744b14340ed3dee3b4e8121",
+  "text": "No, the portrayal of Google's business practices expanded to include new concerns regarding AI technologies like Search Generative Experience and Bard AI in addition to the existing antitrust claims [5, 6].",
+  "tokens_in": 4141,
+  "tokens_out": 39,
+  "seconds": 1.370927095413208,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

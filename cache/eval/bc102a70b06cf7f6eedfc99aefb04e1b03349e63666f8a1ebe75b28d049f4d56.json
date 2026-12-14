@@ -1,0 +1,9 @@
+{
+  "key": "bc102a70b06cf7f6eedfc99aefb04e1b03349e63666f8a1ebe75b28d049f4d56",
+  "text": "No, the TechCrunch article on the news publisher suit describes Google's behavior as causing profound harm to competition, consumers, labor, and a democratic free press [1].",
+  "tokens_in": 4284,
+  "tokens_out": 35,
+  "seconds": 2.3896307945251465,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "363490d811635c335e04ce458c11001208d5761770e11d31c9223956f305f386",
+  "text": "Google, because it spent $26.3 billion in 2021 to maintain its default search engine status, faces antitrust concerns regarding Android app distribution, and has been accused of harming news publishers' revenues through anticompetitive practices [1, 2, 3, 4].",
+  "tokens_in": 4089,
+  "tokens_out": 61,
+  "seconds": 4.327679872512817,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

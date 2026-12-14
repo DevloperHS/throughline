@@ -1,0 +1,9 @@
+{
+  "key": "b158d779e492bb4805797e48e523b095d29ebb5616d977cbe2d6993cb86d8e8f",
+  "text": "Before, Sporting News reported on Cameron Carter-Vickers on 2023-10-14 and reported on Erik ten Hag's team on 2023-12-06 [1, 6].",
+  "tokens_in": 4528,
+  "tokens_out": 50,
+  "seconds": 1.6708111763000488,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "fcf396cef046a941a0472abb4cef6042ecb190092734f4ac2205c5466ffecf43",
+  "text": "Sam Bankman-Fried, he planned to have a board with experts instead of investor directors and is alleged by the prosecution to have committed fraud for personal gain [3, 4].",
+  "tokens_in": 3025,
+  "tokens_out": 37,
+  "seconds": 0.7661283016204834,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

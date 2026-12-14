@@ -1,0 +1,9 @@
+{
+  "key": "993caf956792003d4189b11d0ba228d3e859014fdca2989ddcb5514d70d5864e",
+  "text": "Yes, the reports consistently state that Richelle Cranston has been living and playing with stage five chronic kidney disease [1, 2].",
+  "tokens_in": 4028,
+  "tokens_out": 28,
+  "seconds": 2.9962780475616455,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

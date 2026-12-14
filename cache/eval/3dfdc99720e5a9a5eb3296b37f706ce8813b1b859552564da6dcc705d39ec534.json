@@ -1,0 +1,9 @@
+{
+  "key": "3dfdc99720e5a9a5eb3296b37f706ce8813b1b859552564da6dcc705d39ec534",
+  "text": "Yes, Polygon reports that Spider-Man: Across the Spider-Verse has an obsession with canon events while Spider-Man 2 toys with Marvel history to be as much fun as possible [4].",
+  "tokens_in": 4160,
+  "tokens_out": 40,
+  "seconds": 1.4012010097503662,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

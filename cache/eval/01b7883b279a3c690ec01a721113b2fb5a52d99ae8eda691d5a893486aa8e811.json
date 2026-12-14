@@ -1,0 +1,9 @@
+{
+  "key": "01b7883b279a3c690ec01a721113b2fb5a52d99ae8eda691d5a893486aa8e811",
+  "text": "Sam Bankman-Fried, he persuaded Adam Yedidia to join him as a trader at Alameda and then as a developer at FTX and is accused of defrauding sophisticated investors and lenders [1, 2].",
+  "tokens_in": 4420,
+  "tokens_out": 42,
+  "seconds": 1.039799690246582,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "0073e1c4accc10758ae3e1b99017799b41a0e2903724f6c12f4a397877a89f8e",
+  "text": "All Blacks, the team suffered home defeats to Ireland, South Africa, and Argentina and kicked for the corner while facing a numerical disadvantage [1, 5].",
+  "tokens_in": 3617,
+  "tokens_out": 32,
+  "seconds": 4.316577672958374,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "faf24e3a54e4406f57d9ec527502caf0b0abaac93eb782a49649084579a9dc81",
+  "text": "Yes, Govee’s Matter-ready LED Strip Light M1 is on sale at Amazon and is particularly convenient during Halloween and other holidays [1]. If you subscribe to Amazon Prime, you can get Same-Day Delivery on certain items through December 24th [2].",
+  "tokens_in": 4946,
+  "tokens_out": 58,
+  "seconds": 1.653249740600586,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

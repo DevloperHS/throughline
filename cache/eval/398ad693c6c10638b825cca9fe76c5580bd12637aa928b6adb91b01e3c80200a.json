@@ -1,0 +1,9 @@
+{
+  "key": "398ad693c6c10638b825cca9fe76c5580bd12637aa928b6adb91b01e3c80200a",
+  "text": "Sam Bankman-Fried, the prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence [2]. Bankman-Fried allegedly directed employees to conceal the flow of money into FTX’s coffers and forged financial documents distributed to lenders and investors [4]. Bankman-Fried, whose cheekbones were more prominent after spending about seven weeks in a Brooklyn prison, was no liar, according to Mark Cohen, one of his lawyers [4].",
+  "tokens_in": 4447,
+  "tokens_out": 97,
+  "seconds": 1.720956802368164,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "0190284236e64c1bd9d8338aa8c07779dd984182b0450934e55fef46c106d332",
+  "text": "No, the article on Britney Spears and Justin Timberlake mentions rumours that she allegedly cheated on him, while the articles on Will Smith and Jada Pinkett Smith do not indicate the absence of infidelity [2, 3, 5].",
+  "tokens_in": 4132,
+  "tokens_out": 47,
+  "seconds": 2.699510335922241,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

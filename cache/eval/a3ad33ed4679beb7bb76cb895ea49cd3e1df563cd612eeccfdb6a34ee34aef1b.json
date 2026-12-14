@@ -1,0 +1,9 @@
+{
+  "key": "a3ad33ed4679beb7bb76cb895ea49cd3e1df563cd612eeccfdb6a34ee34aef1b",
+  "text": "Google, the company was accused of anticompetitive behavior in violation of U.S. antitrust law on behalf of news publishers, had early impressions of its Gemini that aren’t great, paid $26.3 billion in 2021 to be the default search engine, and held an annual hardware event [1, 2, 4, 11].",
+  "tokens_in": 3633,
+  "tokens_out": 78,
+  "seconds": 4.793643474578857,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

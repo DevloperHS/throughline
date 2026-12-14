@@ -1,0 +1,9 @@
+{
+  "key": "8e57f81371c007fe998a471c9a3972479f6aed6d64d4516926bd7c111d4fe218",
+  "text": "Gemini Pro is a lite version of Gemini, and Gemini Ultra is set to launch sometime next year [1, 4].",
+  "tokens_in": 4617,
+  "tokens_out": 26,
+  "seconds": 1.2723166942596436,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

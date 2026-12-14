@@ -1,0 +1,9 @@
+{
+  "key": "b8ac75329fe1fda02ec436c4e6938f1c8815b7f78f02db9298347b7386d84c4e",
+  "text": "Rugby Australia, is the organization attempting to centralize high-performance programs, is supported by franchises for a potential coaching appointment, and is being urged to reinstate annual funding to these franchises [1, 4, 5].",
+  "tokens_in": 4223,
+  "tokens_out": 46,
+  "seconds": 0.9818358421325684,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

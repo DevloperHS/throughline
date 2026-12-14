@@ -1,0 +1,9 @@
+{
+  "key": "8101919db62e568e69ebae7ac511ad15249aa58d9c83bebd6d5e6e84a4d3d341",
+  "text": "No, OpenAI is going to be a changed company after the leadership shake-up in November, with the caution and academic reserve that the previous board exerted giving way to an unseemly lust for markets and customers [4].",
+  "tokens_in": 4400,
+  "tokens_out": 45,
+  "seconds": 1.4582679271697998,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

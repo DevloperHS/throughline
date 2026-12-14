@@ -1,0 +1,9 @@
+{
+  "key": "64a85420b3fd32e591bb423d2314f4146172ad4e0cfe1d19767e15dd4f880c00",
+  "text": "Amazon, because it was subject to an antitrust lawsuit discussed by sellers on Cnbc as a life-changing opportunity and introduced invite-only deals to enhance the experience of its Prime members [1, 2].",
+  "tokens_in": 4175,
+  "tokens_out": 43,
+  "seconds": 1.5902187824249268,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

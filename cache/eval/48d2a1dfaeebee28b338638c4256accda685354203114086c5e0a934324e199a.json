@@ -1,0 +1,9 @@
+{
+  "key": "48d2a1dfaeebee28b338638c4256accda685354203114086c5e0a934324e199a",
+  "text": "Sam Bankman-Fried, the founder of failed cryptocurrency exchange FTX, is the individual who directed Caroline Ellison to commit crimes and is alleged by the prosecution to have committed fraud for personal gains [1, 2, 3]. Insufficient information.",
+  "tokens_in": 3499,
+  "tokens_out": 50,
+  "seconds": 1.5577421188354492,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

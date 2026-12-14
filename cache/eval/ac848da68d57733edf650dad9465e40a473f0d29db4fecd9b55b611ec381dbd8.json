@@ -1,0 +1,9 @@
+{
+  "key": "ac848da68d57733edf650dad9465e40a473f0d29db4fecd9b55b611ec381dbd8",
+  "text": "Apple, the company is hosting the Scary Fast event focused on Macs and chipsets [1]. Apple has already indicated that it plans to appeal, but appealing is a lengthy process that can take around 18 months [6]. Apple is recognized for learning from competitors before releasing polished products [4]. Apple is noted for enforcing uniform terms on developers through its store and payment system [3].",
+  "tokens_in": 4399,
+  "tokens_out": 78,
+  "seconds": 2.0699422359466553,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

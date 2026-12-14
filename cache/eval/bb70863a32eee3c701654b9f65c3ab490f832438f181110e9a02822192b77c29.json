@@ -1,0 +1,9 @@
+{
+  "key": "bb70863a32eee3c701654b9f65c3ab490f832438f181110e9a02822192b77c29",
+  "text": "Google, because it is the company that faced an antitrust trial with Epic Games, is identified as having an illegal monopoly over Android app distribution and payment systems, and is accused by news publishers of anticompetitive behavior [2, 3, 7].",
+  "tokens_in": 3140,
+  "tokens_out": 52,
+  "seconds": 3.0697224140167236,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

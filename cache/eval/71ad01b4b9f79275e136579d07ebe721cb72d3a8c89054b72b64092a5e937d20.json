@@ -1,0 +1,9 @@
+{
+  "key": "71ad01b4b9f79275e136579d07ebe721cb72d3a8c89054b72b64092a5e937d20",
+  "text": "No, the Sporting News article on the New Orleans game described two fourth quarter touchdowns by New Orleans that tied the game, while the Sporting News article on the Raiders game stated the Raiders picked up a touchdown to go up 16-9 and held the lead for a 16-12 win [1, 2].",
+  "tokens_in": 4577,
+  "tokens_out": 67,
+  "seconds": 7.793181896209717,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

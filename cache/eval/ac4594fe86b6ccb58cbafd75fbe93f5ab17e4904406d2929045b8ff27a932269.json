@@ -1,0 +1,9 @@
+{
+  "key": "ac4594fe86b6ccb58cbafd75fbe93f5ab17e4904406d2929045b8ff27a932269",
+  "text": "Sam Bankman-Fried, the prosecution painted him as someone who knowingly committed fraud to achieve great wealth, power and influence [2]. He is the same person whose lawyers argued he acted in good faith and did not defraud anyone, while the prosecution alleged he directed employees to conceal the flow of money and forged financial documents [4].",
+  "tokens_in": 4256,
+  "tokens_out": 66,
+  "seconds": 1.0866453647613525,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

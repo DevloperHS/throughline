@@ -1,0 +1,9 @@
+{
+  "key": "e9fb1473316bd5f4965ad9c686e5a04f0bd4dd73a9dc1eb67a3da432c56392e2",
+  "text": "Yes, the Sporting News reports Johnny Cardoso has been included on the squad after returning to fitness from an ankle injury and that Tyler Adams has been absent from the national team since injuring his hamstring [1, 3].",
+  "tokens_in": 3100,
+  "tokens_out": 43,
+  "seconds": 0.7070012092590332,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

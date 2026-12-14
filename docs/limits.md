@@ -43,3 +43,9 @@ Notes:
 ## Add sources (live check, 2026-12-15, issues #17 to #19)
 
 Three real URLs of the OpenAI story added to My workspace on HydraDB (`user_my`): all three `ready`, dates found on the page for all three (`page`), 1 extraction call for the three (packed), 5,578 tokens in, 3,390 out, about 7 s of model time, 19 relations written. Re-adding a URL with a tracking parameter cost 0 fetches, 0 calls. Asking "Is Sam Altman the CEO of OpenAI?" answered "No, the OpenAI board ousted CEO Sam Altman" with the 21 November TechCrunch article as source: correct for these three articles, which stop before his return on 22 November.
+
+## Benchmark results (sample run, 2026-12-15, issues #32 and #34)
+
+Measured with `make eval` (200-question seeded sample, graph and vector baseline, pinned `gemini-3.1-flash-lite`). The pinned model's free daily quota (500 requests a day) ran out, so **168 of 200 questions were completed by both systems** and 32 were not run; they are listed in `data/results/not_run.txt`. On those 168, graph 90 correct and vector 80, a difference that is not statistically significant (exact McNemar p=0.154). No claim over vector RAG is made. Full tables, per-type breakdown, latency, cost and what this does not show: [docs/results.md](results.md).
+
+Replay limit: the committed cache replays the vector baseline from a clean clone with 0 provider calls; the graph side needs a HydraDB with the corpus (a SQLite store retrieves different passages, so about half the graph prompts miss the cache, D-134).

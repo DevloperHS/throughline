@@ -1,0 +1,9 @@
+{
+  "key": "f1b9948fd2fcf6108f2402b1a4daa235cf8a1d9182026015d68cde342b39927a",
+  "text": "Yes, Marshall will start freshman Cole Pennington, and in the event that Geno Smith doesn't play, we will turn to Drew Lock in his place [1, 2].",
+  "tokens_in": 4294,
+  "tokens_out": 36,
+  "seconds": 10.87118935585022,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

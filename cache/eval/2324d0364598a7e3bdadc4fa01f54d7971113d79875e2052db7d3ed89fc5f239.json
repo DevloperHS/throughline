@@ -1,0 +1,9 @@
+{
+  "key": "2324d0364598a7e3bdadc4fa01f54d7971113d79875e2052db7d3ed89fc5f239",
+  "text": "Yes, both reports indicate that oddsmakers use available information to craft and adjust betting lines [2, 5].",
+  "tokens_in": 3766,
+  "tokens_out": 24,
+  "seconds": 26.39018964767456,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

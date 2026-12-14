@@ -1,0 +1,9 @@
+{
+  "key": "4094f5b41824c02e36df8aae75a8cc94f4029504d9b416a41953a52f92b5c06d",
+  "text": "Google, Google uses relevance, distance, and prominence to rank results that are local to a searcher and a class action lawsuit accuses Google of anticompetitive behavior that siphons off news publishers’ content, their readers and ad revenue [1, 2].",
+  "tokens_in": 3700,
+  "tokens_out": 54,
+  "seconds": 6.248690605163574,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

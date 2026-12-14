@@ -1,0 +1,9 @@
+{
+  "key": "b2ed9379e8f7a16ad6ca75c0dc1233f74478465b843405c547e408a7b428de2b",
+  "text": "Yes, Taylor Swift revealed she and Travis Kelce were a couple by the time she went to that first game, while earlier reports stated they were dating [2, 3].",
+  "tokens_in": 4591,
+  "tokens_out": 36,
+  "seconds": 1.3111143112182617,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "4a4cdadb7f4851e1522cbe56a3e662acc925bb574be65d8f15c07934135fb2f4",
+  "text": "No, Manchester United suffered a 13th defeat in 26 games in all competitions and were described as listing in the Premier League [6, 7].",
+  "tokens_in": 3770,
+  "tokens_out": 34,
+  "seconds": 24.326154470443726,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

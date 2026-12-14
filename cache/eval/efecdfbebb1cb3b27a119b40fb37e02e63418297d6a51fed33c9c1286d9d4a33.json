@@ -1,0 +1,9 @@
+{
+  "key": "efecdfbebb1cb3b27a119b40fb37e02e63418297d6a51fed33c9c1286d9d4a33",
+  "text": "Chelsea, the club is expanding its profile and reach in the U.S. under American Todd Boehly’s co-ownership and late checks will be made on the fitness of Reece James [1, 2, 3].",
+  "tokens_in": 4733,
+  "tokens_out": 47,
+  "seconds": 1.2304222583770752,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "1c8774b68cd687fe3e5ba8b912ef07d1d34237567bc7bfedcf21e0b2e6944c51",
+  "text": "Yes, the Sporting News reported a .349 batting average for Jung Hoo Lee in 2022, which is higher than the .275 batting average Yardbarker reported for Juan Soto in 2023 [1, 5].",
+  "tokens_in": 4348,
+  "tokens_out": 54,
+  "seconds": 6.471425533294678,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

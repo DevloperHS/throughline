@@ -1,0 +1,9 @@
+{
+  "key": "49555188f76bd7a9339efe2c0b7b6d1d65a5ac118700af4aa561b5a00f43611d",
+  "text": "Sam Bankman-Fried, he instructed Caroline Ellison to use $14 billion from customers to repay debts to lenders [1]. Sam and his colleagues were building the plane as they were flying it, and they had to figure out how to navigate a world where they were running FTX [1]. The prosecution painted a picture of an empire built on lies and alleged that he defrauded sophisticated investors and lenders, and he emptied the accounts of ordinary customers, too [1].",
+  "tokens_in": 4490,
+  "tokens_out": 94,
+  "seconds": 1.1673264503479004,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}

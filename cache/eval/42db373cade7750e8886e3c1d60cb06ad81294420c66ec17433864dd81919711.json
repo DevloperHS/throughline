@@ -1,0 +1,9 @@
+{
+  "key": "42db373cade7750e8886e3c1d60cb06ad81294420c66ec17433864dd81919711",
+  "text": "Yes, software companies want to accept payments to generate more revenue and The Epoch Times reported an increase in subscription revenue [1, 2].",
+  "tokens_in": 3983,
+  "tokens_out": 28,
+  "seconds": 1.1618850231170654,
+  "model": "gemini-3.1-flash-lite",
+  "provider": "gemini"
+}
