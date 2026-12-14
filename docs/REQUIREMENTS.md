@@ -45,9 +45,9 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
-| T-01 | Slider spans the workspace's min and max published date, defaulting to latest | Manual; built-in range matches `corpus.json` | #24 | todo |
-| T-02 | Moving it re-asks with `as_of`; path, answer and sources contain no article after the date | Test: assert max source date ≤ as_of | #24 | todo |
-| T-03 | "Answer changed since this date" note with the later answer when verdicts differ | Test with two-date fixture | #24 | todo |
+| T-01 | Slider spans the workspace's min and max published date, defaulting to latest | Manual; built-in range matches `corpus.json` | #24 | done |
+| T-02 | Moving it re-asks with `as_of`; path, answer and sources contain no article after the date | Test: assert max source date ≤ as_of | #24 | done |
+| T-03 | "Answer changed since this date" note with the later answer when verdicts differ | Test with two-date fixture | #24 | wip |
 | T-04 | Date before any relevant article gives the abstain card, not an empty card | Test | #12, #24 | todo |
 
 ## Not in the sources
@@ -62,13 +62,13 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
-| V-01 | Watch this question on any answer card; watchlist shows latest verdict, last checked, source count; survives restart | Restart test | #21 | todo |
-| V-02 | Refresh re-answers all watches; shows estimated calls first (at most one per watch; unchanged context = cache hit) | Estimate equals actual calls | #21 | todo |
-| V-03 | Answer changed = normalised verdict differs; wording-only change does not; abstain ↔ answered does | Unit tests for diff | #21 | wip |
-| V-04 | Changed question shows old vs new side by side (verdict, answer, citations) and the new source(s) that caused it | Fixture flip scenario | #22 | todo |
-| V-05 | Old answer reproduced with known-at read; single-value relation shows "superseded" when it applies | Integration test | #22 | todo |
-| V-06 | Unwatch keeps history visible in the brief | Test | #21, #23 | todo |
-| V-07 | Refresh with nothing new says so with 0 calls; quota hit marks the rest "not checked yet" | Two tests | #21 | todo |
+| V-01 | Watch this question on any answer card; watchlist shows latest verdict, last checked, source count; survives restart | Restart test | #21 | done |
+| V-02 | Refresh re-answers all watches; shows estimated calls first (at most one per watch; unchanged context = cache hit) | Estimate equals actual calls | #21 | wip |
+| V-03 | Answer changed = normalised verdict differs; wording-only change does not; abstain ↔ answered does | Unit tests for diff | #21 | done |
+| V-04 | Changed question shows old vs new side by side (verdict, answer, citations) and the new source(s) that caused it | Fixture flip scenario | #22 | done |
+| V-05 | Old answer reproduced with known-at read; single-value relation shows "superseded" when it applies | Integration test | #22 | done |
+| V-06 | Unwatch keeps history visible in the brief | Test | #21, #23 | wip |
+| V-07 | Refresh with nothing new says so with 0 calls; quota hit marks the rest "not checked yet" | Two tests | #21 | done |
 
 ## Evidence brief
 
