@@ -28,6 +28,7 @@ from throughline.api.errors import (
     install_error_handlers,
 )
 from throughline.api.graphs import GraphPool
+from throughline.api.routes_benchmark import router as benchmark_router
 from throughline.api.routes_brief import router as brief_router
 from throughline.api.routes_sources import router as sources_router
 from throughline.api.routes_watch import router as watch_router
@@ -42,6 +43,7 @@ log = logging.getLogger("throughline.api")
 ROOT = Path(__file__).resolve().parents[3]
 WEB_DIR = ROOT / "web"
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+MAX_QUESTION_CHARS = 500  # same limit as the UI box (D-151)
 
 
 class AskBody(BaseModel):
@@ -202,6 +204,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         question = body.question.strip()
         if not question:
             raise ApiError(422, "empty_question", "Type a question first.")
+        if len(question) > MAX_QUESTION_CHARS:
+            raise ApiError(
+                422,
+                "question_too_long",
+                f"Questions can be up to {MAX_QUESTION_CHARS} characters.",
+            )
         as_of: date | None = None
         if body.as_of is not None and body.as_of != "":
             try:
@@ -270,6 +278,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(router)
     app.include_router(brief_router)
+    app.include_router(benchmark_router)  # issue #29
     app.include_router(sources_router)  # issues #17 to #19
     app.include_router(watch_router)  # issues #21, #22
     if (WEB_DIR / "index.html").is_file():

@@ -173,6 +173,8 @@ class WatchService:
         question = (question or "").strip()
         if not question:
             raise WatchError(422, "empty_question", "Type a question first.")
+        if len(question) > 500:
+            raise WatchError(422, "question_too_long", "Questions can be up to 500 characters.")
         as_of_date = parse_as_of(as_of)
         as_of_text = as_of_date.isoformat() if as_of_date else None
         active = self.repo.list_watches(ws.id, active_only=True)
