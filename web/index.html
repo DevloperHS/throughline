@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Throughline</title>
+<title>Throughline: ask questions, watch the answers change</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5f8b'/%3E%3Cpath d='M3 11 L7 6 L10 9 L13 4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -36,7 +36,7 @@
     <section class="panel" id="sources-panel" aria-labelledby="sources-h">
       <h2 id="sources-h">Sources</h2>
       <p id="sources-summary" class="muted">Loading workspace</p>
-      <ul id="source-list" class="source-rows" aria-live="polite"></ul>
+      <ul id="source-list" class="source-rows" aria-live="polite" aria-label="Sources in this workspace" tabindex="0"></ul>
       <form id="add-form" class="add-form" hidden>
         <label for="add-urls">Add sources</label>
         <textarea id="add-urls" rows="4" placeholder="Paste article links, one per line"></textarea>
@@ -48,6 +48,8 @@
         <p id="add-msg" class="small" role="status"></p>
       </form>
       <form id="paste-form" class="add-form" hidden>
+        <label for="paste-url">Link to the article (optional)</label>
+        <input id="paste-url" type="url" placeholder="https://">
         <label for="paste-title">Title</label>
         <input id="paste-title" type="text" maxlength="200">
         <label for="paste-date">Date published</label>
@@ -72,6 +74,7 @@
     <nav class="tabs" role="tablist" aria-label="Views">
       <button role="tab" id="tab-ask" aria-selected="true" aria-controls="view-ask" type="button">Ask</button>
       <button role="tab" id="tab-watch" aria-selected="false" aria-controls="view-watch" type="button" tabindex="-1">Watchlist</button>
+      <button role="tab" id="tab-bench" aria-selected="false" aria-controls="view-bench" type="button" tabindex="-1">Benchmark</button>
     </nav>
 
     <section id="view-ask" role="tabpanel" aria-labelledby="tab-ask">
@@ -105,6 +108,10 @@
         <h2 id="history-h">History</h2>
         <p id="history-empty" class="muted small">Questions you ask appear here. Click one to see its answer again, no new model call.</p>
         <ul id="history-list" class="history-list"></ul>
+        <div id="history-export" class="actions" hidden>
+          <button type="button" class="btn btn-small" id="history-export-btn" disabled>Export selected as a brief</button>
+          <a id="history-print" class="btn-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Print view</a>
+        </div>
       </section>
     </section>
 
@@ -116,9 +123,15 @@
         </div>
       </div>
       <p id="watch-msg" class="muted" role="status"></p>
+      <div id="watch-export-all"></div>
       <div id="refresh-confirm" hidden></div>
       <ul id="watch-list" class="watch-list"></ul>
       <div id="refresh-result"></div>
+    </section>
+
+    <section id="view-bench" role="tabpanel" aria-labelledby="tab-bench" hidden>
+      <h2>Benchmark</h2>
+      <div id="bench-body" aria-live="polite"></div>
     </section>
   </main>
 </div>
