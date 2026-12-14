@@ -21,7 +21,7 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 | W-03 | Per-URL status rows (queued → fetching → extracting → analysing → added) and plain failure reasons; one failure never stops others | Batch with one bad URL: others still added | #17 | todo |
 | W-04 | Failed rows offer Retry and Paste text instead (title, date, text) | Manual: fail a URL, paste text, row becomes `added` | #19 | todo |
 | W-05 | Published date from page, else feed, else user; "date unknown, using today" is editable | Unit tests for order; manual edit | #16, #19 | todo |
-| W-06 | Added articles use the same hybrid pipeline as the built-in corpus; re-adding the same URL is a no-op with 0 calls | Ledger shows 0 calls on re-add | #7, #8, #17 | todo |
+| W-06 | Added articles use the same hybrid pipeline as the built-in corpus; re-adding the same URL is a no-op with 0 calls | Ledger shows 0 calls on re-add | #7, #8, #17 | wip |
 | W-07 | Each row and batch shows calls, tokens, seconds, "$0.00" and "stock pipeline would need N calls" | Manual + API field check | #17 | todo |
 | W-08 | Quota meter shows today's calls vs cap; at cap new URLs queue "quota reached, resumes after reset" | Unit test with cap 1; manual | #18 | todo |
 | W-09 | Plain GET only; JS-only, paywalled, non-HTML, 5 MB, non-English, zero-entry feed and homepage-redirect cases end in clear rows, not crashes or hung spinners | Fixture suite, one test per case | #16, #17 | todo |

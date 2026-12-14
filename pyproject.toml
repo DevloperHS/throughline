@@ -29,7 +29,10 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-markers = ["live: needs a running HydraDB node; runs only with HYDRADB_LIVE=1"]
+markers = [
+  "live: needs a running HydraDB node; runs only with HYDRADB_LIVE=1",
+  "spacy: needs the spaCy model en_core_web_sm; skipped when it is not installed",
+]
 
 [tool.ruff]
 line-length = 100

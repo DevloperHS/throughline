@@ -37,6 +37,7 @@ class Result:
     model: str
     provider: str
     status: str = "ok"
+    calls: int = 1  # provider calls behind this result: 0 for a cache hit, 2 after a JSON repair
 
 
 @dataclass(frozen=True)

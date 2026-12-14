@@ -11,3 +11,4 @@
 - feat(llm): LLM client with disk cache, token bucket, call ledger, Gemini adapter and scripted fake provider (#4).
 - feat(graph): SelfGraph pin as the `graph` extra, fixed schema, store factory with per-workspace namespaces, batching helper and verified SelfGraph notes (#5).
 - feat(ingest): MultiHop-RAG fetch script with pinned sha256, corpus and query loaders, workspace registry (read-only built-in and writable "My workspace"), example questions, `config/workspaces.toml` and `NOTICE` (#6).
+- feat(ingest): hybrid extractor with spaCy candidates, one packed LLM call per up to 3 articles, quote-checked relations, per-article cost shares and stock-call estimate; extraction prompt `extract.v2`; LLM client `cache_scope` for the built-in workspace (#7).
