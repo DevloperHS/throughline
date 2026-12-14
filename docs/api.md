@@ -106,7 +106,7 @@ Request: `{"question": "...", "as_of": "2023-11-01"}`. `as_of` is optional and m
 }
 ```
 
-`state` is `answered` or `abstain` (an `error` state becomes the `ask_failed` error above). An abstain card has `answer: null`, `sources: []` and `abstain: {"reason": "...", "missing": ["..."], "related": [{"title": "...", "url": "..."}]}`. `changed_since_as_of` (SPEC 6.3) is not returned yet: it arrives with the as-of slider issue as an added top-level key.
+`state` is `answered` or `abstain` (an `error` state becomes the `ask_failed` error above). An abstain card has `answer: null`, `sources: []` and `abstain: {"reason": "...", "message": "...", "missing_terms": ["..."], "missing": ["..."], "related": [{"title": "...", "outlet": "...", "url": "...", "published_at": "..."}], "note": null}` (`missing` repeats `missing_terms`; `related` has at most 5 items). `changed_since_as_of` (SPEC 6.3) is not returned yet: it arrives with the as-of slider issue as an added top-level key.
 
 ## GET /api/workspaces/{id}/history (implemented)
 

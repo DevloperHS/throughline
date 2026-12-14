@@ -31,15 +31,15 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
-| A-01 | Question box is first on screen with 3 example questions per workspace; empty workspace shows "Add sources to start" | Manual | #14 | todo |
+| A-01 | Question box is first on screen with 3 example questions per workspace; empty workspace shows "Add sources to start" | Manual | #14 | wip |
 | A-02 | Loading state; empty input not submittable; server error shows "Something failed, try again" and keeps the question | Manual + API error test | #13, #14 | wip |
-| A-03 | Session history list; clicking re-shows the card without re-running | Manual; no new `llm_call` rows | #13, #14 | wip |
+| A-03 | Session history list; clicking re-shows the card without re-running | Manual; no new `llm_call` rows | #13, #14 | done |
 | A-04 | Card has short answer (Yes/No or entity where the question calls for it), path, sources | API schema test | #11, #14 | wip |
 | A-05 | Every factual sentence carries `[n]` matching a source row | Test on 20 stored answers | #11 | done |
-| A-06 | Source row: number, title, outlet, date, URL, passage; clicking a path hop highlights its source rows | Manual | #14 | todo |
+| A-06 | Source row: number, title, outlet, date, URL, passage; clicking a path hop highlights its source rows | Manual | #14 | wip |
 | A-07 | Citation check runs on every answer; retry once on failure; still failing shows a visible "citation check failed" badge with sentences | Unit test with a scripted bad answer | #11 | done |
 | A-08 | Path drawn left to right; more than 8 nodes collapses to 8 with "show all" | Unit test + manual | #11, #14 | wip |
-| A-09 | Each card shows seconds, tokens in/out, "$0.00 spent (free tier); list-price equivalent $X" | API field check | #15 | todo |
+| A-09 | Each card shows seconds, tokens in/out, "$0.00 spent (free tier); list-price equivalent $X" | API field check | #15 | wip |
 
 ## Time travel
 
@@ -54,9 +54,9 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
-| N-01 | Ungrounded terms or no evidence → "Insufficient information in these sources", what is missing, related articles labelled "related, not answering" | Test with an unknown-entity question | #12 | todo |
+| N-01 | Ungrounded terms or no evidence → "Insufficient information in these sources", what is missing, related articles labelled "related, not answering" | Test with an unknown-entity question | #12 | wip |
 | N-02 | Eval null slice (301 null queries) counts correct only on abstain | Eval scorer unit test | #30, #32 | wip |
-| N-03 | Abstain looks different from errors and citation failures | Manual, three screenshots | #12, #14 | todo |
+| N-03 | Abstain looks different from errors and citation failures | Manual, three screenshots | #12, #14 | wip |
 
 ## Watched questions
 

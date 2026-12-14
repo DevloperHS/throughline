@@ -268,7 +268,14 @@ def _related(
             meta = catalog.lookup(url)
             if _after(meta, cutoff):
                 continue
-            seen[url] = {"title": meta.title if meta else url, "url": url}
+            seen[url] = {
+                "title": meta.title if meta else url,
+                "outlet": meta.outlet if meta else None,
+                "url": url,
+                "published_at": meta.published_at.isoformat()
+                if meta and meta.published_at
+                else None,
+            }
         if len(seen) >= limit:
             break
     return list(seen.values())[:limit]
@@ -466,9 +473,17 @@ async def _run(
     result.evidence_hash = evidence_hash(items)
     result.evidence_urls = sorted({u for i in items for u in i.urls})
     related = _related(evidence, catalog, cutoff, cfg.related_titles)
+    ev_texts = [str(getattr(e, "text", "") or "") for e in evidence]
 
     if report is not None and report.verdict == "not_answerable":
-        _abstain(result, abstain_mod.REASON_NOT_ANSWERABLE, missing=missing, related=related)
+        _abstain(
+            result,
+            abstain_mod.REASON_NOT_ANSWERABLE,
+            missing=missing,
+            related=related,
+            question=question,
+            evidence_texts=ev_texts,
+        )
         return
     if not items:
         note = None
@@ -477,7 +492,13 @@ async def _run(
         elif retrieved.reason:
             note = f"retrieval returned nothing ({retrieved.reason})"
         _abstain(
-            result, abstain_mod.REASON_NO_EVIDENCE, missing=missing, related=related, note=note
+            result,
+            abstain_mod.REASON_NO_EVIDENCE,
+            missing=missing,
+            related=related,
+            question=question,
+            evidence_texts=ev_texts,
+            note=note,
         )
         return
 
@@ -509,7 +530,14 @@ async def _run(
 
     text = await call(None, [])
     if is_abstain_text(text):
-        _abstain(result, abstain_mod.REASON_INSUFFICIENT, missing=missing, related=related)
+        _abstain(
+            result,
+            abstain_mod.REASON_INSUFFICIENT,
+            missing=missing,
+            related=related,
+            question=question,
+            evidence_texts=ev_texts,
+        )
         return
 
     # 4. citation check, one retry
@@ -522,7 +550,14 @@ async def _run(
         text = await call(text, problems)
         if is_abstain_text(text):
             result.citation_check = CitationCheck(True, [], True, checked=False)
-            _abstain(result, abstain_mod.REASON_INSUFFICIENT, missing=missing, related=related)
+            _abstain(
+                result,
+                abstain_mod.REASON_INSUFFICIENT,
+                missing=missing,
+                related=related,
+                question=question,
+                evidence_texts=ev_texts,
+            )
             return
         rep = await graph.check_citations(text, check_items)
         problems = _problems(rep)
