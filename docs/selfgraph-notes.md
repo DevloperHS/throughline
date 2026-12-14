@@ -151,3 +151,12 @@ SelfGraph(store, schema=schema, contradiction="supersede")
 - `graph.drop_namespace(confirm=ns)` exists. We do not use it on HydraDB (D-010, issues #1477/#1478);
   it was not exercised here.
 - `SQLiteStore` has no Cypher; use the typed calls.
+
+## Writer facts (issue #8, verified by execution on SQLite and HydraDB 0.5.0)
+
+- `insert.text(..., facts=..., replace_source=True)` returns `status` in `created | updated | unchanged`. The same text again is `unchanged` with no `source_unchanged` warning and zero created rows, even though the docs say text given with `facts` is always written.
+- `facts={"entities": [], "relations": []}` keeps the spaCy/regex extractor out; with `facts=None` it runs and writes junk relations.
+- Relation evidence `{source_id, quote}` is stored (`relations.evidence`) but the quote is not returned by `retrieve`.
+- A relation dated before its article (relation 2023-09-10, article 2023-10-07): `as_of` between the two returns the relation with `source_id=None`, `source_ids=[]` and no passage. `as_of` after the article date returns all of them. See `graph/provenance.py`.
+- Numbered evidence on HydraDB matched SQLite for the sample: same kinds, counts and numbering, `check_citations` ok for a quoted passage sentence, not ok for an invented claim. `check_answerable` gave `partial` (not `not_answerable`) for an off-topic question whose words were partly in the graph.
+- Chunk count is not on the result; we report `len(chunk_text(body))` (512 tokens, 64 overlap).
