@@ -29,6 +29,15 @@ from throughline.ingest.candidates import (
     normalise_name,
 )
 from throughline.ingest.corpus import Article
+from throughline.ingest.rules import (
+    DEFAULT_RULES_VERSION,
+    RULES_V3,
+    apply_relation_rules,
+    check_rules_version,
+    decide_date,
+    drop_redundant_related,
+    guard_single_valued,
+)
 from throughline.llm.types import LLMError, Result
 
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "extract.v2.txt"
@@ -120,6 +129,7 @@ class ExtractedRelation:
     from_id: str = ""
     to_id: str = ""
     date_from_text: bool = False  # True when the date came from the article text
+    date_source: str = ""  # rules v3 only: text | article | article_month_only ("" under v2)
 
 
 @dataclass
@@ -145,6 +155,8 @@ class ArticleExtraction:
     prompt_version: str = PROMPT_VERSION
     raw_relations: int = 0  # relations the model returned before validation
     drops: dict[str, int] = field(default_factory=lambda: dict.fromkeys(DROP_KINDS, 0))
+    rules_version: str = DEFAULT_RULES_VERSION
+    rule_hits: dict[str, int] = field(default_factory=dict)  # v3 rule name -> relations touched
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -340,10 +352,18 @@ def _is_pronoun(name: str) -> bool:
     return name.casefold().strip() in _PRONOUNS
 
 
-def validate_article(item: dict[str, Any], prep: _Prep) -> ArticleExtraction:
-    """Check one article's reply and keep only what is supported. Never raises on bad content."""
+def validate_article(
+    item: dict[str, Any], prep: _Prep, rules_version: str = DEFAULT_RULES_VERSION
+) -> ArticleExtraction:
+    """Check one article's reply and keep only what is supported. Never raises on bad content.
+
+    ``rules_version`` "v2" is the original behaviour (the built-in graph); "v3" adds the checks in
+    ``ingest/rules.py`` (D-140).
+    """
+    v3 = check_rules_version(rules_version) == RULES_V3
     art = prep.article
     out = ArticleExtraction(
+        rules_version=rules_version,
         url=art.url,
         title=art.title,
         candidates=list(prep.candidates),
@@ -431,7 +451,24 @@ def validate_article(item: dict[str, Any], prep: _Prep) -> ArticleExtraction:
             drops["quote_unverified"] += 1
             continue
         rdate, ignored = parse_iso_date(r.get("date"))
-        if rdate and rdate.endswith("-01-01") and "jan" not in quote.casefold():
+        date_source = ""
+        if v3:
+            fields, hits = apply_relation_rules(
+                rtype, src.name, src.type, dst.name, dst.type, quote
+            )
+            for h in hits:
+                out.rule_hits[h] = out.rule_hits.get(h, 0) + 1
+            if fields is None:
+                continue
+            rtype = fields.type
+            if fields.from_name != src.name:
+                src, dst = dst, src
+            decision = decide_date(rdate, quote)
+            if decision.hit:
+                out.rule_hits[decision.hit] = out.rule_hits.get(decision.hit, 0) + 1
+            ignored = ignored or (rdate is not None and decision.date is None)
+            rdate, date_source = decision.date, decision.source
+        elif rdate and rdate.endswith("-01-01") and "jan" not in quote.casefold():
             # A bare year padded to 1 January ("in 2011" -> 2011-01-01): not a stated day.
             rdate, ignored = None, True
         drops["bad_date"] += int(ignored)
@@ -456,8 +493,13 @@ def validate_article(item: dict[str, Any], prep: _Prep) -> ArticleExtraction:
                 from_id=src.id,
                 to_id=dst.id,
                 date_from_text=rdate is not None,
+                date_source=date_source,
             )
         )
+    if v3:
+        out.relations, n = drop_redundant_related(out.relations)
+        if n:
+            out.rule_hits["related_to_dropped"] = n
     return out
 
 
@@ -530,6 +572,7 @@ def _run_group(
     group: list[_Prep],
     purpose: str,
     costs: dict[int, _Cost],
+    rules_version: str = DEFAULT_RULES_VERSION,
 ) -> dict[int, ArticleExtraction] | None:
     """One call for the group. Returns results by url, or None when the reply is unusable."""
     shares = _shares(group)
@@ -554,7 +597,9 @@ def _run_group(
         items = parse_reply(result.text, len(group))
     except (ValueError, KeyError, TypeError):
         return None
-    return {p.idx: validate_article(it, p) for p, it in zip(group, items, strict=True)}
+    return {
+        p.idx: validate_article(it, p, rules_version) for p, it in zip(group, items, strict=True)
+    }
 
 
 def _failed(prep: _Prep) -> ArticleExtraction:
@@ -596,12 +641,16 @@ def analyse_articles(
     pack: int = DEFAULT_PACK,
     candidates: Callable[[str], list[Candidate]] = find_candidates,
     purpose: str = PURPOSE_USER,
+    rules_version: str = DEFAULT_RULES_VERSION,
 ) -> list[ArticleExtraction]:
     """Extract entities and typed, quoted relations. Results follow the order of `articles`.
 
     `pack=1` sends one call per article (what user-added sources use). `purpose` is
     "builtin_extract" for the built-in workspace (committed cache) or "user_extract" (local).
+    `rules_version` picks the validation rules: "v2" (default, what the built-in graph used) or
+    "v3" (D-140). It is applied to the model's reply, so it never changes a cache key.
     """
+    rules_version = check_rules_version(rules_version)
     if pack < 1:
         raise ValueError("pack must be at least 1")
     if client is None:
@@ -618,7 +667,7 @@ def analyse_articles(
     costs: dict[int, _Cost] = {}
     packed_with: dict[int, int] = {}
     for group in pack_groups(preps, pack):
-        got = _run_group(client, group, purpose, costs)
+        got = _run_group(client, group, purpose, costs, rules_version)
         if got is not None:
             results.update(got)
             for p in group:
@@ -626,7 +675,7 @@ def analyse_articles(
             continue
         if len(group) > 1:  # split the batch and retry per article
             for p in group:
-                single = _run_group(client, [p], purpose, costs)
+                single = _run_group(client, [p], purpose, costs, rules_version)
                 if single is not None:
                     results.update(single)
                     packed_with[p.idx] = 1
@@ -642,4 +691,6 @@ def analyse_articles(
         ex = results[p.idx]
         _apply_cost(ex, costs.get(p.idx, _Cost()), packed_with.get(p.idx, 1))
         out.append(ex)
+    if rules_version == RULES_V3:
+        guard_single_valued([e for e in out if not e.failed])
     return out

@@ -1,0 +1,64 @@
+{
+  "articles": 609,
+  "cache_hits_v2": 212,
+  "cache_misses": 0,
+  "kept_v2": 1908,
+  "kept_v3": 1642,
+  "relations_dropped": 265,
+  "relations_retyped": 198,
+  "relations_swapped": 22,
+  "relations_redated": 21,
+  "rule_hits_v3": {
+    "announced_dropped": 230,
+    "announced_retyped_works_at": 1,
+    "ceo_demoted_to_works_at": 199,
+    "date_month_only_to_article_date": 16,
+    "date_year_only_removed": 24,
+    "direction_swapped": 23,
+    "former_role_dropped": 26,
+    "supersede_guard_dropped": 2
+  },
+  "supersede_guard_extra_over_whole_corpus": 11,
+  "type_histogram_v2": {
+    "WORKS_AT": 469,
+    "ANNOUNCED": 328,
+    "CEO_OF": 327,
+    "REPORTED": 226,
+    "RELATED_TO": 181,
+    "ACQUIRED": 76,
+    "INVESTED_IN": 63,
+    "LAUNCHED": 52,
+    "PARTNERED_WITH": 51,
+    "LOCATED_IN": 44,
+    "COMPETES_WITH": 39,
+    "SUED": 26,
+    "SUPPLIES": 15,
+    "REGULATED_BY": 11
+  },
+  "type_histogram_v3": {
+    "WORKS_AT": 646,
+    "REPORTED": 227,
+    "RELATED_TO": 181,
+    "CEO_OF": 112,
+    "ANNOUNCED": 99,
+    "ACQUIRED": 76,
+    "INVESTED_IN": 63,
+    "LAUNCHED": 52,
+    "PARTNERED_WITH": 51,
+    "LOCATED_IN": 44,
+    "COMPETES_WITH": 39,
+    "SUED": 26,
+    "SUPPLIES": 15,
+    "REGULATED_BY": 11
+  },
+  "single_valued_v2": {
+    "CEO_OF": 327,
+    "WORKS_AT": 469
+  },
+  "single_valued_v3": {
+    "CEO_OF": 112,
+    "WORKS_AT": 646
+  },
+  "text_dated_v2": 90,
+  "text_dated_v3": 44
+}

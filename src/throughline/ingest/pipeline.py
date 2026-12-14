@@ -519,6 +519,7 @@ class SourcesService:
                     pack=self.config.pack_size,
                     candidates=self.candidates,
                     purpose="user_extract",
+                    rules_version=self.config.rules_version,
                 )
         except Exception as exc:
             log.error("extraction crashed: %s", type(exc).__name__)

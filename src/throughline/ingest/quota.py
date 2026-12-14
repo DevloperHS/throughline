@@ -20,6 +20,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from throughline.db.repo import Repo
+from throughline.ingest.rules import check_rules_version
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "config" / "ingest.toml"
@@ -33,6 +34,7 @@ class IngestConfig:
     fetch_concurrency: int = 4
     max_urls_per_request: int = 25
     min_paste_chars: int = 80
+    rules_version: str = "v2"  # `[extraction] rules_version` in config/ingest.toml (D-140)
 
 
 def load_ingest_config(path: Path | str | None = None) -> IngestConfig:
@@ -43,7 +45,13 @@ def load_ingest_config(path: Path | str | None = None) -> IngestConfig:
     except OSError:
         return IngestConfig()
     known = IngestConfig.__dataclass_fields__
-    return IngestConfig(**{k: int(v) for k, v in raw.items() if k in known})
+    values: dict[str, Any] = {
+        k: int(v) for k, v in raw.items() if k in known and k != "rules_version"
+    }
+    extraction = raw.get("extraction")
+    if isinstance(extraction, dict) and "rules_version" in extraction:
+        values["rules_version"] = check_rules_version(str(extraction["rules_version"]))
+    return IngestConfig(**values)
 
 
 def extraction_model(client: Any) -> str | None:
