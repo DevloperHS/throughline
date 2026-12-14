@@ -27,6 +27,7 @@ from throughline.api.errors import (
     install_error_handlers,
 )
 from throughline.api.graphs import GraphPool
+from throughline.api.routes_brief import router as brief_router
 from throughline.api.settings import GRAPH_PROBE_SECONDS, Settings
 from throughline.db.repo import AskRow, Repo
 from throughline.llm.ledger import summarize
@@ -248,6 +249,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return _history_item(row)
 
     app.include_router(router)
+    app.include_router(brief_router)
     if (WEB_DIR / "index.html").is_file():
         app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
     return app

@@ -75,8 +75,8 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
 | B-01 | Export brief on any answer card and on a flipped watch; one-click Markdown download | Manual | #23 | todo |
-| B-02 | Brief has question, workspace, as-of, generation time, answer, verdict, path, numbered citations with quote, citation-check result, model, tokens, "$0.00", watch history | Snapshot test | #23 | todo |
-| B-03 | Every `[n]` in the answer matches a numbered citation; abstain exports say so | Test | #23 | todo |
+| B-02 | Brief has question, workspace, as-of, generation time, answer, verdict, path, numbered citations with quote, citation-check result, model, tokens, "$0.00", watch history | Snapshot test | #23 | done |
+| B-03 | Every `[n]` in the answer matches a numbered citation; abstain exports say so | Test | #23 | done |
 | B-04 | Print-friendly view of the same brief (stretch) | Manual | #40 | todo |
 
 ## Eval
