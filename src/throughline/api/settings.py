@@ -21,6 +21,13 @@ DEFAULT_MAX_ASKS = 2
 GRAPH_PROBE_SECONDS = 8.0
 
 
+def _int(value: str | None, default: int) -> int:
+    try:
+        return max(1, int(value)) if value else default
+    except ValueError:
+        return default
+
+
 @dataclass
 class Settings:
     db_path: str = field(default_factory=default_db_path)
@@ -34,6 +41,7 @@ class Settings:
     catalog_factory: CatalogFactory | None = None
     answer_config: AnswerConfig | None = None
     answerable_gate: bool | None = None
+    max_watches: int = 10  # per workspace (env THROUGHLINE_MAX_WATCHES)
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> Settings:
@@ -50,5 +58,6 @@ class Settings:
             graph_backend=backend,
             eval_enabled=(e.get("THROUGHLINE_EVAL") or "").lower() in ("1", "true", "yes"),
             max_concurrent_asks=max(1, max_asks),
+            max_watches=_int(e.get("THROUGHLINE_MAX_WATCHES"), 10),
             graph_config=GraphConfig.from_env(e),
         )

@@ -83,11 +83,14 @@
           <div class="asof">
             <label for="as-of">As of</label>
             <input type="date" id="as-of" title="Answer using only articles published on or before this date">
+            <input type="range" id="as-of-range" min="0" max="0" step="1" value="0" disabled
+              aria-label="Slide to choose the as-of date" aria-describedby="as-of-note">
             <button type="button" class="link" id="as-of-clear" hidden>Clear</button>
           </div>
           <span id="q-count" class="muted small" aria-live="off">0 / 500</span>
           <button type="submit" class="btn btn-primary" id="ask-btn">Ask</button>
         </div>
+        <p id="as-of-note" class="muted small" aria-live="polite">Using every article.</p>
         <p id="q-hint" class="muted small">Enter to ask, Shift+Enter for a new line. Leave the date empty to use every article.</p>
         <div id="examples" class="examples" hidden>
           <p class="muted small">Try an example question</p>
