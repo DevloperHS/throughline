@@ -1,0 +1,9 @@
+{
+  "key": "d66b013b789d133c78f4f5030251c660820f0b7a95c2e5fee3bc06ee3a2020ad",
+  "text": "{\"articles\": [{\"article_index\": 1, \"entities\": [{\"name\": \"Laboratorio Nacional del Noroeste Pacífico\", \"type\": \"Organization\"}, {\"name\": \"TC Chakraborty\", \"type\": \"Person\"}, {\"name\": \"One Earth\", \"type\": \"Product\"}, {\"name\": \"Neelima Tummala\", \"type\": \"Person\"}, {\"name\": \"Universidad George Washington\", \"type\": \"Organization\"}, {\"name\": \"Servicio Nacional Meteorológico de los E.E. U.U.\", \"type\": \"Organization\"}, {\"name\": \"Servicio Nacional Meteorológico de Canadá\", \"type\": \"Organization\"}, {\"name\": \"Home Owners’ Loan Corporation\", \"type\": \"Organization\"}, {\"name\": \"Lara Whitely Binder\", \"type\": \"Person\"}, {\"name\": \"Planeteando\", \"type\": \"Organization\"}], \"relations\": [{\"from\": \"TC Chakraborty\", \"type\": \"WORKS_AT\", \"to\": \"Laboratorio Nacional del Noroeste Pacífico\", \"quote\": \"TC Chakraborty, científico de la Tierra en el Laboratorio Nacional del Noroeste Pacífico y autor principal del estudio.\", \"date\": \"\"}, {\"from\": \"Neelima Tummala\", \"type\": \"WORKS_AT\", \"to\": \"Universidad George Washington\", \"quote\": \"Neelima Tummala, médico y co-directora del Instituto de Salud Ambiental en la Universidad George Washington, quien no estuvo involucrada en el estudio.\", \"date\": \"\"}, {\"from\": \"Planeteando\", \"type\": \"PARTNERED_WITH\", \"to\": \"Nel Rodriguez Sepulveda\", \"quote\": \"This translation by Nel Rodriguez Sepulveda was made possible by a partnership with Planeteando.\", \"date\": \"\"}]}]}",
+  "tokens_in": 2731,
+  "tokens_out": 366,
+  "seconds": 3.5540108680725098,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}

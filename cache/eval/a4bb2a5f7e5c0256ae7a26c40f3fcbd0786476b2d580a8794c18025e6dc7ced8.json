@@ -1,0 +1,9 @@
+{
+  "key": "a4bb2a5f7e5c0256ae7a26c40f3fcbd0786476b2d580a8794c18025e6dc7ced8",
+  "text": "{\n  \"articles\": [\n    {\n      \"article_index\": 1,\n      \"entities\": [\n        {\n          \"name\": \"Taylor Swift\",\n          \"type\": \"Person\"\n        },\n        {\n          \"name\": \"Travis Kelce\",\n          \"type\": \"Person\"\n        },\n        {\n          \"name\": \"Donna Kelce\",\n          \"type\": \"Person\"\n        },\n        {\n          \"name\": \"Jason Kelce\",\n          \"type\": \"Person\"\n        },\n        {\n          \"name\": \"Patrick Mahomes\",\n          \"type\": \"Person\"\n        },\n        {\n          \"name\": \"Andy Reid\",\n          \"type\": \"Person\"\n        },\n        {\n          \"name\": \"Jerry Jones\",\n          \"type\": \"Person\"\n        },\n        {\n          \"name\": \"NFL\",\n          \"type\": \"Organization\"\n        },\n        {\n          \"name\": \"Philadelphia Eagles\",\n          \"type\": \"Organization\"\n        },\n        {\n          \"name\": \"CBS Sports\",\n          \"type\": \"Organization\"\n        }\n      ],\n      \"relations\": [\n        {\n          \"from\": \"Jason Kelce\",\n          \"type\": \"CEO_OF\",\n          \"to\": \"Philadelphia Eagles\",\n          \"quote\": \"Philadelphia Eagles center Jason Kelce.\",\n          \"date\": \"\"\n        },\n        {\n          \"from\": \"Andy Reid\",\n          \"type\": \"ANNOUNCED\",\n          \"to\": \"Travis Kelce\",\n          \"quote\": \"Head coach Andy Reid was also asked about his star tight end's supposed relationship, to which he quipped, 'I set them up.'\",\n          \"date\": \"\"\n        }\n      ]\n    }\n  ]\n}",
+  "tokens_in": 4091,
+  "tokens_out": 409,
+  "seconds": 3.2617340087890625,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}
