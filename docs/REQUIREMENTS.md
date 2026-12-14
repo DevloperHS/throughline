@@ -90,27 +90,27 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 | E-05 | Every call cached; rerun from committed cache reproduces accuracy and tokens for free; `make eval-fresh` bypasses | Clean-checkout replay | #4, #9, #32, #34 | wip |
 | E-06 | Same pinned model, prompt template, temperature, max tokens for both systems; no fallback in eval | Config check + test | #4, #30 | done |
 | E-07 | Per-question results file committed | File in `data/results/` | #32 | done |
-| E-08 | Write-up states: no official split, seeded sample plus full set, no tuning after first full run | Text check in README | #35 | todo |
+| E-08 | Write-up states: no official split, seeded sample plus full set, no tuning after first full run | Text check in README | #35 | done |
 
 ## Limits ledger
 
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
-| L-01 | `docs/limits.md` lists each limit, the measurement, the fix and before/after; minimum entries per SPEC §11 | File review | #26 | todo |
-| L-02 | Each fix is a commit; the ledger links it | Links resolve | #27 | todo |
-| M-01 | Time to first answer on three added URLs measured and shown | Number in ledger | #26 | todo |
-| M-02 | Fetch success rate on about 20 real URLs, with reasons for each failure | Table in ledger | #26 | todo |
+| L-01 | `docs/limits.md` lists each limit, the measurement, the fix and before/after; minimum entries per SPEC §11 | File review | #26 | done |
+| L-02 | Each fix is a commit; the ledger links it | Links resolve | #27 | done |
+| M-01 | Time to first answer on three added URLs measured and shown | Number in ledger | #26 | wip |
+| M-02 | Fetch success rate on about 20 real URLs, with reasons for each failure | Table in ledger | #26 | done |
 | M-03 | Flip reproduces from cache on a clean run; five unchanged watches report "no change" | Script output | #29 | todo |
 
 ## Submission
 
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
-| S-01 | README with "Built for $0": stack, limits hit, fixes, cost per question | Review | #35 | todo |
-| S-02 | Write-up fields (problem, what it does, HydraDB + SelfGraph use, numbers, who pays) and go-to-market paragraph | `docs/submission/writeup.md` | #35 | todo |
+| S-01 | README with "Built for $0": stack, limits hit, fixes, cost per question | Review | #35 | done |
+| S-02 | Write-up fields (problem, what it does, HydraDB + SelfGraph use, numbers, who pays) and go-to-market paragraph | `docs/writeup.md` | #35 | done |
 | S-03 | Demo video of 3 minutes or less, live against real HydraDB, flip shown, honest about any fixture | Duration check | #36 | todo |
-| S-04 | X article draft (posting is Harsh's call) | File exists | #37 | todo |
+| S-04 | X article draft (posting is Harsh's call) | File exists | #37 | done |
 | S-05 | Submission format and fields confirmed in Discord | Note in issue | #38 | todo |
 | S-06 | Static replay site (stretch) | URL loads | #39 | todo |
-| S-07 | Clean-machine instructions: HydraDB start, env, `make ingest`, `make app`, `make eval` | Follow them on a fresh clone | #35 | todo |
+| S-07 | Clean-machine instructions: HydraDB start, env, `make ingest`, `make app`, `make eval` | Follow them on a fresh clone | #35 | wip |
 | S-08 | Demo articles chosen; labelled fixture if no real flip found by 7 PM | Decision recorded | #25 | todo |
