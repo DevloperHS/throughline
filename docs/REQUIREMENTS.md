@@ -6,7 +6,7 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
-| X-01 | HydraDB runs for $0 and one article round-trips (Docker on the box, else Codespaces) | Script prints written and read-back fact | #3 | todo |
+| X-01 | HydraDB runs for $0 and one article round-trips (Docker on the box, else Codespaces) | `python scripts/hydradb_roundtrip.py` prints `ROUNDTRIP OK` | #3 | done |
 | X-02 | Repo, CI, templates, docs exist; CI is green on `main` | Green run on `main` | #1 | done |
 | X-03 | One LLM client: disk cache, token bucket, ledger, pinned model | Unit tests; second identical call is a cache hit with 0 network | #4 | todo |
 | X-04 | Free provider chosen, limits recorded in `config/providers.toml` | File committed with AI Studio numbers | #2 | todo |
