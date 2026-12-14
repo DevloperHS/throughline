@@ -183,6 +183,7 @@ blockquote { margin: .4rem 0 0; padding: .4rem .75rem; border-left: 3px solid va
 @media (max-width: 860px) {
   .layout { grid-template-columns: 1fr; padding: .75rem; }
   .rail { order: 2; }
+  body.ws-empty .rail { order: 0; }
   .compare { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
@@ -191,3 +192,23 @@ blockquote { margin: .4rem 0 0; padding: .4rem .75rem; border-left: 3px solid va
   .card { padding: .9rem; }
   .answer { font-size: 1rem; }
 }
+
+.history-list li { display: flex; gap: .5rem; align-items: center; }
+.history-list li button { flex: 1; min-width: 0; }
+.history-list input[type=checkbox] { width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--accent); }
+.btn-link { align-self: center; font-size: .9rem; }
+.export-msg { align-self: center; }
+.sr-only { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.table-wrap { overflow-x: auto; margin: .75rem 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+table.bench { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 560px; }
+table.bench th, table.bench td { padding: .4rem .5rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.bench thead th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+table.bench tr.overall th, table.bench tr.overall td { font-weight: 700; background: var(--accent-soft); }
+.row-actions { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: .15rem; }
+.fail-msg { color: var(--err); }
+.source-rows .chip { margin-left: 0; }
+.status.busy::before, #watch-msg.busy::before {
+  content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .5em; vertical-align: -1px;
+  border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite;
+}
+.stop-watch { display: block; margin-top: .4rem; color: var(--muted); }

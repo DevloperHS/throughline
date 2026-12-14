@@ -74,10 +74,10 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 
 | ID | Requirement | Verify | Issue | Status |
 | --- | --- | --- | --- | --- |
-| B-01 | Export brief on any answer card and on a flipped watch; one-click Markdown download | Manual | #23 | todo |
+| B-01 | Export brief on any answer card and on a flipped watch; one-click Markdown download | Manual | #23, #29 | done |
 | B-02 | Brief has question, workspace, as-of, generation time, answer, verdict, path, numbered citations with quote, citation-check result, model, tokens, "$0.00", watch history | Snapshot test | #23 | done |
 | B-03 | Every `[n]` in the answer matches a numbered citation; abstain exports say so | Test | #23 | done |
-| B-04 | Print-friendly view of the same brief (stretch) | Manual | #40 | todo |
+| B-04 | Print-friendly view of the same brief (stretch) | Manual | #40, #29 | done |
 
 ## Eval
 
@@ -113,4 +113,4 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 | S-05 | Submission format and fields confirmed in Discord | Note in issue | #38 | todo |
 | S-06 | Static replay site (stretch) | URL loads | #39 | todo |
 | S-07 | Clean-machine instructions: HydraDB start, env, `make ingest`, `make app`, `make eval` | Follow them on a fresh clone | #35 | wip |
-| S-08 | Demo articles chosen; labelled fixture if no real flip found by 7 PM | Decision recorded | #25 | todo |
+| S-08 | Demo articles chosen; labelled fixture if no real flip found by 7 PM | Decision recorded | #25, #29 | done |

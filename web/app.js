@@ -11,6 +11,7 @@
     asking: false,
     watchesOk: null, // null unknown, true available, false (404) not available yet
     briefOk: true,
+    picked: new Set(), // ask ids ticked in History for a brief
     cardSeq: 0,
     timer: null,
     pollTimer: null,
@@ -146,6 +147,7 @@
     loadHistory();
     probeWatches();
     if ($("tab-watch").getAttribute("aria-selected") === "true") loadWatches();
+    state.picked.clear();
   }
 
   function renderRail() {
@@ -160,8 +162,13 @@
     $("add-form").hidden = !!w.read_only;
     $("paste-form").hidden = true;
     $("source-list").textContent = "";
-    const q = $("question");
-    q.placeholder = w.kind === "user" && !w.article_count ? "Add sources first, then ask here" : "For example: Who is the CEO of Synapse?";
+    syncPlaceholder();
+  }
+  function syncPlaceholder() {
+    const w = state.ws;
+    const empty = w && w.kind === "user" && !w.article_count;
+    document.body.classList.toggle("ws-empty", !!empty); // on a phone the add-sources box comes first
+    $("question").placeholder = empty ? "Add sources first, then ask here" : w && w.kind === "user" ? "For example: Is the CEO of this company still the same person?" : "For example: Who is the CEO of Synapse?";
   }
   function fmtRange(a, b) {
     const f = (s) => {
@@ -262,30 +269,8 @@
     const items = r.data.items || [];
     const ready = items.filter((i) => i.status === "ready").length;
     $("sources-summary").textContent = `${items.length} ${items.length === 1 ? "source" : "sources"}, ${ready} ready`;
-    for (const it of items) {
-      const label = it.title || it.source_url || "Untitled";
-      ul.append(
-        h(
-          "li",
-          null,
-          h("span", { class: "t", text: label }),
-          h("span", { class: "chip " + it.status, text: statusLabel(it.status) }),
-          it.fail_reason ? h("span", { class: "muted small", text: " " + it.fail_reason }) : null,
-          it.status === "failed"
-            ? h("button", {
-                type: "button",
-                class: "link small",
-                text: " Retry",
-                onclick: async () => {
-                  await post(`/api/sources/${it.article_id}/retry`);
-                  loadSources();
-                },
-              })
-            : null,
-        ),
-      );
-    }
-    if (items.some((i) => ["queued", "fetching", "extracting", "quota_wait"].includes(i.status))) {
+    for (const it of items) ul.append(sourceRow(it));
+    if (items.some((i) => ["queued", "fetching", "extracting", "writing"].includes(i.status))) {
       state.pollTimer = setTimeout(loadSources, 3000);
     } else {
       const wr = await api("/api/workspaces");
@@ -294,15 +279,86 @@
         state.ws = wr.data.find((x) => x.id === w.id) || state.ws;
         syncAsOf();
         renderExamples();
+        syncPlaceholder();
       }
     }
     renderQuota();
+  }
+  function shortUrl(u) {
+    try {
+      const p = new URL(u);
+      const path = p.pathname.length > 1 ? p.pathname : "";
+      const t = p.hostname.replace(/^www\./, "") + path;
+      return t.length > 60 ? t.slice(0, 57) + "..." : t;
+    } catch (e) {
+      return String(u || "Untitled").slice(0, 60);
+    }
+  }
+  function sourceRow(it) {
+    const label = it.title || shortUrl(it.source_url) || "Untitled";
+    const bits = [];
+    if (it.status === "ready") {
+      const calls = Number(it.calls || 0);
+      const callText = calls === 0 ? "no new model call" : `${calls < 1 ? calls.toFixed(2) : calls.toFixed(1).replace(/\.0$/, "")} ${calls === 1 ? "call" : "calls"}`;
+      bits.push(`${callText}, ${num(Number(it.tokens_in || 0) + Number(it.tokens_out || 0))} tokens, ${usd(it.cost_usd)}`);
+      if (it.stock_calls_estimate) bits.push(`the stock pipeline would use about ${num(Math.round(it.stock_calls_estimate))} calls`);
+    }
+    const detail = [];
+    if (bits.length) detail.push(h("div", { class: "muted small", text: bits.join("; ") }));
+    if (it.date_warning) detail.push(h("div", { class: "muted small", text: it.date_warning }));
+    if (it.status === "failed" || it.status === "quota_wait") {
+      detail.push(h("div", { class: "small fail-msg", text: it.fail_message || (it.status === "quota_wait" ? "Waiting for free daily quota." : "This source could not be read.") }));
+      if (it.retry_hint && !it.can_paste) detail.push(h("div", { class: "muted small", text: it.retry_hint }));
+    }
+    const acts = [];
+    if (it.can_retry)
+      acts.push(
+        h("button", {
+          type: "button",
+          class: "link small",
+          text: "Retry",
+          "aria-label": `Retry ${label}`,
+          onclick: async (e) => {
+            e.target.disabled = true;
+            await post(`/api/sources/${it.article_id}/retry`);
+            loadSources();
+          },
+        }),
+      );
+    if (it.can_paste)
+      acts.push(
+        h("button", {
+          type: "button",
+          class: "link small",
+          text: "Paste text instead",
+          "aria-label": `Paste the text of ${label} instead`,
+          onclick: () => openPaste(it),
+        }),
+      );
+    return h(
+      "li",
+      null,
+      h("span", { class: "t" }, safeUrl(it.source_url) ? ext(it.source_url, label) : label),
+      h("span", { class: "chip " + it.status, text: statusLabel(it.status) }),
+      ...detail,
+      acts.length ? h("div", { class: "row-actions" }, acts) : null,
+    );
+  }
+  function openPaste(it) {
+    $("add-form").hidden = true;
+    $("paste-form").hidden = false;
+    $("paste-url").value = (it && it.source_url && safeUrl(it.source_url)) || "";
+    $("paste-title").value = (it && it.title) || "";
+    $("paste-msg").textContent = "";
+    $("paste-text").focus();
   }
   const statusLabel = (s) =>
     ({
       queued: "Waiting",
       fetching: "Fetching",
       extracting: "Reading",
+      writing: "Saving",
+      duplicate: "Duplicate",
       ready: "Ready",
       failed: "Failed",
       quota_wait: "Waiting for free quota",
@@ -310,19 +366,35 @@
 
   async function addSources(e) {
     e.preventDefault();
-    const urls = $("add-urls").value.split(/\s+/).filter(Boolean);
     const msg = $("add-msg");
+    const tokens = $("add-urls").value.split(/[\s,]+/).filter(Boolean);
+    const urls = [...new Set(tokens.filter((t) => safeUrl(t)))];
+    const bad = tokens.filter((t) => !safeUrl(t));
     if (!urls.length) {
-      msg.textContent = "Paste at least one link.";
+      msg.textContent = bad.length ? `"${bad[0].slice(0, 40)}" is not a web link. Links start with http:// or https://.` : "Paste at least one link.";
+      return;
+    }
+    if (urls.length > 25) {
+      msg.textContent = "You can add up to 25 links at a time.";
       return;
     }
     $("add-btn").disabled = true;
+    msg.textContent = "Sending";
     const r = await post(`/api/workspaces/${encodeURIComponent(state.ws.id)}/sources`, { urls });
     $("add-btn").disabled = false;
     if (r.status === 404) msg.textContent = "Adding sources is not available yet.";
+    else if (r.status === 0) msg.textContent = "Cannot reach the server. Your links are still in the box; try again.";
     else if (!r.ok) msg.textContent = errMsg(r);
     else {
-      msg.textContent = `Added ${urls.length} ${urls.length === 1 ? "link" : "links"}. They are being read now.`;
+      const rows = (r.data && r.data.articles) || [];
+      const dup = rows.filter((x) => x.already_added).length;
+      const fresh = urls.length - dup;
+      let t = fresh
+        ? `Added ${fresh} ${fresh === 1 ? "link" : "links"}. ${fresh === 1 ? "It is" : "They are"} being read now.`
+        : "";
+      if (dup) t += `${t ? " " : ""}${dup} ${dup === 1 ? "link was" : "links were"} already in this workspace, so ${dup === 1 ? "it was" : "they were"} skipped.`;
+      if (bad.length) t += ` Skipped ${bad.length} ${bad.length === 1 ? "piece of text that is" : "pieces of text that are"} not a web link.`;
+      msg.textContent = t;
       $("add-urls").value = "";
       loadSources();
     }
@@ -337,8 +409,11 @@
       msg.textContent = "Paste the article text first.";
       return;
     }
-    const body = { title: title || "Pasted text", text };
-    if (date) body.date = date;
+    const item = { title: title || "Pasted text", text };
+    const link = $("paste-url").value.trim();
+    if (link) item.url = link;
+    if (date) item.published_at = date;
+    const body = { text_items: [item] };
     $("paste-btn").disabled = true;
     const r = await post(`/api/workspaces/${encodeURIComponent(state.ws.id)}/sources`, body);
     $("paste-btn").disabled = false;
@@ -347,6 +422,8 @@
     else {
       msg.textContent = "Added. It is being read now.";
       $("paste-text").value = "";
+      $("paste-url").value = "";
+      $("paste-title").value = "";
       loadSources();
     }
   }
@@ -363,6 +440,10 @@
     if (!q) {
       setStatus("Type a question first.");
       $("question").focus();
+      return;
+    }
+    if (state.ws.kind === "user" && !state.ws.article_count) {
+      setStatus("Add at least one source first, then ask.");
       return;
     }
     if (q.length > MAX_Q) {
@@ -400,9 +481,10 @@
       return;
     }
     setStatus("");
+    if (r.status === 0) banner("Cannot reach the Throughline server. Check that it is running, then retry.", "err");
     const msg =
       r.status === 0
-        ? "Cannot reach the server. Check your connection."
+        ? "Cannot reach the server."
         : errMsg(r);
     showCard(null, { error: msg, question: (r.data && r.data.error && r.data.error.question) || q, asOf });
   }
@@ -425,7 +507,7 @@
       h("p", { class: "card-q" }, "Question: ", h("strong", { text: info.question })),
       h("h2", { tabindex: "-1", "data-focus": "1", text: "That did not work" }),
       h("p", { text: info.error }),
-      h("p", { class: "muted", text: "Your question was kept in the box above." }),
+      h("p", { class: "muted", text: "Your question is kept in the box above." }),
       h(
         "div",
         { class: "actions" },
@@ -446,15 +528,21 @@
     return card;
   }
 
+  function plainNote(note) {
+    if (!note) return "";
+    if (/no_seeds_matched/.test(note)) return "Nothing in these sources matched the question.";
+    return note.replace(/\s*\([a-z]+(?:_[a-z]+)+\)/g, "");
+  }
   function abstainBody(a) {
     const ab = a.abstain || {};
-    const terms = ab.missing_terms || ab.missing || [];
+    const tooEarly = a.as_of && state.ws && state.ws.min_published && a.as_of < state.ws.min_published;
+    const terms = tooEarly ? [] : ab.missing_terms || ab.missing || [];
     const rel = (ab.related || []).slice(0, 5);
     const out = [
       h("h2", { tabindex: "-1", "data-focus": "1", text: "The sources don't say" }),
-      h("p", { text: ab.message || "Insufficient information in these sources." }),
+      h("p", { text: tooEarly ? `No article in this workspace was published on or before ${a.as_of}, so there is nothing to answer from. The earliest article is dated ${state.ws.min_published}. Move the date later or clear it.` : ab.message || "Insufficient information in these sources." }),
     ];
-    if (ab.note) out.push(h("p", { class: "muted", text: ab.note }));
+    if (ab.note && !tooEarly) out.push(h("p", { class: "muted", text: plainNote(ab.note) }));
     if (terms.length) {
       out.push(
         h("h3", { text: "Words from your question the articles never mention" }),
@@ -577,7 +665,7 @@
     const wrap = h("div", { class: "path-wrap" });
     const hops = a.path || [];
     if (!hops.length) {
-      wrap.append(h("p", { class: "muted", text: "No path available" + (a.path_reason ? ": " + a.path_reason : "") }));
+      wrap.append(h("p", { class: "muted", text: "No chain of facts to show for this answer." + (a.path_reason ? " Reason: " + a.path_reason + "." : "") }));
       return wrap;
     }
     const render = (list) => {
@@ -654,32 +742,60 @@
           disable(watch, "Coming soon");
         } else if (!r.ok) {
           watch.disabled = false;
-          watch.textContent = "Could not watch, try again";
+          watch.textContent = r.status === 0 ? "Server not reachable, try again" : errMsg(r, "Could not watch, try again");
         } else {
-          watch.textContent = "Watching";
+          watch.textContent = r.data && r.data.already_watching ? "Already watching" : "Watching";
           state.watchesOk = true;
         }
       });
-    if (!state.briefOk || !a.ask_id) disable(brief, "Coming soon");
+    if (!a.ask_id) disable(brief, "Not saved yet");
     else
-      brief.addEventListener("click", async () => {
-        const r = await post("/api/brief", { ask_id: a.ask_id });
-        if (r.status === 404 || r.status === 405) {
-          state.briefOk = false;
-          disable(brief, "Coming soon");
-        } else if (!r.ok) brief.textContent = "Export failed, try again";
-        else {
-          const blob = await r.res.blob();
-          const url = URL.createObjectURL(blob);
-          const link = h("a", { href: url, download: `throughline-brief-${a.ask_id}.md` });
-          document.body.append(link);
-          link.click();
-          link.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 2000);
-        }
-      });
+      brief.addEventListener("click", () => exportBrief({ ask_ids: [a.ask_id] }, brief, "Export brief"));
     row.append(watch, brief);
+    if (a.ask_id) row.append(printLink({ ask_ids: [a.ask_id] }));
+    row.append(h("span", { class: "export-msg small muted", role: "status", "aria-live": "polite" }));
     return row;
+  }
+  /* ---------- brief export (POST /api/brief?format=md, GET /api/brief/print) ---------- */
+  function briefQuery(sel) {
+    const q = new URLSearchParams({ workspace_id: state.ws.id });
+    if ((sel.ask_ids || []).length) q.set("ask_ids", sel.ask_ids.join(","));
+    if ((sel.watch_ids || []).length) q.set("watch_ids", sel.watch_ids.join(","));
+    return q.toString();
+  }
+  function printLink(sel) {
+    return h("a", { class: "btn-link", href: "/api/brief/print?" + briefQuery(sel), target: "_blank", rel: "noopener noreferrer", text: "Print view" });
+  }
+  async function exportBrief(sel, btn, label) {
+    const note = btn.parentElement && btn.parentElement.querySelector(".export-msg");
+    const say = (t) => {
+      if (note) note.textContent = t || "";
+    };
+    btn.disabled = true;
+    btn.textContent = "Preparing";
+    say("");
+    const r = await api("/api/brief?format=md", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ workspace_id: state.ws.id, ask_ids: sel.ask_ids || [], watch_ids: sel.watch_ids || [], include_changes: true }),
+    });
+    btn.disabled = false;
+    btn.textContent = label;
+    if (!r.ok) {
+      say(r.status === 0 ? "Cannot reach the server. Try again." : errMsg(r, "Could not make the brief, try again."));
+      return;
+    }
+    const blob = await r.res.blob();
+    const cd = r.res.headers.get("content-disposition") || "";
+    const m = /filename="?([^";]+)"?/.exec(cd);
+    const name = m ? m[1] : `throughline-brief-${state.ws.id}.md`;
+    const url = URL.createObjectURL(blob);
+    const link = h("a", { href: url, download: name });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    say(`Saved ${name}`);
   }
   function disable(btn, why) {
     btn.disabled = true;
@@ -728,6 +844,18 @@
   }
 
   /* ---------- history ---------- */
+  function syncPicked(known) {
+    if (known) for (const id of [...state.picked]) if (!known.includes(id)) state.picked.delete(id);
+    const n = state.picked.size;
+    const bar = $("history-export");
+    bar.hidden = !(known ? known.length : $("history-list").children.length);
+    const btn = $("history-export-btn");
+    btn.disabled = n === 0;
+    btn.textContent = n ? `Export ${n} selected as a brief` : "Export selected as a brief";
+    const link = $("history-print");
+    link.hidden = n === 0;
+    if (n && state.ws) link.href = "/api/brief/print?" + briefQuery({ ask_ids: [...state.picked] });
+  }
   async function loadHistory() {
     if (!state.ws) return;
     const r = await api(`/api/workspaces/${encodeURIComponent(state.ws.id)}/history?session=true&limit=50`);
@@ -739,10 +867,22 @@
     for (const it of items) {
       spent += (it.answer && it.answer.cost && it.answer.cost.spent_usd) || 0;
       const a = it.answer || {};
+      const pick = h("input", {
+        type: "checkbox",
+        id: `pick-${it.ask_id}`,
+        "aria-label": `Select for brief: ${it.question}`,
+        onchange: (e) => {
+          if (e.target.checked) state.picked.add(it.ask_id);
+          else state.picked.delete(it.ask_id);
+          syncPicked();
+        },
+      });
+      pick.checked = state.picked.has(it.ask_id);
       ul.append(
         h(
           "li",
           null,
+          pick,
           h(
             "button",
             {
@@ -763,6 +903,7 @@
         ),
       );
     }
+    syncPicked(items.map((i) => i.ask_id));
     $("spent-badge").textContent = `Spent ${usd(spent)}`;
   }
 
@@ -794,6 +935,10 @@
     $("refresh-btn").disabled = !items.length;
     $("refresh-btn").title = items.length ? "" : "Watch a question first";
     msg.textContent = items.length ? "" : "No watched questions yet. Use Watch this question on an answer.";
+    const all = $("watch-export-all");
+    all.textContent = "";
+    const ids = items.filter((w) => w.latest).map((w) => w.watch_id);
+    if (ids.length > 1) all.append(h("p", { class: "muted small", text: "All watched questions:" }), watchExport(ids));
     for (const w of items) {
       const lat = w.latest;
       ul.append(
@@ -810,9 +955,21 @@
           ),
           w.active === false ? h("span", { class: "muted small", text: "Stopped watching" }) : null,
           w.state === "changed" && lat && lat.diff ? diffView(lat.diff) : null,
+          lat ? watchExport([w.watch_id]) : null,
+          w.active === false ? null : h("button", { type: "button", class: "link small stop-watch", text: "Stop watching", "aria-label": `Stop watching: ${w.question}`, onclick: async () => {
+            await api(`/api/workspaces/${encodeURIComponent(state.ws.id)}/watches/${w.watch_id}`, { method: "DELETE" });
+            loadWatches();
+          } }),
         ),
       );
     }
+  }
+
+  function watchExport(ids) {
+    const btn = h("button", { type: "button", class: "btn btn-small", text: "Export brief" });
+    const row = h("div", { class: "actions" }, btn, printLink({ watch_ids: ids }), h("span", { class: "export-msg small muted", role: "status", "aria-live": "polite" }));
+    btn.addEventListener("click", () => exportBrief({ watch_ids: ids }, btn, "Export brief"));
+    return row;
   }
 
   async function refreshWatches() {
@@ -826,7 +983,7 @@
       return;
     }
     if (!est.ok) {
-      $("watch-msg").textContent = errMsg(est);
+      $("watch-msg").textContent = est.status === 0 ? "Cannot reach the server. Try again." : errMsg(est);
       return;
     }
     const d = est.data || {};
@@ -851,8 +1008,17 @@
 
   async function doRefresh() {
     $("refresh-confirm").hidden = true;
-    $("watch-msg").textContent = "Refreshing. This can take a minute.";
+    $("refresh-btn").disabled = true;
+    $("watch-msg").textContent = "Refreshing. This takes about 15 to 40 seconds for each watched question.";
+    $("watch-msg").classList.add("busy");
     const r = await post(`/api/workspaces/${encodeURIComponent(state.ws.id)}/refresh`);
+    $("refresh-btn").disabled = false;
+    $("watch-msg").classList.remove("busy");
+    if (r.status === 0) {
+      banner("Cannot reach the Throughline server. Check that it is running, then retry.", "err");
+      $("watch-msg").textContent = "Could not refresh because the server is not reachable.";
+      return;
+    }
     if (!r.ok) {
       $("watch-msg").textContent = errMsg(r);
       return;
@@ -928,16 +1094,55 @@
     );
   }
 
+  /* ---------- benchmark (read-only, GET /api/benchmark) ---------- */
+  const SLICE_NAMES = { overall: "All questions", comparison_query: "Comparison", inference_query: "Inference", temporal_query: "Temporal", null_query: "Unanswerable (null)" };
+  const pct = (x) => (x === null || x === undefined ? "n/a" : (x * 100).toFixed(1) + "%");
+  async function loadBenchmark() {
+    const box = $("bench-body");
+    if (box.dataset.loaded === "1") return;
+    box.textContent = "Loading the saved results.";
+    const r = await api("/api/benchmark");
+    box.textContent = "";
+    if (!r.ok || !r.data) {
+      box.append(h("p", { class: "muted", text: r.status === 404 ? "No benchmark results are stored in this copy." : "Could not load the benchmark. Try again in a moment." }));
+      return;
+    }
+    const d = r.data;
+    box.dataset.loaded = "1";
+    box.append(
+      h("p", { class: "notice", role: "note" }, h("strong", { text: "Read this first. " }), d.honesty_note),
+      h("p", { class: "muted small", text: `Model ${d.model}, a ${d.questions}-question sample, run on ${d.date}. These numbers were saved earlier; nothing is asked of the model when you open this tab.` }),
+    );
+    const head = h("tr", null, ["Type", "System", "Correct", "Accuracy", "95% range", "Not run", "No answer", "Typical s"].map((t) => h("th", { scope: "col", text: t })));
+    const body = d.rows.map((r2) =>
+      h(
+        "tr",
+        { class: r2.slice === "overall" ? "overall" : "" },
+        h("th", { scope: "row", text: SLICE_NAMES[r2.slice] || r2.slice }),
+        h("td", { text: r2.system === "graph" ? "Graph" : "Vector RAG" }),
+        h("td", { text: `${r2.correct} of ${r2.n}` }),
+        h("td", { text: pct(r2.accuracy) }),
+        h("td", { text: `${pct(r2.wilson_lo)} to ${pct(r2.wilson_hi)}` }),
+        h("td", { text: String(r2.not_run) }),
+        h("td", { text: pct(r2.abstain_rate) }),
+        h("td", { text: r2.wall_p50 === null ? "n/a" : secs(r2.wall_p50) }),
+      ),
+    );
+    box.append(h("div", { class: "table-wrap" }, h("table", { class: "bench" }, h("caption", { class: "sr-only", text: "Graph against vector RAG, by question type" }), h("thead", null, head), h("tbody", null, body))));
+    box.append(h("p", { class: "muted small", text: `Cost: $0.00 (free tier). Full report with the paired comparison and limits: ${d.report} in the repository. Re-derive every number with make eval-replay.` }));
+  }
+
   /* ---------- tabs ---------- */
+  const TABS = ["ask", "watch", "bench"];
   function selectTab(which) {
-    const ask = which === "ask";
-    $("tab-ask").setAttribute("aria-selected", String(ask));
-    $("tab-watch").setAttribute("aria-selected", String(!ask));
-    $("tab-ask").tabIndex = ask ? 0 : -1;
-    $("tab-watch").tabIndex = ask ? -1 : 0;
-    $("view-ask").hidden = !ask;
-    $("view-watch").hidden = ask;
-    if (!ask && state.ws) loadWatches();
+    for (const t of TABS) {
+      const on = t === which;
+      $("tab-" + t).setAttribute("aria-selected", String(on));
+      $("tab-" + t).tabIndex = on ? 0 : -1;
+      $("view-" + t).hidden = !on;
+    }
+    if (which === "watch" && state.ws) loadWatches();
+    if (which === "bench") loadBenchmark();
   }
 
   /* ---------- init ---------- */
@@ -962,26 +1167,28 @@
     $("workspace").addEventListener("change", (e) => selectWorkspace(e.target.value));
     $("add-form").addEventListener("submit", addSources);
     $("paste-form").addEventListener("submit", addPasted);
-    $("paste-toggle").addEventListener("click", () => {
-      $("add-form").hidden = true;
-      $("paste-form").hidden = false;
-      $("paste-title").focus();
-    });
+    $("paste-toggle").addEventListener("click", () => openPaste(null));
     $("paste-cancel").addEventListener("click", () => {
       $("paste-form").hidden = true;
       $("add-form").hidden = false;
     });
-    $("tab-ask").addEventListener("click", () => selectTab("ask"));
-    $("tab-watch").addEventListener("click", () => selectTab("watch"));
-    for (const t of [$("tab-ask"), $("tab-watch")]) {
-      t.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          const to = t.id === "tab-ask" ? "watch" : "ask";
+    for (const t of TABS) {
+      $("tab-" + t).addEventListener("click", () => selectTab(t));
+      $("tab-" + t).addEventListener("keydown", (e) => {
+        const i = TABS.indexOf(t);
+        let to = null;
+        if (e.key === "ArrowRight") to = TABS[(i + 1) % TABS.length];
+        else if (e.key === "ArrowLeft") to = TABS[(i + TABS.length - 1) % TABS.length];
+        else if (e.key === "Home") to = TABS[0];
+        else if (e.key === "End") to = TABS[TABS.length - 1];
+        if (to) {
+          e.preventDefault();
           selectTab(to);
           $("tab-" + to).focus();
         }
       });
     }
+    $("history-export-btn").addEventListener("click", () => exportBrief({ ask_ids: [...state.picked] }, $("history-export-btn"), "Export selected as a brief"));
     $("refresh-btn").addEventListener("click", refreshWatches);
     $("banner-retry").addEventListener("click", init);
     window.addEventListener("offline", () => banner("You are offline. Answers need a connection to the server."));

@@ -16,6 +16,7 @@ REQUIRED_IDS = [
     "workspace", "spent-badge", "banner", "question", "ask-btn", "as-of", "q-count",
     "ask-status", "card-area", "history-list", "source-list", "add-urls", "paste-toggle",
     "quota-meter", "tab-watch", "watch-list", "refresh-btn", "example-list",
+    "tab-bench", "view-bench", "bench-body", "history-export-btn", "history-print", "paste-url",
 ]  # fmt: skip
 
 
@@ -69,3 +70,38 @@ def test_no_emoji_in_ui_files():
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
 def test_js_parses():
     subprocess.run(["node", "--check", str(WEB / "app.js")], check=True)
+
+
+def test_brief_button_uses_the_current_api_contract():
+    """The Export brief button posts {workspace_id, ask_ids, watch_ids} and asks for Markdown."""
+    assert "/api/brief?format=md" in JS
+    for key in ("workspace_id", "ask_ids", "watch_ids", "include_changes"):
+        assert key in JS
+    assert not re.search(r"\{\s*ask_id\s*:", JS)  # the old single-id body no longer exists
+    assert 'post("/api/brief"' not in JS
+    assert "content-disposition" in JS.lower()  # the file name comes from the server
+
+
+def test_brief_print_link_and_selection_controls():
+    assert "/api/brief/print?" in JS and "Print view" in JS
+    assert 'id="history-export"' in HTML and 'type: "checkbox"' in JS
+    assert "watchExport" in JS  # watchlist items can be exported too
+
+
+def test_paste_form_posts_text_items():
+    assert "text_items" in JS
+    assert not re.search(r"body\.date\b", JS)
+
+
+def test_benchmark_tab_reads_the_read_only_route():
+    assert "/api/benchmark" in JS and "honesty_note" in JS
+    assert 'role="tab" id="tab-bench"' in HTML
+
+
+def test_favicon_and_title():
+    assert re.search(r'<link rel="icon" href="data:image/svg\+xml', HTML)
+    assert re.search(r"<title>Throughline[^<]+</title>", HTML)
+
+
+def test_api_down_banner_and_retry_exist():
+    assert 'id="banner-retry"' in HTML and "Cannot reach the Throughline server" in JS
