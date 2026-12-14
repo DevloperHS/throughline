@@ -118,7 +118,8 @@ Graph (SelfGraph, in the workspace namespace):
 - Entities: typed (person, organization, product, place, law, event, other). Slug ids like `organization:amazon`.
 - Relations: typed edges with an event time = article published date and a source id = article URL.
 - Facts carry the supporting quote and the article id, so the answer card can show the passage.
-- Schema is small and fixed (`graph/schema.py`): a short list of relation types. A single-value type (for example "holds role") can supersede an older fact; flips do not depend on it.
+- Facts carry the article URL as `source_id`. A supporting passage is returned only when the writer stores the article text with `insert.text(text, source_id=url, facts=...)`; a relation `evidence` quote written through `insert.facts` is not returned by `retrieve` (verified, see `docs/selfgraph-notes.md`).
+- Schema is small and fixed (`graph/schema.py`). A single-value type (`CEO_OF`: `to.max_count=1`, `WORKS_AT`: `from.max_count=1`) supersedes an older fact only when the graph runs with `contradiction="supersede"` (our `open_graph` sets it); the default `warn` keeps both. Flips do not depend on it.
 
 ## 6. Pipelines
 
@@ -131,7 +132,7 @@ Stages and the status shown to the user: `queued → fetching → extracting →
 3. **Date** (`dates.py`): order of trust: page metadata → RSS entry → user value → `unknown_today` (flagged, editable).
 4. **Candidates** (`candidates.py`): spaCy NER for entity candidates, about 0.3 s per article.
 5. **Analyse** (`analyse.py`): **one** LLM call per article. Input: title, date, text (truncated to a configured token budget), candidate entities. Output: JSON of entities, typed relations, and event dates, each relation with a short supporting quote. Strict JSON schema; one repair retry costs a counted call.
-6. **Write** (`graph/writer.py`): facts into the workspace namespace with `event_time` = published date, source id = URL, batches under 1,000 relations (SelfGraph issue #1476), no empty filters (#1478).
+6. **Write** (`graph/writer.py`): facts into the workspace namespace with `event_time` = published date, source id = URL, batches under 1,000 relations (HydraDB issue #1476, `graph/batching.py:split_facts`), no empty filters (#1478, `require_filters`). Article text goes in through `insert.text(text, source_id=url, facts=..., event_time=...)` so passages exist.
 7. **Record**: article row with calls, tokens, seconds and `stock_calls_estimate` (chunks × 4 computed per article).
 
 Failure reasons (enum, shown in plain words): `unreachable`, `timed_out`, `blocked_or_paywalled`, `not_html`, `too_short`, `too_large`, `duplicate_url`, `duplicate_content`, `redirected_to_homepage`, `non_english`, `extraction_failed`, `quota_reached` (queued, not failed), `llm_error`.
@@ -142,10 +143,10 @@ One failure never stops other URLs. Re-adding a URL is a no-op (cache hit, 0 cal
 
 `answer/pipeline.py`, one function `ask(workspace, question, as_of=None, known_at=None)`:
 
-1. **Answerable?** SelfGraph `check_answerable` on the question terms. Not grounded → abstain (6.5), 0 LLM calls.
-2. **Retrieve** with numbered evidence, `as_of` applied, `known_at` applied when reproducing an old check. BM25 seeds plus graph walk. Result: ordered evidence list `[n] → article, passage, relation`.
+1. **Answerable?** `await graph.check_answerable(question, as_of=..., known_at=...)`. Verdict `not_answerable` → abstain (6.5), 0 LLM calls. `partial` and `uncertain` are policy for the answer issue. Real verdicts: `answerable | partial | uncertain | not_answerable`.
+2. **Retrieve** `await graph.retrieve(q, numbered=True, as_of=..., known_at=...)`; `known_at` when reproducing an old check. BM25 seeds plus graph walk. `result.evidence` is the ordered list `{n, kind, id, text, source_id, source_version, source_ids}`; `source_id` is the article URL and a `passage` record holds the quoted text. With `as_of` earlier than the write time a relation record has empty `source_ids`: attribute sources from the app DB for those.
 3. **Answer**: one LLM call. Prompt asks for 1 to 3 sentences, Yes/No or an entity name when the question is of that kind, every factual sentence ending with `[n]`. Temperature 0, thinking off, max output tokens from config.
-4. **Citation check**: SelfGraph `check_citations` (no LLM). Any uncited, unknown or unsupported sentence → retry once (a second counted call). Still failing → return the answer with `citation_check: failed` and the list of sentences. Never silently passes.
+4. **Citation check**: `await graph.check_citations(answer, result)` (no LLM, word-level: cite passages, a paraphrase of a relation line fails, negation is not understood). Any uncited, unknown or unsupported sentence → retry once (a second counted call). Still failing → return the answer with `citation_check: failed` and the list of sentences. Never silently passes.
 5. **Path** (`path.py`): from the question's seed entities to the entities named in the answer, by shortest path over cited relations. Each hop: relation, date, supporting source numbers. More than 8 nodes → top 8 plus `show_all`.
 6. **Verdict** (for watches): code derives a normalised verdict from the answer: `yes`, `no`, an entity name (lowercased, trimmed), or `abstain`.
 7. **Cost**: tokens in/out, seconds, calls, `$0.00 spent`, list-price equivalent from config.
@@ -169,6 +170,8 @@ Response shape (API):
 
 ### 6.3 Time travel (as-of)
 
+Verified signatures and the 10-line examples are in [selfgraph-notes.md](selfgraph-notes.md).
+
 - Slider range = workspace min and max `published_at` (built-in: Sep 26 2023 to Dec 25 2023, counted from `corpus.json`). Default = max (everything).
 - Moving it calls `ask` with `as_of` = slider date. No source with `published_at` after that date may appear in path, answer or sources (tested).
 - After the as-of answer, the API also computes the "latest" verdict (cached) and sets `changed_since_as_of` when verdicts differ.
@@ -181,7 +184,7 @@ Response shape (API):
 - **Refresh**: `POST /workspaces/{id}/refresh`. Step 1 returns an estimate: at most one call per active watch; a watch whose retrieval context hash is unchanged since its last check is a cache hit (0 calls). If nothing was ingested since the last check: "nothing new since <time>", 0 calls.
 - Per watch: re-ask with `known_at = now`. Compare normalised verdicts only. Wording differences do not count. abstain → answered and answered → abstain count.
 - **Changed** = verdict differs from the last stored check. The check stores `new_source_ids` = evidence article ids in the new answer that were ingested after the previous check and are absent from the previous evidence.
-- **Old answer** is reproduced with `known_at = previous_check.checked_at`, not by trusting stored text alone. Show both side by side: verdict, answer, citations. If a single-value relation superseded, show the "superseded" note.
+- **Old answer** is reproduced with `known_at = previous_check.checked_at` (an ISO timestamp; verified to show only what was written before it), not by trusting stored text alone. Show both side by side: verdict, answer, citations. If a single-value relation superseded, show the "superseded" note.
 - **Quota**: if the daily cap is hit mid-refresh, remaining watches get `status = not_checked_quota` and display "not checked yet", never a stale "no change".
 - **Unwatch** keeps history; the brief still lists it.
 

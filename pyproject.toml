@@ -20,6 +20,8 @@ dependencies = [
 dev = ["pytest>=8", "ruff>=0.5"]
 nlp = ["spacy>=3.7", "trafilatura>=2.0", "feedparser>=6.0", "readability-lxml>=0.8"]
 eval = ["fastembed>=0.3"]
+# SelfGraph from git: PyPI 0.3.0 has no SQLiteStore (D-023). Pinned by full commit SHA.
+graph = ["selfgraph @ git+https://github.com/hydra-db/selfgraph.git@c4008cd8863b7143299dc23a27da67edb8510eba"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -27,6 +29,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = ["live: needs a running HydraDB node; runs only with HYDRADB_LIVE=1"]
 
 [tool.ruff]
 line-length = 100
