@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-14T17:22:19Z",
+  "complete": true,
+  "stopped": null,
+  "namespace": "builtin_multihop",
+  "backend": "hydradb",
+  "prompt_version": "extract.v2",
+  "prompt_id": "extract.v2 sha256:8a8e1bc37d0709f4",
+  "selfgraph_pin": "c4008cd8863b7143299dc23a27da67edb8510eba",
+  "models": {
+    "gemini-3.1-flash-lite": 4,
+    "gemini-3.5-flash-lite": 209
+  },
+  "articles_by_model": {
+    "gemini-3.1-flash-lite": 11,
+    "gemini-3.5-flash-lite": 598
+  },
+  "articles": {
+    "total": 609,
+    "recorded": 609,
+    "written": 607,
+    "unchanged": 2,
+    "failed_extraction": 0,
+    "empty_extraction": 78,
+    "write_errors": 0
+  },
+  "llm": {
+    "calls_uncached": 213,
+    "calls_by_model": {
+      "gemini-3.1-flash-lite": 4,
+      "gemini-3.5-flash-lite": 209
+    },
+    "tokens_in": 1517187,
+    "tokens_out": 405390,
+    "tokens_in_per_article_shares": 1522305,
+    "tokens_out_per_article_shares": 406910,
+    "retries_429": 0,
+    "retries_503": 74,
+    "call_errors": 1,
+    "wait_seconds": 588.76,
+    "latency_seconds_uncached": {
+      "mean": 6.84,
+      "median": 6.12,
+      "p95": 12.66
+    }
+  },
+  "stock_pipeline": {
+    "calls_estimate": 13428,
+    "calls_avoided": 13215,
+    "note": "SelfGraph stock extraction: 4 calls per 512-token chunk (tokens = chars/4)"
+  },
+  "time": {
+    "wall_seconds": 1400.27,
+    "spacy_seconds": 491.66,
+    "write_seconds": 487.85,
+    "runs": 4
+  },
+  "relations": {
+    "kept": 1908,
+    "raw": 2040,
+    "per_article_mean": 3.13,
+    "per_article_min": 0,
+    "per_article_max": 25,
+    "related_to_share": 0.095,
+    "drops_by_type": {
+      "bad_date": 29,
+      "duplicate_relation": 8,
+      "junk_endpoint": 38,
+      "junk_entity": 18,
+      "no_quote": 2,
+      "over_cap": 3,
+      "quote_unverified": 51,
+      "self_loop": 30
+    },
+    "type_histogram": {
+      "WORKS_AT": 469,
+      "ANNOUNCED": 329,
+      "CEO_OF": 327,
+      "REPORTED": 226,
+      "RELATED_TO": 181,
+      "ACQUIRED": 76,
+      "INVESTED_IN": 63,
+      "LAUNCHED": 52,
+      "PARTNERED_WITH": 50,
+      "LOCATED_IN": 44,
+      "COMPETES_WITH": 39,
+      "SUED": 26,
+      "SUPPLIES": 15,
+      "REGULATED_BY": 11
+    }
+  },
+  "this_run": {
+    "processed": 1,
+    "skipped_done": 608,
+    "written": 0,
+    "unchanged": 1,
+    "calls_uncached": 0,
+    "calls_cached": 1,
+    "retries_429": 0,
+    "retries_503": 0,
+    "wall_seconds": 3.6
+  }
+}

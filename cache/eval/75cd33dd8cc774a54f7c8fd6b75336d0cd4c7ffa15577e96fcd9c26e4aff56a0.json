@@ -1,0 +1,9 @@
+{
+  "key": "75cd33dd8cc774a54f7c8fd6b75336d0cd4c7ffa15577e96fcd9c26e4aff56a0",
+  "text": "{\n  \"articles\": [\n    {\n      \"article_index\": 1,\n      \"entities\": [\n        {\n          \"name\": \"Diablo 4\",\n          \"type\": \"Product\"\n        },\n        {\n          \"name\": \"IcyVeins\",\n          \"type\": \"Organization\"\n        },\n        {\n          \"name\": \"Fractured Peaks\",\n          \"type\": \"Place\"\n        },\n        {\n          \"name\": \"Kehjistan\",\n          \"type\": \"Place\"\n        },\n        {\n          \"name\": \"Scosglen\",\n          \"type\": \"Place\"\n        },\n        {\n          \"name\": \"MaxRoll.gg\",\n          \"type\": \"Organization\"\n        },\n        {\n          \"name\": \"Sanctuary\",\n          \"type\": \"Place\"\n        }\n      ],\n      \"relations\": [\n        {\n          \"from\": \"Fractured Peaks\",\n          \"type\": \"LOCATED_IN\",\n          \"to\": \"Diablo 4\",\n          \"quote\": \"Recharging Aspect (Zenith in Fractured Peaks) — Each time Chain Lightning bounces off you, gain X Mana\",\n          \"date\": \"\"\n        },\n        {\n          \"from\": \"Kehjistan\",\n          \"type\": \"LOCATED_IN\",\n          \"to\": \"Diablo 4\",\n          \"quote\": \"Aspect of Control (Sunken Library in Kehjistan) — You deal X% more damage to Immobilized, Stunned, or Frozen enemies\",\n          \"date\": \"\"\n        }\n      ]\n    }\n  ]\n}",
+  "tokens_in": 3410,
+  "tokens_out": 373,
+  "seconds": 1.9427263736724854,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}

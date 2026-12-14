@@ -1,0 +1,9 @@
+{
+  "key": "6bf2a6210ff1446fd7edcbe971e9f86fd946b5c715df83a753b09f31c0794453",
+  "text": "{\n  \"articles\": [\n    {\n      \"article_index\": 1,\n      \"entities\": [\n        {\n          \"name\": \"Polygon\",\n          \"type\": \"Organization\"\n        },\n        {\n          \"name\": \"Microsoft\",\n          \"type\": \"Organization\"\n        },\n        {\n          \"name\": \"Sony\",\n          \"type\": \"Organization\"\n        },\n        {\n          \"name\": \"Amazon\",\n          \"type\": \"Organization\"\n        },\n        {\n          \"name\": \"8BitDo\",\n          \"type\": \"Organization\"\n        }\n      ],\n      \"relations\": [\n        {\n          \"from\": \"Microsoft\",\n          \"type\": \"ANNOUNCED\",\n          \"to\": \"Microsoft\",\n          \"quote\": \"Microsoft has released enough colors to satisfy varying tastes in design.\",\n          \"date\": \"\"\n        }\n      ]\n    }\n  ]\n}",
+  "tokens_in": 3675,
+  "tokens_out": 214,
+  "seconds": 4.831009149551392,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}
