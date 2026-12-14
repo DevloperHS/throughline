@@ -1,0 +1,25 @@
+# Decision log
+
+Append only. Newest at the bottom. Each entry: ID, date, decision, why. To reverse a decision, add a new entry that supersedes it; do not edit old ones.
+
+Anyone picking this project up cold: read this file, then `docs/SPEC.md`, then `docs/REQUIREMENTS.md`, then `docs/ROADMAP.md`, then your issue.
+
+| ID | Date | Decision | Why |
+| --- | --- | --- | --- |
+| D-001 | 2026-12-14 | Build Throughline as a product (bring your own sources, watched questions, evidence brief). The MultiHop-RAG benchmark is the proof on a built-in workspace, not the product | PRD v3: v2 was a benchmark with a UI on one corpus |
+| D-002 | 2026-12-14 | Stack is Python 3.11 with FastAPI for the API and services | SelfGraph, spaCy, fastembed and the eval tooling are Python; one language for everything on the backend |
+| D-003 | 2026-12-14 | UI is one static page in vanilla JS served by the API, no build step | Fewest moving parts in a 17-hour build; nothing to compile or deploy |
+| D-004 | 2026-12-14 | App state (workspaces, articles, jobs, watches, checks, call ledger) in one SQLite file | Free, local, survives restart, trivial to inspect |
+| D-005 | 2026-12-14 | One extraction call per article, not the stock four calls per 512-token chunk | Stock needs about 14,940 calls for the corpus; no free tier covers it (PRD) |
+| D-006 | 2026-12-14 | All LLM calls go through one client with a disk cache, token bucket and ledger. Benchmark cache `cache/eval/` is committed; user-workspace cache `.cache/` is not | Free reruns, reproducible eval, and demo ingestion cannot spend eval quota |
+| D-007 | 2026-12-14 | Eval uses one pinned model, same prompt and settings for both systems; fallback chain is for extraction and UI only | Fair comparison |
+| D-008 | 2026-12-14 | "Answer changed" means the normalised verdict differs from the last check. Wording changes do not count; abstain ↔ answered does | Avoids noisy flips |
+| D-009 | 2026-12-14 | Old answers are reproduced with the known-at read, not from stored text alone | Keeps the "as the graph knew it then" claim honest |
+| D-010 | 2026-12-14 | One graph namespace per workspace; no deletes (rebuild from cache) | Avoids HydraDB issues #1477 and #1478 and keeps benchmark data clean |
+| D-011 | 2026-12-14 | Solo workflow: one issue per branch (`<type>/<issue#>-<slug>`), one PR per issue, squash merge after CI is green, Conventional Commits | Same discipline as the reference repo; history judges can read |
+| D-012 | 2026-12-14 | No AI attribution lines in commits, PRs or files; commits authored as the repo owner | Owner's rule |
+| D-013 | 2026-12-14 | CI runs lint, unit and integration tests with a fake LLM, a docs gate and commit hygiene. It never calls a real provider | Keeps CI free, fast and deterministic |
+| D-014 | 2026-12-14 | Heavy dependencies (spaCy, fastembed, SelfGraph) are optional extras so CI stays under about 2 minutes | Faster feedback |
+| D-015 | 2026-12-14 | Repo license stays Apache-2.0 (as created). Third-party code is copied only from MIT, Apache or BSD sources and listed in `NOTICE` | License hygiene |
+| D-016 | 2026-12-14 | Repo is private until just before submission; make public before Harsh submits | Judges need it only at submission |
+| D-017 | 2026-12-14 | Conflict badge, RSS input, print view, static replay site are stretch and cut in the order of ROADMAP.md | PRD cut order |
