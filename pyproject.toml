@@ -27,6 +27,9 @@ graph = ["selfgraph @ git+https://github.com/hydra-db/selfgraph.git@c4008cd8863b
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+throughline = ["db/*.sql", "prompts/*.txt"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
