@@ -16,7 +16,7 @@ app:
 	uvicorn throughline.api.app:app --host 127.0.0.1 --port 8000
 
 ingest:
-	@echo "not implemented yet: see issue #9"; exit 1
+	python -m throughline.ingest.builtin --backend hydradb $(INGEST_ARGS)
 
 eval:
 	@echo "not implemented yet: see issue #30"; exit 1
