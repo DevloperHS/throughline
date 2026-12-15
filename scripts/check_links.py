@@ -30,7 +30,7 @@ def links(text: str):
 
 
 def main() -> int:
-    files = [ROOT / "README.md", ROOT / "AGENTS.md", *sorted((ROOT / "docs").glob("*.md"))]
+    files = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
     broken = 0
     checked = 0
     for f in files:

@@ -1,8 +1,8 @@
 # Deploying the hosted copy
 
-A public site where anyone can use Throughline. Plain Dockerfile, listens on `$PORT`, so it runs on Render (primary path, free plan), Hugging Face Spaces (only with a PRO subscription), Railway or Fly. This repo creates no account, calls no hosting API and holds no token: you do the hosting steps below.
+A public site where anyone can use Throughline. Plain Dockerfile, listens on `$PORT`, so it runs on Render (primary path, free plan), Railway or Fly. This repo creates no account, calls no hosting API and holds no token: you do the hosting steps below.
 
-**Hugging Face does not work for free.** On 2026-12-15 creating a Docker Space for this project was refused with HTTP 402: "hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription". Only Static Spaces are free, and this app needs a server. Render's free web service is the chosen host (D-220).
+Hugging Face Docker Spaces need a paid plan (creating one returned HTTP 402 on 2026-12-15), so that path is not supported here. Render's free web service is the chosen host (D-220).
 
 ## What the hosted copy is, and is not
 
@@ -58,24 +58,6 @@ After 15 minutes without traffic the instance spins down. The next visit wakes i
 
 `autoDeployTrigger: commit` redeploys on every push to the default branch. (Render's spec marks the older `autoDeploy` field as deprecated.)
 
-## Hugging Face Spaces (needs PRO)
-
-Docker Spaces on free cpu-basic need a PRO subscription (HTTP 402, verified 2026-12-15 with the `hf` CLI). Only Static Spaces are free. If you do have PRO, the bundle script still works:
-
-1. New Space: owner you, name `throughline`, SDK **Docker**, template **Blank**, visibility **Public**.
-2. In the Space, Settings, Variables and secrets: optional secrets `THROUGHLINE_DEMO_KEY` and `THROUGHLINE_DEMO_DAILY_CAP` = `30`.
-3. Build the push directory and push it (use a Hugging Face access token with write access as the password when git asks; do not paste it anywhere else):
-
-   ```
-   python scripts/make_space_bundle.py          # writes dist/space
-   cd dist/space
-   git init -b main && git add -A && git commit -m "Throughline Space"
-   git remote add space https://huggingface.co/spaces/<user>/throughline
-   git push space main
-   ```
-
-4. Logs: the Space page, tab **Logs**. Health: `https://<user>-throughline.hf.space/api/health`. Prefer the direct `*.hf.space` address to the huggingface.co page: the session cookie is more reliable outside the frame.
-
 ## Railway, Fly (6 lines each)
 
 Railway: New Project, Deploy from GitHub repo, it detects the Dockerfile. Variables: `THROUGHLINE_HOSTED=1`, optional demo key and cap. Generate a domain under Settings, Networking. The trial credit is not unlimited and may need a card after it runs out: not $0 for long. Set the health check path to `/api/health`. `PORT` is injected.
@@ -103,7 +85,7 @@ Not the same as Render's 0.1 CPU: Docker here had all cores, so request times on
 - [ ] The service has no secret except the optional `THROUGHLINE_DEMO_KEY`, and that key belongs to a throw-away Google project with nothing else in it. Delete it after the judging window.
 - [ ] `THROUGHLINE_HOSTED=1` (health shows `"hosted": true`). Without it the shared `my` and `demo` workspaces would be writable by everyone.
 - [ ] Do not set `GEMINI_API_KEY` on the service. The hosted process ignores it, but there is no reason to have it.
-- [ ] The repo has no `.env` and no tokens (CI checks `.env.example`; `scripts/make_space_bundle.py` refuses to bundle `.env`).
+- [ ] The repo has no `.env` and no tokens (CI checks `.env.example`).
 - [ ] Open the site in a private window, ask an example (works with no key), paste a bogus key and add a source (the model's refusal is shown, no stack trace).
 - [ ] Response headers on `/` include `content-security-policy` and `x-content-type-options` (browser dev tools, Network).
 - [ ] Remember what is in the logs: no request headers, no keys, no article text. The host itself still sees your traffic.

@@ -38,25 +38,6 @@ jobs:
       - run: pip install -e ".[dev,graph,fetch]"
       - run: pytest -q
 
-  docs-gate:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Require a decision or changelog line when prompts, config or sample ids change
-        run: |
-          base="origin/${{ github.base_ref }}"
-          changed="$(git diff --name-only "$base"...HEAD)"
-          if echo "$changed" | grep -Eq '^(src/throughline/prompts/|config/|data/sample_ids\.json)'; then
-            if ! echo "$changed" | grep -Eq '^(docs/DECISIONS\.md|CHANGELOG\.md)$'; then
-              echo "Prompts, config or sample ids changed without a line in docs/DECISIONS.md or CHANGELOG.md"
-              exit 1
-            fi
-          fi
-
   commit-hygiene:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

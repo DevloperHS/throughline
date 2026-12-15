@@ -206,19 +206,19 @@ For judge questions. Paths are relative to the repository root.
 
 | Challenge | Evidence file | One-sentence explanation |
 | --- | --- | --- |
-| Gemma 16K tokens a minute | `docs/DECISIONS.md` D-019, D-047; `docs/limits.md` row 1 | Evidence fit only about 1.6K tokens and 0 of 9 answerable questions were answered, so answers and the eval moved to gemini-3.1-flash-lite (14 s median per ask). |
-| 500 requests a day | `docs/limits.md` row 2; `docs/SPEC.md` section 3 | It shaped everything: one packed extraction call, a 200-question sample plus a 30-question dev draw, and a cache so reruns cost nothing. |
+| Gemma 16K tokens a minute | decisions D-019, D-047; `docs/limits.md` row 1 | Evidence fit only about 1.6K tokens and 0 of 9 answerable questions were answered, so answers and the eval moved to gemini-3.1-flash-lite (14 s median per ask). |
+| 500 requests a day | `docs/limits.md` row 2 | It shaped everything: one packed extraction call, a 200-question sample plus a 30-question dev draw, and a cache so reruns cost nothing. |
 | Extraction cost | `data/results/ingest_builtin_summary.json` | 213 real calls for 609 articles against an estimated 13,428 for the stock pipeline, at $0.00. |
 | insert.facts has no passages | `docs/selfgraph-notes.md`; `src/throughline/graph/writer.py:247` | Writing facts alone leaves nothing to quote, so each article goes in through insert.text with its facts attached. |
 | As-of reads lose source ids | `src/throughline/graph/provenance.py` | The app recovers the source from the quote or the article and marks ambiguous matches, so as-of answers still cite. |
-| Rewrite TypeError | `docs/DECISIONS.md` D-040; `docs/limits.md` row 7 | A SelfGraph datetime-versus-int error failed 4 articles; resume wrote them, 2 of 609 stay unwritten on SQLite, and it is not reported upstream. |
-| Container recreate incident | `docs/DECISIONS.md` D-036; `scripts/hydradb_start.sh` | Recreating the container on a populated store made every write fail while reads looked fine, so the script now restarts the existing container. |
-| 503 storm | `docs/DECISIONS.md` D-039; `data/results/ingest_builtin_summary.json` | 74 "high demand" retries cost about 589 s, so the stop rule is a ratio (more than 80% of the last 30 attempts) and ingest resumes. |
-| 168 of 200 | `docs/results.md`; `data/results/not_run.txt`; `docs/DECISIONS.md` D-132 | The daily quota ran out, the 32 questions stay marked not_run and were not filled by another model, and the lesson is to reserve quota for the benchmark. |
-| Leaked key | `docs/DECISIONS.md` D-020; `.github/workflows/ci.yml` | A key was committed in `.env.example`, D-020 says it must be rotated (confirm you did), and the secret-guard job now fails any PR that puts a value there. |
+| Rewrite TypeError | decisions D-040; `docs/limits.md` row 7 | A SelfGraph datetime-versus-int error failed 4 articles; resume wrote them, 2 of 609 stay unwritten on SQLite, and it is not reported upstream. |
+| Container recreate incident | decisions D-036; `scripts/hydradb_start.sh` | Recreating the container on a populated store made every write fail while reads looked fine, so the script now restarts the existing container. |
+| 503 storm | decisions D-039; `data/results/ingest_builtin_summary.json` | 74 "high demand" retries cost about 589 s, so the stop rule is a ratio (more than 80% of the last 30 attempts) and ingest resumes. |
+| 168 of 200 | `docs/results.md`; `data/results/not_run.txt`; decisions D-132 | The daily quota ran out, the 32 questions stay marked not_run and were not filled by another model, and the lesson is to reserve quota for the benchmark. |
+| Leaked key | decisions D-020; `.github/workflows/ci.yml` | A key was committed in `.env.example`, D-020 says it must be rotated (confirm you did), and the secret-guard job now fails any PR that puts a value there. |
 | Extraction precision | `docs/extraction-spot-check.md` | On 30 hand-checked relations strict precision is 50% and lenient 83%; the causes were catch-all verbs, CEO_OF wording, former roles and dates. |
-| v3 rules | `docs/DECISIONS.md` D-140 to D-146; `docs/limits.md` rows 9 and 10 | v3 cut 1,908 relations to 1,642 offline for new sources only, and the built-in graph stays on v2 so the benchmark replays unchanged. |
-| False Changed flag | `docs/DECISIONS.md` D-159, D-170 | A change of answer form (yes/no to a name) is now "needs review", not "Changed". |
+| v3 rules | decisions D-140 to D-146; `docs/limits.md` rows 9 and 10 | v3 cut 1,908 relations to 1,642 offline for new sources only, and the built-in graph stays on v2 so the benchmark replays unchanged. |
+| False Changed flag | decisions D-159, D-170 | A change of answer form (yes/no to a name) is now "needs review", not "Changed". |
 | No win claim | `docs/results.md` | 90 against 80 on 168 questions has McNemar p=0.154, so the difference may be noise. |
 | Weak flip and the saved copy | `docs/demo-script.md`; `docs/limits.md` row 17 | The flip is real but rests on an "agreement in principle" article whose URL is gone, so the demo pastes a saved copy and says so. |
 | Replay without the model | `scripts/verify_replay.py`; `benchmark/README.md` | Every recorded answer re-derives from the cache with all providers blocked: 169 vector rows and 168 graph rows, 0 calls, 0 mismatches. |

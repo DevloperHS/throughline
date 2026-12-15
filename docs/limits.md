@@ -12,7 +12,7 @@ Every limit we hit while building Throughline on a $0 stack, how it was measured
 
 ## Ledger
 
-PR numbers link to `https://github.com/DevloperHS/throughline/pull/N`. D-numbers are rows in [DECISIONS.md](DECISIONS.md).
+PR numbers link to `https://github.com/DevloperHS/throughline/pull/N`. D-numbers are short decision ids from the build log.
 
 | # | Limit | What happened | How measured | Impact | Fixed (PR, decision) | Not fixed, and why |
 |---|---|---|---|---|---|---|
@@ -108,7 +108,7 @@ Measured 2026-12-15 by hand on the built-in graph (`extract.v2`, Gemini Flash-Li
 - RELATED_TO (181 of 1,908): a separate sample of 10 gave 2 correct, 6 partial, 2 wrong. Mostly a fallback where WORKS_AT fits.
 - Biggest causes: ANNOUNCED used as a catch-all verb (0 of 4 correct), CEO_OF read as "leads" (198 of 327 CEO_OF quotes have no CEO or chief executive wording; 22 run Organization to Person), past roles stored as current (24 WORKS_AT quotes contain "former"), and dates (a month-only date stored as the 1st, a year padded by the `"jan" in quote` check, 95% of facts stamped with the publication date).
 
-Fixes, the top three by expected impact on questions (`docs/DECISIONS.md` D-140 to D-146). **Applied to new ingests (user workspaces, rules `v3`), not to the built-in graph, which stays frozen to match the published benchmark.** The built-in ingest always runs rules `v2`; a replay over `cache/eval/` still keeps 1,908 relations (test in `tests/unit/test_extract_replay.py`).
+Fixes, the top three by expected impact on questions (decisions D-140 to D-146). **Applied to new ingests (user workspaces, rules `v3`), not to the built-in graph, which stays frozen to match the published benchmark.** The built-in ingest always runs rules `v2`; a replay over `cache/eval/` still keeps 1,908 relations (test in `tests/unit/test_extract_replay.py`).
 
 | Fix | Rule (v3) | Offline effect on the 609 cached replies |
 |---|---|---|

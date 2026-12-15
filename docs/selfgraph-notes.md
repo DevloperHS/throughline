@@ -77,7 +77,7 @@ res.context_records # same records with `labels`, also when not numbered
 ```
 
 - `source_id` is the article URL. `source_version` is set for passages only.
-- Real behaviour that differs from SPEC 6.3: `source_ids` are the sources whose evidence is current at
+- Real behaviour that differs from the original design: `source_ids` are the sources whose evidence is current at
   the read time. With `as_of` earlier than the date the fact was written (a backfilled article read at its
   publication date), relation records come back with `source_ids == []`. Use `known_at`, or
   attribute sources from our own app DB (`article.source_url`), to cite those. Tested.
@@ -112,7 +112,7 @@ rep.missing   # uncovered terms; rep.terms[i].status in entity|type|relation|pro
   any fact gives `not_answerable`). `partial` and `uncertain` need a policy in the answer issue.
 - A schema type that nothing stored uses (`schema_only`) counts as missing: a schema never makes a
   question answerable on its own.
-- It is a method on the graph. SPEC 6.2 said "on the question terms"; the question text is enough.
+- It is a method on the graph. The original design said "on the question terms"; the question text is enough.
 
 ## `check_citations`
 
