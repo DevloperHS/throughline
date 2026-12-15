@@ -14,3 +14,14 @@ out/
 .DS_Store
 .hydradb/
 data/raw/
+
+# launch video: only sources are committed
+video/out/
+video/build/
+video/**/*.mp4
+video/**/*.webm
+video/**/*.wav
+video/**/*.mov
+video/**/*.onnx
+video/**/*.bin
+video/**/overlay_frames/
