@@ -648,8 +648,9 @@
   }
 
   function verdictPill(v) {
-    if (!v || v.kind === "abstain" || v.kind === "text") return null;
-    let t = String(v.value || "");
+    if (!v || v.kind === "abstain" || v.kind === "text" || v.kind === "null") return null;
+    if (v.value === null || v.value === undefined || String(v.value).trim().toLowerCase() === "null") return null;
+    let t = String(v.value);
     if (v.kind === "yes_no") t = /^(yes|true)/i.test(t) ? "Yes" : "No";
     else if (v.kind === "before_after") t = /^(before|earlier)/i.test(t) ? "Before" : "After";
     else t = t.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -672,7 +673,8 @@
     const out = [];
     const cc = a.citation_check || {};
     const top = h("div", { class: "card-top" });
-    top.append(verdictPill(a.verdict));
+    const vp = verdictPill(a.verdict);
+    if (vp) top.append(vp);
     top.append(h("span", { class: "pill", text: a.as_of ? "As of " + a.as_of : "Using all articles" }));
     if (unverified) top.append(h("span", { class: "pill warn", text: "Citations could not be verified" }));
     else if (cc.checked === false) top.append(h("span", { class: "pill", text: "Citations not checked" }));
