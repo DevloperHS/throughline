@@ -99,10 +99,6 @@ Behaviour we verified by execution, including the quirks we worked around, is in
 
 **https://throughline-ujsj.onrender.com** (free Render service: the first load after idle can take about a minute)
 
-Demo video: [add link]
-
-A step-by-step script for the live site is in [docs/live-demo-script.md](docs/live-demo-script.md). What visitors see: [docs/hosted-demo.md](docs/hosted-demo.md).
-
 <a id="benchmark"></a>
 
 ## 📊 Benchmark
