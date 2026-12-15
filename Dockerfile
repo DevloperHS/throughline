@@ -4,8 +4,10 @@
 #   docker build -t throughline .
 #   docker run --rm -p 7860:7860 throughline          # no keys: example questions replay
 #
-# The built-in news graph is built into SQLite on first start from the committed extraction cache
-# (no provider call). The MultiHop-RAG data is downloaded at build time and hash-checked.
+# The built-in news graph is built into SQLite at image build time from the committed extraction
+# cache (no provider call) and copied to $THROUGHLINE_DATA_DIR at start, so a cold start (a free
+# host waking from sleep) takes seconds. The MultiHop-RAG data is downloaded at build time and
+# hash-checked.
 
 # --- build stage: compilers and git live here only -------------------------------------------
 FROM python:3.11-slim AS build
@@ -51,7 +53,12 @@ COPY --chown=user:user data/results ./data/results
 COPY --chown=user:user data/sample_ids.json ./data/sample_ids.json
 USER user
 RUN python scripts/fetch_multihop.py
+# Bake the built-in graph (0 provider calls, a few minutes once, here instead of on every wake).
+# The entrypoint copies it to the data directory; a graph already there (a volume) wins.
+ENV THROUGHLINE_BAKED_DIR=/app/baked
+RUN python -m throughline.hosting.bootstrap --data-dir /app/baked \
+ && rm -f /app/baked/ingest_progress.json
 EXPOSE 7860
-HEALTHCHECK --interval=30s --timeout=5s --start-period=420s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
   CMD python -c "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/api/health' % os.environ.get('PORT','7860'), timeout=4)"
 CMD ["python", "scripts/docker_entrypoint.py"]

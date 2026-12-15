@@ -337,3 +337,42 @@ def test_the_offline_build_client_cannot_reach_a_provider():
             max_tokens=10,
             cache_scope="committed",
         )
+
+
+# --- graph baked into the image ----------------------------------------------------------
+def _bake(path, text="baked"):
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "graph.sqlite").write_text(text, encoding="utf-8")
+    (path / "graph.ready.json").write_text(
+        json.dumps({"articles_written": 606, "provider_calls": 0}), encoding="utf-8"
+    )
+
+
+def test_baked_graph_is_copied_when_the_data_dir_has_none(tmp_path):
+    from throughline.hosting.bootstrap import install_baked_graph
+
+    _bake(tmp_path / "baked")
+    info = install_baked_graph(tmp_path / "data", tmp_path / "baked")
+    assert info and info["from_baked"] is True and info["provider_calls"] == 0
+    assert (tmp_path / "data" / "graph.sqlite").read_text(encoding="utf-8") == "baked"
+    assert (tmp_path / "data" / "graph.ready.json").is_file()
+    assert not list((tmp_path / "data").glob("*copying*"))
+
+
+def test_a_graph_already_on_a_volume_wins_over_the_baked_one(tmp_path):
+    from throughline.hosting.bootstrap import install_baked_graph
+
+    _bake(tmp_path / "baked", "baked")
+    _bake(tmp_path / "data", "volume")
+    assert install_baked_graph(tmp_path / "data", tmp_path / "baked") is None
+    assert (tmp_path / "data" / "graph.sqlite").read_text(encoding="utf-8") == "volume"
+
+
+def test_no_baked_graph_means_nothing_is_copied(tmp_path):
+    from throughline.hosting.bootstrap import install_baked_graph
+
+    assert install_baked_graph(tmp_path / "data", tmp_path / "missing") is None
+    (tmp_path / "half").mkdir()
+    (tmp_path / "half" / "graph.sqlite").write_text("x", encoding="utf-8")  # no ready marker
+    assert install_baked_graph(tmp_path / "data", tmp_path / "half") is None
+    assert not (tmp_path / "data" / "graph.sqlite").exists()
