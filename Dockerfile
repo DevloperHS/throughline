@@ -1,5 +1,4 @@
-# Throughline, hosted copy. Plain Dockerfile: runs on Hugging Face Spaces (Docker SDK), Render,
-# Railway or Fly. Listens on $PORT (default 7860). See docs/deploy.md.
+# Throughline, hosted copy. Plain Dockerfile: runs on Render, Railway or Fly. Listens on $PORT (default 7860). See docs/deploy.md.
 #
 #   docker build -t throughline .
 #   docker run --rm -p 7860:7860 throughline          # no keys: example questions replay
@@ -37,7 +36,7 @@ ENV PATH=/opt/venv/bin:$PATH \
     THROUGHLINE_GRAPH_SQLITE_PATH=/data/graph.sqlite \
     THROUGHLINE_DB_PATH=/data/app.db \
     THROUGHLINE_LLM_CACHE_DIR=/data/llm_cache
-# Hugging Face Spaces runs the container as uid 1000.
+# Run as a non-root user.
 RUN useradd --create-home --uid 1000 user \
  && mkdir -p /data /app/data \
  && chown -R user:user /data /app

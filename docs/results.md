@@ -52,7 +52,7 @@ Vector completed one more question than graph (169 against 168), so the single-s
 
 The p-value is an exact two-sided McNemar (binomial) test on the discordant pairs, implemented without scipy.
 
-**On the 168 completed questions graph got 90 right and vector 80. The difference is not statistically significant (exact McNemar p=0.154).** Both systems are right on 65 questions and both wrong on 63; graph alone wins 25 and vector alone wins 15. We make no "beats vector RAG" claim: that claim needs a win on the full set (SPEC section 10), and this is a partial sample.
+**On the 168 completed questions graph got 90 right and vector 80. The difference is not statistically significant (exact McNemar p=0.154).** Both systems are right on 65 questions and both wrong on 63; graph alone wins 25 and vector alone wins 15. We make no "beats vector RAG" claim: that claim needs a win on the full set, and this is a partial sample.
 
 ### Per type: where graph wins, ties and loses
 

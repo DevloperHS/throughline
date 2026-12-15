@@ -1,6 +1,6 @@
 # HTTP API contract
 
-Local only (`127.0.0.1`), JSON, no auth. Base path `/api`. This is the data contract the UI and the other issues build against; field names equal SPEC 6.2. Status column: **implemented** (issue #13) or **planned** (the issue that adds it; the shapes below are the agreed contract, change them only with a DECISIONS row).
+Local only (`127.0.0.1`), JSON, no auth. Base path `/api`. This is the data contract the UI and the other issues build against. Status column: **implemented** (issue #13) or **planned** (the issue that adds it; the shapes below are the agreed contract, change them only deliberately).
 
 | Method and path | Status | Issue |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ A list. `article_count` for `builtin_multihop` comes from the raw corpus (`verif
 
 ## POST /api/workspaces/{id}/ask (implemented)
 
-Request: `{"question": "...", "as_of": "2023-11-01"}`. `as_of` is optional and must be `YYYY-MM-DD`. The question is trimmed. Up to `THROUGHLINE_MAX_CONCURRENT_ASKS` asks run at once; the rest wait. Response: the SPEC 6.2 answer plus `ask_id` (also stored in `ask_history`).
+Request: `{"question": "...", "as_of": "2023-11-01"}`. `as_of` is optional and must be `YYYY-MM-DD`. The question is trimmed. Up to `THROUGHLINE_MAX_CONCURRENT_ASKS` asks run at once; the rest wait. Response: the answer object plus `ask_id` (also stored in `ask_history`).
 
 ```json
 {
@@ -111,7 +111,7 @@ Request: `{"question": "...", "as_of": "2023-11-01"}`. `as_of` is optional and m
 }
 ```
 
-`state` is `answered` or `abstain` (an `error` state becomes the `ask_failed` error above). An abstain card has `answer: null`, `sources: []` and `abstain: {"reason": "...", "message": "...", "missing_terms": ["..."], "missing": ["..."], "related": [{"title": "...", "outlet": "...", "url": "...", "published_at": "..."}], "note": null}` (`missing` repeats `missing_terms`; `related` has at most 5 items). `changed_since_as_of` (SPEC 6.3, D-125) is `null` unless the body has `compare_now: true` with an `as_of`; then it is `true` or `false` and `newer_sources` lists up to 5 `{title, outlet, url, published_at}` published after the as-of date. A plain date means the whole day (D-126).
+`state` is `answered` or `abstain` (an `error` state becomes the `ask_failed` error above). An abstain card has `answer: null`, `sources: []` and `abstain: {"reason": "...", "message": "...", "missing_terms": ["..."], "missing": ["..."], "related": [{"title": "...", "outlet": "...", "url": "...", "published_at": "..."}], "note": null}` (`missing` repeats `missing_terms`; `related` has at most 5 items). `changed_since_as_of` (D-125) is `null` unless the body has `compare_now: true` with an `as_of`; then it is `true` or `false` and `newer_sources` lists up to 5 `{title, outlet, url, published_at}` published after the as-of date. A plain date means the whole day (D-126).
 
 ## GET /api/workspaces/{id}/history (implemented)
 
@@ -217,7 +217,7 @@ Additive keys (D-120 to D-127): a check also has `watch_id`, `question`, `as_of`
 
 ### POST /api/brief
 
-Body `{"workspace_id": "my", "ask_ids": [7], "watch_ids": [2], "include_changes": true, "title": null}` (D-110). Built from stored `ask_history` and `watch_check` rows only: no LLM call, no graph call. Returns `{"filename": "throughline-brief-my-2026-12-15.md", "markdown": "...", "item_count": 2, "generated_at": "..."}`; with `?format=md` it returns `text/markdown` and `Content-Disposition: attachment; filename="throughline-brief-<workspace>-<YYYY-MM-DD>.md"`. 422 `nothing_to_export` when no ids are given, 404 for an unknown workspace, ask or watch (or one from another workspace). `include_changes=false` renders watches as unchanged rows. `GET /api/brief/print?workspace_id=my&ask_ids=7,8&watch_ids=2` returns the same brief as a standalone printable HTML page (inline CSS, no scripts). A rendered sample is in [examples/brief-sample.md](examples/brief-sample.md).
+Body `{"workspace_id": "my", "ask_ids": [7], "watch_ids": [2], "include_changes": true, "title": null}` (D-110). Built from stored `ask_history` and `watch_check` rows only: no LLM call, no graph call. Returns `{"filename": "throughline-brief-my-2026-12-15.md", "markdown": "...", "item_count": 2, "generated_at": "..."}`; with `?format=md` it returns `text/markdown` and `Content-Disposition: attachment; filename="throughline-brief-<workspace>-<YYYY-MM-DD>.md"`. 422 `nothing_to_export` when no ids are given, 404 for an unknown workspace, ask or watch (or one from another workspace). `include_changes=false` renders watches as unchanged rows. `GET /api/brief/print?workspace_id=my&ask_ids=7,8&watch_ids=2` returns the same brief as a standalone printable HTML page (inline CSS, no scripts).
 
 The UI calls the brief like this: `POST /api/brief?format=md` with `{"workspace_id": "my", "ask_ids": [7], "watch_ids": [], "include_changes": true}`, takes the file name from `Content-Disposition`, and links `Print view` to `/api/brief/print?workspace_id=my&ask_ids=7`. It never sends `{ask_id}`.
 

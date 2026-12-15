@@ -1,6 +1,5 @@
 .git
 .github
-.claude
 .venv
 .env
 .env.*
@@ -16,7 +15,6 @@ data/raw
 data/app.db*
 tests
 docs
-deploy
 node_modules
 dist
 out
