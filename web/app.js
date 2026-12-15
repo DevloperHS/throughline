@@ -58,7 +58,7 @@
   /* The visitor's own Gemini key lives in this browser only (localStorage) and travels in the
      X-Gemini-Key header of requests that can need the model. The server never stores it. */
   const KEY_STORE = "tl_gemini_key";
-  const KEY_RE = /^[A-Za-z0-9_-]{20,128}$/;
+  const KEY_RE = /^[A-Za-z0-9_.-]{20,128}$/;
   function getKey() {
     try {
       const k = localStorage.getItem(KEY_STORE);
@@ -160,7 +160,7 @@
       const v = $("key-input").value.trim();
       const msg = $("key-msg");
       if (!KEY_RE.test(v)) {
-        msg.textContent = "That does not look like a Gemini key. Keys are letters, digits, dashes and underscores, about 39 characters.";
+        msg.textContent = "That does not look like a Gemini key. Keys use letters, digits, dashes, underscores and dots, and are 20 to 128 characters.";
         return;
       }
       try {
