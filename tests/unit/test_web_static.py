@@ -127,3 +127,11 @@ def test_key_panel_sends_the_key_only_as_a_header_from_local_storage():
     assert "X-Gemini-Key" in JS and "localStorage" in JS and 'id="key-input"' in HTML
     assert 'type="password"' in HTML
     assert "aistudio.google.com/apikey" in JS
+
+
+def test_unanswered_card_offers_watch_in_user_workspaces():
+    """A "sources don't say" card in a writable workspace can be watched (the best use of Watch)."""
+    assert "actions(a, true)" in JS
+    assert "function actions(a, watchOnly)" in JS
+    assert "!state.ws.read_only" in JS  # never offered on the read-only built-in set
+    assert "!a.as_of" in JS  # not offered for a too-early as-of question

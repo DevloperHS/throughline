@@ -600,8 +600,11 @@
     const unverified = !abstain && a.citation_check && a.citation_check.passed === false;
     const card = h("article", { class: "card" + (abstain ? " card--abstain" : "") + (unverified ? " card--unverified" : ""), "aria-label": abstain ? "No answer" : "Answer" });
     card.append(h("p", { class: "card-q" }, "Question: ", h("strong", { text: a.question }), a.as_of ? ` (as of ${a.as_of})` : ""));
-    if (abstain) card.append(...abstainBody(a));
-    else card.append(...answeredBody(a, id, unverified));
+    if (abstain) {
+      card.append(...abstainBody(a));
+      // A question the sources cannot answer yet is the best one to watch.
+      if (!a.as_of && state.ws && !state.ws.read_only) card.append(actions(a, true));
+    } else card.append(...answeredBody(a, id, unverified));
     card.append(costFooter(a));
     return card;
   }
@@ -806,7 +809,7 @@
     );
   }
 
-  function actions(a) {
+  function actions(a, watchOnly) {
     const row = h("div", { class: "actions" });
     const watch = h("button", { type: "button", class: "btn", text: "Watch this question" });
     const brief = h("button", { type: "button", class: "btn", text: "Export brief" });
@@ -828,6 +831,10 @@
           state.watchesOk = true;
         }
       });
+    if (watchOnly) {
+      row.append(watch, h("span", { class: "muted small", text: "We will tell you when a new article can answer this." }));
+      return row;
+    }
     if (!a.ask_id) disable(brief, "Not saved yet");
     else
       brief.addEventListener("click", () => exportBrief({ ask_ids: [a.ask_id] }, brief, "Export brief"));
