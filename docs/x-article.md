@@ -10,7 +10,7 @@ I asked Throughline a simple question: "Is Sam Altman the CEO of OpenAI?"
 
 I had given it three articles from the week OpenAI's board removed him. It answered No. The board had ousted him, and it cited the 21 November TechCrunch article as its source. For those three articles, that is the right answer: they stop before his return on 22 November.
 
-I marked the question as watched and added another article, an Engadget piece from 30 November that refers to "OpenAI CEO Sam Altman". I refreshed. The answer changed to Yes. Throughline showed the old answer and the new one side by side and named the Engadget article as the cause.
+I marked the question as watched and added another article, the saved copy of TechCrunch's timeline of Altman's firing (dated 18 November in the dataset; the live page is gone, so I pasted the text). I refreshed. The answer changed to Yes, resting on an "agreement in principle" for his return. Throughline showed the old answer and the new one side by side and named that article as the cause.
 
 I should be straight about that second article. It is not a report announcing his return. It calls him CEO in passing, and the Yes rests on those passing mentions. We say so in the demo. I also added a different, later article from 18 December, and the answer correctly stayed No. The wording changed, the verdict did not, and Throughline did not report a change.
 

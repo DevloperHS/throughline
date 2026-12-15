@@ -31,31 +31,35 @@ article_count = 609
 min_published = "2023-09-26"
 max_published = "2023-12-25"
 
-# Example questions: one per type, drawn from MultiHopRAG.json with
-# throughline.ingest.corpus.select_examples(queries, seed=42): per type, candidates have a
-# question of at most 200 characters and a gold answer of at most 40 characters; the pick is
-# random.Random(f"{seed}:{type}").choice over candidates ordered by file index. They are
-# dataset questions, not a claim that the graph answers them yet.
-[workspace.examples]
-seed = 42
+# Example questions shown on the built-in workspace (D-210). They are picked, not tuned: the first
+# two are MultiHop-RAG questions (query_index is the position in MultiHopRAG.json) that the SQLite
+# graph answered with a passing citation check on a real run; the third is a hand-written
+# question about the same story (query_index = -1, no dataset gold answer); the fourth is an
+# off-topic question that shows the "sources don't say" answer (query_index = -1). The hosted copy
+# replays all four from cache/demo/ (docs/hosted-demo.md). They are not a claim about accuracy.
+[[workspace.examples.questions]]
+query_index = 2
+question_type = "inference_query"
+question = "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?"
+gold_answer = "Sam Altman"
 
 [[workspace.examples.questions]]
-query_index = 54
+query_index = 442
 question_type = "comparison_query"
-question = "Does the TechCrunch article on Israel's tech employees suggest a different scale of impact from the war on workforce mobilization compared to the TechCrunch article on GitLab's workforce reduction?"
+question = "Does the 'Fortune' article suggest that Sam Altman's prominence in the AI field is due to the impact of ChatGPT, while the 'TechCrunch' article implies a discrepancy in Altman's communication with the board, without attributing his prominence to ChatGPT?"
 gold_answer = "Yes"
 
 [[workspace.examples.questions]]
-query_index = 1394
-question_type = "inference_query"
-question = "What organization, founded in late 2015 and reported on by 'The Age', is also the subject of a 'TechCrunch' article discussing the launch of GPT-4 with vision and the GPT-4 Turbo API?"
-gold_answer = "OpenAI"
+query_index = -1
+question_type = "story_query"
+question = "Why did OpenAI's board fire Sam Altman in November 2023?"
+gold_answer = "Not consistently candid with the board (OpenAI's own stated reason)"
 
 [[workspace.examples.questions]]
-query_index = 2278
-question_type = "temporal_query"
-question = "After TechCrunch reported on Starz laying off more than 10% of its staff on September 28, 2023, did the same news source report a larger or smaller percentage of layoffs at Synapse on October 8, 2023?"
-gold_answer = "Larger"
+query_index = -1
+question_type = "unanswerable_query"
+question = "What is the best recipe for sourdough bread?"
+gold_answer = "Insufficient information (off-topic: the sources are news articles)"
 
 # The user workspace starts empty and writable; it has no example questions
 # (the UI shows "Add sources to start").

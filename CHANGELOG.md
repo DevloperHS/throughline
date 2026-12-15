@@ -33,3 +33,4 @@
 - feat(web): optional Outlet field in the paste form; benchmark table scrolls inside its own box below 600 px (D-172).
 - docs: `benchmark/` folder for reproduction (README, replay, sample and full-run wrappers in sh and ps1, copies of the results, stdlib `check_results.py`), technical walkthrough outline and submission checklist (#36).
 - feat(deploy): public hosted copy (D-180 to D-188): Dockerfile and first-start SQLite graph build, visitor key (`X-Gemini-Key`) and optional capped demo key, replay mode with `cache/demo/`, per-session private workspaces, rate and size limits, security headers, Hugging Face Space bundle script, `docs/deploy.md`, `docs/hosted-demo.md`, `scripts/share_live.ps1` (Refs #39).
+- fix(demo): replace the three hosted example questions with four that answer with passing citation checks (two dataset questions, one hand-written, one labelled off-topic abstain), rebuild `cache/demo/`, correct limits row 17 (D-210).

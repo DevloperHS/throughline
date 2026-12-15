@@ -1,4 +1,4 @@
-"""Build ``cache/demo/``: real stored replies for the built-in workspace's three example questions.
+"""Build ``cache/demo/``: real stored replies for the built-in workspace's example questions.
 
 Usage: ``python scripts/build_demo_cache.py --graph <graph.sqlite> [--max-calls 12]``
 

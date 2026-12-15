@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 from throughline.ingest.corpus import (
@@ -90,7 +89,9 @@ def test_select_examples_falls_back_to_shortest_when_nothing_is_short():
     assert select_examples(qs, seed=1, types=["temporal_query"])[0].text == "y" * 250
 
 
-def test_config_examples_match_selection_when_raw_data_present():
+def test_config_examples_match_the_dataset_when_raw_data_present():
+    """Dataset-derived examples (query_index >= 0) are the exact dataset question and gold answer;
+    hand-written ones use query_index -1 (D-210)."""
     import tomllib
 
     import pytest
@@ -100,9 +101,13 @@ def test_config_examples_match_selection_when_raw_data_present():
     if not raw.exists():
         pytest.skip("raw queries not downloaded")
     cfg = tomllib.loads((root / "config" / "workspaces.toml").read_text(encoding="utf-8"))
-    ex = cfg["workspace"][0]["examples"]
-    picked = select_examples(load_queries(raw), seed=ex["seed"])
-    assert [q.index for q in picked] == [q["query_index"] for q in ex["questions"]]
-    assert json.dumps([q.text for q in picked]) == json.dumps(
-        [q["question"] for q in ex["questions"]]
-    )
+    questions = cfg["workspace"][0]["examples"]["questions"]
+    by_index = {q.index: q for q in load_queries(raw)}
+    assert sum(q["query_index"] >= 0 for q in questions) >= 2
+    for q in questions:
+        if q["query_index"] < 0:
+            assert q["question_type"] in {"story_query", "unanswerable_query"}
+            continue
+        d = by_index[q["query_index"]]
+        assert q["question"] == d.text and q["gold_answer"] == d.answer
+        assert q["question_type"] == d.question_type

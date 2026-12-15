@@ -1,0 +1,9 @@
+{
+  "key": "327a62c7b46f36bb7b29d861b42b8035abcbdbaa45493769f9a588fb0761274b",
+  "text": "Sam Altman, as his departure follows a deliberative review process by the board, which concluded that he was not consistently candid in his communications with the board [1, 2].",
+  "tokens_in": 3750,
+  "tokens_out": 36,
+  "seconds": 0.8479714393615723,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}

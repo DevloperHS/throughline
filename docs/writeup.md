@@ -12,7 +12,7 @@ HydraDB (a local Docker node) stores the graph, one namespace per workspace. Sel
 
 ## What we proved
 
-- **The whole loop runs live.** On three real articles about the OpenAI board story, adding them took one extraction call and the question "Is Sam Altman the CEO of OpenAI?" was answered "No", with the 21 November article as the source. Adding an Engadget article from 30 November flipped the watched answer to "Yes", and the card named the article. The Yes rests on passing mentions, not an article announcing his return, so the demo says that.
+- **The whole loop runs live.** On three real articles about the OpenAI board story, adding them took one extraction call and the question "Is Sam Altman the CEO of OpenAI?" was answered "No", with the 21 November article as the source. Adding the saved copy of the TechCrunch timeline article (dataset date 18 November; the live page is gone, so it goes in as pasted text) flipped the watched answer to "Yes", and the card named the article. The Yes rests on an "agreement in principle" for him to return, not an article announcing that he returned, so the demo says that.
 - **It is cheap to build.** The 609-article graph took 213 LLM calls, 1.52M tokens in and 0.41M out, spend $0.00. The stock SelfGraph extraction would have needed an estimated 13,428 calls.
 - **Every number can be re-derived.** The committed model replies replay both systems with every provider call blocked: 0 calls, 0 mismatches on a clean clone.
 
