@@ -78,7 +78,7 @@ def assemble(ctx: Any, body: BriefBody) -> tuple[list[dict[str, Any]], dict[str,
     items: list[dict[str, Any]] = []
     for ask_id in dict.fromkeys(body.ask_ids):
         row = ctx.repo.get_ask(ask_id)
-        if row is None or row.workspace_id != body.workspace_id:
+        if row is None or row.workspace_id != body.workspace_id or not ctx.ask_visible(row):
             raise ApiError(404, "ask_not_found", "Unknown ask.")
         items.append({"question": row.question, "as_of": row.as_of, "answer": row.answer})
     for watch_id in dict.fromkeys(body.watch_ids):

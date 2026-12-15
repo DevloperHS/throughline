@@ -7,6 +7,7 @@ the UI polls ``GET /api/jobs/{id}`` or ``GET /api/workspaces/{id}/sources``.
 from __future__ import annotations
 
 import logging
+from dataclasses import replace
 from typing import Any
 
 from fastapi import APIRouter, Request
@@ -21,6 +22,7 @@ from throughline.ingest.pipeline import (
     parse_user_date,
     row_dict,
 )
+from throughline.ingest.quota import load_ingest_config
 from throughline.workspaces import Workspace
 
 log = logging.getLogger("throughline.api")
@@ -52,7 +54,11 @@ def service(request: Request) -> SourcesService:
     svc = getattr(app.state, "sources_service", None)
     if svc is None:
         ctx = app.state.ctx
-        svc = SourcesService(ctx.repo, ctx.client, ctx.pool.get)
+        config = None
+        cap = ctx.settings.effective_max_urls
+        if cap is not None:
+            config = replace(load_ingest_config(), max_urls_per_request=cap)
+        svc = SourcesService(ctx.repo, ctx.client, ctx.pool.get, config=config)
         svc.recover()
         app.state.sources_service = svc
     return svc
@@ -88,6 +94,7 @@ def _entry(svc: SourcesService, e: Any) -> dict[str, Any]:
 async def add_sources(workspace_id: str, body: SourcesBody, request: Request):
     svc = service(request)
     ws = _writable(request, workspace_id)
+    request.app.state.ctx.require_model()
     urls = [u for u in (body.urls or []) if u and u.strip()]
     items = [i.model_dump() for i in (body.text_items or [])]
     if not urls and not items:
@@ -120,9 +127,9 @@ async def add_sources(workspace_id: str, body: SourcesBody, request: Request):
 @router.get("/workspaces/{workspace_id}/sources")
 def list_sources(workspace_id: str, request: Request) -> dict[str, Any]:
     ctx = request.app.state.ctx
-    ctx.workspace(workspace_id)
+    ws = ctx.workspace(workspace_id)
     svc = service(request)
-    rows = ctx.repo.list_articles(workspace_id)
+    rows = ctx.repo.list_articles(ws.id)
     return {
         "items": [row_dict(r) for r in rows],
         "totals": svc.batch_totals(rows),
@@ -135,6 +142,7 @@ async def resume_sources(workspace_id: str, request: Request):
     """Process the rows waiting on quota, if there is quota now (refresh calls the same code)."""
     svc = service(request)
     ws = _writable(request, workspace_id)
+    request.app.state.ctx.require_model()
     waiting = len(svc.queued_rows(ws.id))
     job_id = svc.resume_queued(ws)
     return JSONResponse(status_code=202, content={"job_id": job_id, "queued": waiting})
@@ -142,7 +150,11 @@ async def resume_sources(workspace_id: str, request: Request):
 
 @router.get("/jobs/{job_id}")
 def get_job(job_id: int, request: Request) -> dict[str, Any]:
-    view = service(request).job_view(job_id)
+    svc = service(request)
+    job = svc.repo.get_job(job_id)
+    if job is not None:
+        request.app.state.ctx.workspace(job.workspace_id)  # 404 for another visitor's job
+    view = svc.job_view(job_id)
     if view is None:
         raise ApiError(404, "job_not_found", "Unknown job.")
     return view
@@ -152,6 +164,7 @@ def get_job(job_id: int, request: Request) -> dict[str, Any]:
 async def retry_source(article_id: int, request: Request):
     svc = service(request)
     row, ws = _article_ws(request, article_id)
+    request.app.state.ctx.require_model()
     if row.status not in (FAILED, QUOTA_WAIT):
         if row_dict(row)["date_edit_pending_rewrite"]:
             return JSONResponse(status_code=200, content=await svc.retry_rewrite(ws, row))
@@ -182,6 +195,8 @@ async def patch_source(article_id: int, body: PatchBody, request: Request) -> di
             raise ApiError(422, "invalid_date", "The date must be written YYYY-MM-DD.")
     if body.text is not None and len(body.text.strip()) < svc.config.min_paste_chars:
         raise ApiError(422, "text_too_short", "The pasted text is too short to read.")
+    if body.text is not None:
+        request.app.state.ctx.require_model()
     out: dict[str, Any] = row_dict(row)
     if when is not None:
         out = await svc.edit_date(ws, row, when)
@@ -200,7 +215,7 @@ def quota(request: Request) -> dict[str, Any]:
         meter = svc.meter
         queued = 0
         for w in request.app.state.ctx.repo.list_workspaces():
-            if w.kind == "user":
+            if w.kind == "user" and request.app.state.ctx.visible(w.id):
                 queued += len(svc.queued_rows(w.id))
         return meter.status(queued=queued)
     except ApiError:

@@ -236,3 +236,13 @@ Read-only. Reads `data/results/summary.csv` and `settings.json`; no model call, 
 ```
 
 `slice` is `overall`, `comparison_query`, `inference_query`, `temporal_query` or `null_query`; rows are ordered overall first, graph before vector. `honesty_note` is built from the stored numbers.
+
+## Hosted copy (D-180 to D-188)
+
+Only with `THROUGHLINE_HOSTED=1`. Every API response also carries `X-Content-Type-Options`, `Referrer-Policy` and a same-origin `Content-Security-Policy`.
+
+- **Key:** send `X-Gemini-Key: <key>` on any request that can need the model. A malformed value is 400 `invalid_key`. The key is used for that request only.
+- **Workspaces:** `GET /api/workspaces` returns the shared built-in workspace and the caller's own `user` workspace (id derived from the `tl_session` cookie). Any other workspace id, ask id, job id, source id or watch id answers 404. `my` and `demo` do not exist.
+- **Errors:** 403 `key_required` (no key anywhere and the request needs the model), 403 `watch_needs_own_workspace`, 413 `payload_too_large` (256 KB), 429 `rate_limited` (writes, `Retry-After`), 429 `demo_quota_reached`, 422 `too_many_urls` (5).
+- **Health:** adds `hosted` and `access: {mode: replay | demo_key | visitor_key, demo_quota, max_urls}`; `provider` is `{available, mode}` only.
+- **Ask cost:** a stored example served with no key has `cost.replayed: true` and `cost.source: "Replayed answer from the shipped cache"`.

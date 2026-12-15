@@ -29,6 +29,10 @@ We send one extraction call per article (three articles packed per call) instead
 
 The free tier shaped the design and cost us accuracy and time. The honest list is in [docs/limits.md](docs/limits.md): a 500-requests-a-day limit that left the benchmark partial, 74 "high demand" 503 errors during ingest, and HydraDB reads that make a graph answer about three times slower than the vector baseline at the median (11.86 s against 4.11 s).
 
+## Hosted demo
+
+Try it without installing anything: [add live URL]. With no key the three example questions replay stored answers; paste your own free Gemini key to ask your own questions and add sources. The hosted copy runs SelfGraph's SQLite backend (free hosts cannot run the HydraDB container); the benchmark and the demo ran on HydraDB 0.5.0. How to deploy it: [docs/deploy.md](docs/deploy.md); what visitors see: [docs/hosted-demo.md](docs/hosted-demo.md).
+
 ## Screenshots
 
 | | |

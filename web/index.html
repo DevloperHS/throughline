@@ -70,6 +70,20 @@
           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quota-meter"><span id="quota-fill"></span></div>
       </div>
     </section>
+    <section class="panel" id="key-panel" aria-labelledby="key-h">
+      <h2 id="key-h">Use your own free Gemini key</h2>
+      <p id="key-help" class="muted small"></p>
+      <form id="key-form" class="add-form">
+        <label for="key-input">Gemini API key</label>
+        <input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+        <div class="row">
+          <button type="submit" class="btn" id="key-save">Save key</button>
+          <button type="button" class="link" id="key-clear" hidden>Remove key</button>
+        </div>
+        <p id="key-msg" class="small" role="status"></p>
+        <p id="key-state" class="muted small"></p>
+      </form>
+    </section>
   </aside>
 
   <main id="main" class="main">
@@ -138,7 +152,9 @@
   </main>
 </div>
 
-<footer class="foot">Throughline <span id="version"></span> &middot; answers come only from the sources in the workspace</footer>
+<footer class="foot">Throughline <span id="version"></span> &middot; answers come only from the sources in the workspace
+  <p id="hosted-note" class="foot-note" hidden></p>
+</footer>
 
 <script src="app.js"></script>
 </body>

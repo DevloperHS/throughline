@@ -116,3 +116,14 @@ def test_favicon_and_title():
 
 def test_api_down_banner_and_retry_exist():
     assert 'id="banner-retry"' in HTML and "Cannot reach the Throughline server" in JS
+
+
+def test_no_inline_style_attributes_so_the_csp_can_forbid_them():
+    assert not re.search(r'\bstyle:\s*"', JS) and "style=" not in HTML
+    assert 'setAttribute("style"' not in JS
+
+
+def test_key_panel_sends_the_key_only_as_a_header_from_local_storage():
+    assert "X-Gemini-Key" in JS and "localStorage" in JS and 'id="key-input"' in HTML
+    assert 'type="password"' in HTML
+    assert "aistudio.google.com/apikey" in JS

@@ -337,6 +337,18 @@ class Repo:
     def list_workspaces(self) -> list[WorkspaceRow]:
         return self._many(WorkspaceRow, "SELECT * FROM workspace ORDER BY kind, id")
 
+    def delete_workspace(self, workspace_id: str) -> None:
+        """Remove a user workspace and every row that belongs to it (hosted janitor, D-187)."""
+        with self.db.connect() as conn:
+            conn.execute(
+                "DELETE FROM watch_check WHERE watch_id IN "
+                "(SELECT id FROM watch WHERE workspace_id = ?)",
+                (workspace_id,),
+            )
+            for table in ("watch", "ask_history", "job", "article"):
+                conn.execute(f"DELETE FROM {table} WHERE workspace_id = ?", (workspace_id,))
+            conn.execute("DELETE FROM workspace WHERE id = ? AND kind = 'user'", (workspace_id,))
+
     def update_workspace(self, workspace_id: str, **values: Any) -> bool:
         return self._update("workspace", "id", workspace_id, values)
 

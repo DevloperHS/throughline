@@ -236,6 +236,7 @@ class SourcesService:
         self.fetcher: Fetcher = fetcher or (lambda url: fetch_url(url, cache_dir=html_cache))
         self._candidates = candidates or find_candidates
         self._meter = meter
+        self._default_meter: QuotaMeter | None = None
         self.jobs = JobRunner(repo)
         self._extract_lock = asyncio.Lock()
         self._write_lock = asyncio.Lock()
@@ -246,14 +247,20 @@ class SourcesService:
     # --- wiring -----------------------------------------------------------------------------
     @property
     def meter(self) -> QuotaMeter:
-        if self._meter is None:
-            self._meter = QuotaMeter(
+        if self._meter is not None:  # injected (tests)
+            return self._meter
+        client = self.client_fn()
+        own = getattr(client, "meter", None)  # a visitor, demo or replay client carries its own
+        if own is not None:
+            return own
+        if self._default_meter is None:
+            self._default_meter = QuotaMeter(
                 self.repo,
-                self.client_fn(),
+                client,
                 self.config.daily_extraction_cap,
                 pack_size=self.config.pack_size,
             )
-        return self._meter
+        return self._default_meter
 
     def candidates(self, text: str) -> list[Candidate]:
         try:
@@ -480,6 +487,7 @@ class SourcesService:
             "daily_cap": "Daily extraction cap reached.",
             "provider_quota": "The model's daily request limit is reached.",
             "no_model": "No extraction model is configured.",
+            "demo_quota": "The shared demo quota for today is used up.",
         }.get(why or "", "Quota reached.")
         self.repo.update_article(
             row.id,
