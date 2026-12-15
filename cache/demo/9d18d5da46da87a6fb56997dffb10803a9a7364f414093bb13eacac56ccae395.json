@@ -1,0 +1,9 @@
+{
+  "key": "9d18d5da46da87a6fb56997dffb10803a9a7364f414093bb13eacac56ccae395",
+  "text": "Yes, in the year since Altman catapulted ChatGPT to global fame, he has become Silicon Valley’s sought-after voice on the promise and potential dangers of artificial intelligence [4]. Altman was not consistently candid in his communications with the board [1].",
+  "tokens_in": 4143,
+  "tokens_out": 51,
+  "seconds": 3.4201061725616455,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}

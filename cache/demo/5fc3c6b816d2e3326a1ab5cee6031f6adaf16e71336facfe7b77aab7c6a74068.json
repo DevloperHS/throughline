@@ -1,0 +1,9 @@
+{
+  "key": "5fc3c6b816d2e3326a1ab5cee6031f6adaf16e71336facfe7b77aab7c6a74068",
+  "text": "Altman wasn't consistently candid in his communications with other board members [1].",
+  "tokens_in": 4288,
+  "tokens_out": 17,
+  "seconds": 4.038572072982788,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}

@@ -121,14 +121,15 @@ def test_duplicate_workspace_id_rejected(tmp_path):
         load_workspaces(cfg)
 
 
-def test_real_config_loads_with_three_builtin_examples():
+def test_real_config_loads_with_four_builtin_examples():
     reg = load_workspaces()
     b = reg[BUILTIN_ID]
     assert b.read_only and b.namespace == "builtin_multihop"
     assert [e.question_type for e in b.examples] == [
-        "comparison_query",
         "inference_query",
-        "temporal_query",
+        "comparison_query",
+        "story_query",
+        "unanswerable_query",
     ]
     assert reg[USER_ID].examples == ()
 

@@ -1,0 +1,9 @@
+{
+  "key": "1fc43ef7d1102f07c6490233e496a6def3a3a6e965bab14de2eac8e2089bfede",
+  "text": "OpenAI's board fired Sam Altman because he wasn't consistently candid in his communications with other board members [1].",
+  "tokens_in": 4157,
+  "tokens_out": 25,
+  "seconds": 1.5467777252197266,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}

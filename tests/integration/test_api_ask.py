@@ -79,7 +79,7 @@ def test_workspaces_list_and_examples(api):
     assert set(rows) == {"builtin_multihop", "my", "demo"}
     b, m = rows["builtin_multihop"], rows["my"]
     assert b["read_only"] and b["kind"] == "builtin" and b["article_count"] > 0
-    assert len(b["examples"]) == 3 and set(b["examples"][0]) == {"question", "question_type"}
+    assert len(b["examples"]) == 4 and set(b["examples"][0]) == {"question", "question_type"}
     assert b["min_published"] and b["max_published"]
     assert not m["read_only"] and m["article_count"] == 0 and m["min_published"] is None
     assert "gold_answer" not in json.dumps(rows)
