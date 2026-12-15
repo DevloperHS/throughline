@@ -1,0 +1,132 @@
+THROUGHLINE DEMO: RECORDING SCRIPT (COMPOSIO STORY)
+Tested on https://throughline-ujsj.onrender.com/ on 2026-12-15.
+Plain text, safe to open in Notepad.
+
+HOW THIS WORKS
+Part 1: you record the SCREEN ONLY, silent, one clip per scene (S01 to S12). Follow the DO lines.
+Part 2: you record the VOICEOVER, reading only the SAY lines. Each SAY line has an ID (S03.2 means scene 3, sentence 2).
+Part 3: you send me the audio. I match each sentence to its scene and build the final video.
+
+Read the SAY lines exactly as written. Do not add words. If you fumble, pause, and say the sentence again from the start. I will cut the bad take.
+
+----------------------------------------------------------------
+BEFORE YOU RECORD
+----------------------------------------------------------------
+1. Use a fresh private window so "My workspace" starts empty.
+2. Open the site 5 minutes early. A sleeping free server takes about a minute to wake.
+3. Open /api/health. It should say "hosted": true.
+4. Browser zoom 100 percent. Window 1280 x 720 or 1920 x 1080. Hide bookmarks bar.
+5. Keep these two links ready in a notepad:
+   LINK A  https://metorial.com/blog/composio-security-incident-mcp-security
+   LINK B  https://material.security/resources/the-composio-breach-one-token-10242-doors
+6. Quota warning: the shared demo key allows 30 model calls per day for everyone. One full run costs about 3 to 6. Paste your own free Gemini key (box on the left, "Save key") before you record so you never hit the limit. Do not show the key on screen. Blur or crop that box.
+7. Do one dry run first. Then reload in a fresh private window for the real take.
+8. Do not run this the same hour as a recording if other people are testing the site.
+
+----------------------------------------------------------------
+THINGS I FOUND IN TESTING (read these)
+----------------------------------------------------------------
+- Refresh has TWO clicks. Click "Refresh", then click "Refresh now" on the confirmation.
+- After you switch to My workspace, the question box can still hold the last question. Click in the box, press Ctrl+A, then type the new one.
+- The built-in examples and the sourdough question were cached. They answer in about 4 seconds and cost 0 calls.
+- The answer card shows a small word "null" next to the "Using all articles" label. It is a cosmetic bug in the app. Do not point at it. Keep the mouse away from that spot.
+- Link B has no publish date, so the site labels it with today's date. Do not talk about its date. Do not say "published".
+- After Refresh, the new answer says "5,001 GitHub OAuth tokens were compromised and revoked". Say "tokens", not "connections".
+- The model words things slightly differently each time. The numbers stay the same.
+
+Measured waits (stay silent in the video, I will trim or speed them):
+  Example question: about 4 s
+  Sourdough: about 4 s
+  Add Link A: about 8 s
+  Ask the Composio question: about 15 to 25 s
+  Add Link B: about 8 s
+  Refresh: about 15 to 20 s
+
+----------------------------------------------------------------
+SCENES
+----------------------------------------------------------------
+
+S01  THE PROBLEM
+DO: Show the home page, default workspace. Do not click. Hold 8 seconds.
+SAY S01.1: "You ask the same question every week. Then one new article quietly changes the answer, and you miss it."
+SAY S01.2: "I'm Harsh. I built Throughline to watch those questions for you."
+
+S02  EVERY CLAIM HAS A SOURCE
+DO: Click the example "Why did OpenAI's board fire Sam Altman in November 2023?" Wait for the answer.
+DO: Slowly move the mouse to the small blue number next to the answer. Scroll down a little. Click "Show the passage" under source 1. Hold 3 seconds.
+SAY S02.1: "I click a question. Every claim gets a little number. That number is its source."
+SAY S02.2: "I open it, and I see the exact passage the answer came from."
+SAY S02.3: "No black box."
+
+S03  IT ADMITS WHAT IT DOES NOT KNOW
+DO: Scroll up. Click in the question box, Ctrl+A, type "What is the best recipe for sourdough bread?" Click Ask. Wait for the answer. Hold 3 seconds on "The sources don't say".
+SAY S03.1: "Now something silly. Sourdough bread, in a news database."
+SAY S03.2: "It doesn't make anything up. It says the sources don't cover it."
+SAY S03.3: "A wrong answer you trust is worse than no answer."
+
+S04  ADD MY OWN SOURCE
+DO: Switch the Workspace dropdown (top right) to "My workspace". Click the "Add sources" box. Paste LINK A. Click "Add sources". Wait until the source shows "Ready". Hold 2 seconds.
+SAY S04.1: "Now my own sources. A real story: the Composio security breach."
+SAY S04.2: "I paste one article. It reads the page once."
+SAY S04.3: "Cost to me: nothing. It runs on a free model."
+
+S05  ASK THE QUESTION
+DO: Click in the question box, Ctrl+A, type "How many GitHub connections were affected in the Composio breach?" Click Ask. Wait for the answer. Hold 3 seconds on "More than 5,000".
+SAY S05.1: "Here is my question."
+SAY S05.2: "From this one article, the answer is: more than 5,000."
+SAY S05.3: "A rough number, and it shows me where it came from."
+
+S06  WATCH THIS QUESTION
+DO: Scroll down to the buttons under the answer. Click "Watch this question". The button turns into "Watching". Hold 2 seconds.
+SAY S06.1: "This is what I built it for."
+SAY S06.2: "I tell it to watch this question. It goes on my watchlist."
+
+S07  A NEW ARTICLE ARRIVES
+DO: Scroll up. Click the "Add sources" box. Paste LINK B. Click "Add sources". Wait until both sources show "Ready" (2 sources, 2 ready). Hold 2 seconds.
+SAY S07.1: "Some time later, another outlet digs deeper and gives a more exact figure."
+SAY S07.2: "I add that article too."
+
+S08  REFRESH
+DO: Click the "Watchlist" tab. Hold 2 seconds. Click "Refresh". Hold 2 seconds on the confirmation. Click "Refresh now". Wait for the Changed card (about 15 to 20 seconds).
+SAY S08.1: "Now I open my watchlist."
+SAY S08.2: "One click, and it re-checks everything I am watching."
+
+S09  THE PAYOFF
+DO: Do not click. Let the "Changed" card sit on screen. Move the mouse slowly from the "Old answer" box to the "New answer" box. Hold 6 seconds.
+SAY S09.1: "And there it is. The answer changed."
+SAY S09.2: "Before: more than 5,000. Now: 5,001 tokens revoked."
+SAY S09.3: "And it names the article that changed it. This is the update I would have missed."
+
+S10  EXPORT
+DO: Click "Export brief" on the watched question. If a file downloads or a print page opens, show it for 3 seconds, then come back.
+SAY S10.1: "If I need to send this to someone, I export a brief."
+SAY S10.2: "The question, the answer, and every source quoted, with dates."
+
+S11  HOW IT WORKS
+DO: Scroll to the bottom of the page. Hold on the footer text that mentions SQLite and HydraDB for 6 seconds.
+SAY S11.1: "Under the hood it is built on HydraDB and SelfGraph, so every fact keeps its date."
+SAY S11.2: "One honest note: the live site runs on SQLite, because free hosts cannot run the HydraDB container."
+SAY S11.3: "My benchmark and local build ran on HydraDB."
+
+S12  BENCHMARK AND CLOSE
+DO: Click the "Benchmark" tab. Hold on the yellow "Read this first" box and the first table rows for 8 seconds. Then open the GitHub repo page for 4 seconds.
+SAY S12.1: "I also tested it against plain search on a public benchmark."
+SAY S12.2: "Overall it is roughly even. I will not claim more than the numbers show."
+SAY S12.3: "It is open source and free to run. Thanks for watching."
+
+----------------------------------------------------------------
+NUMBERS YOU MAY QUOTE (from the Benchmark tab)
+----------------------------------------------------------------
+Graph: 90 of 168 correct, 53.6 percent.
+Vector search: 80 of 169 correct, 47.3 percent.
+The gap is not statistically significant. Only 168 of 200 questions finished.
+Do NOT say the graph beats plain search.
+
+----------------------------------------------------------------
+IF SOMETHING BREAKS
+----------------------------------------------------------------
+- Spinner for over 60 seconds: reload, start the scene again.
+- "Free daily limit reached": paste your own Gemini key, then retry.
+- Link B stuck on "Fetching": wait 30 seconds, then reload and add it again.
+- Wording looks odd: leave it. Do not say it is wrong. The numbers are what matter.
+- Say "the answer changed". Never say "the sources disagree". The app does not detect conflicts.
