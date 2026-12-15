@@ -17,6 +17,7 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import sys
 import time
 from collections.abc import Sequence
@@ -114,6 +115,29 @@ def build_builtin_graph(data_dir: Path, *, quiet: bool = True) -> dict[str, Any]
     }
     ready.write_text(json.dumps(info), encoding="utf-8")
     info["already_built"] = False
+    return info
+
+
+def install_baked_graph(data_dir: Path, baked_dir: Path) -> dict[str, Any] | None:
+    """Copy a graph built at image build time into ``data_dir`` when it has none of its own.
+
+    Returns the ready info of the copied build, or None when nothing was copied (no baked graph,
+    or ``data_dir`` already holds a finished one, for example on a persistent volume). The copy is
+    written under a temporary name and renamed, so a stop in the middle never leaves a half file.
+    """
+    ready_src = baked_dir / READY_NAME
+    graph_src = baked_dir / GRAPH_NAME
+    if not (ready_src.is_file() and graph_src.is_file()):
+        return None
+    if (data_dir / READY_NAME).is_file() and (data_dir / GRAPH_NAME).is_file():
+        return None
+    data_dir.mkdir(parents=True, exist_ok=True)
+    tmp = data_dir / "graph.copying.sqlite"
+    shutil.copyfile(graph_src, tmp)
+    os.replace(tmp, data_dir / GRAPH_NAME)
+    shutil.copyfile(ready_src, data_dir / READY_NAME)
+    info = json.loads(ready_src.read_text(encoding="utf-8"))
+    info["from_baked"] = True
     return info
 
 

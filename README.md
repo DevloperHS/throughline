@@ -31,7 +31,7 @@ The free tier shaped the design and cost us accuracy and time. The honest list i
 
 ## Hosted demo
 
-Try it without installing anything: [add live URL]. With no key the four example questions replay stored answers; paste your own free Gemini key to ask your own questions and add sources. The hosted copy runs SelfGraph's SQLite backend (free hosts cannot run the HydraDB container); the benchmark and the demo ran on HydraDB 0.5.0. How to deploy it: [docs/deploy.md](docs/deploy.md); what visitors see: [docs/hosted-demo.md](docs/hosted-demo.md).
+Try it without installing anything: [add live URL]. With no key the four example questions replay stored answers; paste your own free Gemini key to ask your own questions and add sources. The hosted copy runs SelfGraph's SQLite backend (free hosts cannot run the HydraDB container); the benchmark and the demo ran on HydraDB 0.5.0. The planned host is Render's free web service (Hugging Face Docker Spaces need a PRO subscription); it sleeps after 15 idle minutes and wakes in about a minute. How to deploy it: [docs/deploy.md](docs/deploy.md); what visitors see: [docs/hosted-demo.md](docs/hosted-demo.md).
 
 ## Screenshots
 

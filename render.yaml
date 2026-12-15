@@ -1,0 +1,19 @@
+# Render Blueprint for the hosted copy. Field names checked against
+# https://render.com/docs/blueprint-spec on 2026-12-15. See docs/deploy.md.
+services:
+  - type: web
+    name: throughline
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: THROUGHLINE_HOSTED
+        value: "1"
+      - key: THROUGHLINE_DEMO_DAILY_CAP
+        value: "30"
+      # Optional secret. Render asks for it once when the Blueprint is created; leave it empty
+      # to run in replay mode (examples only, visitors paste their own key).
+      - key: THROUGHLINE_DEMO_KEY
+        sync: false
