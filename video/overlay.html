@@ -90,9 +90,9 @@ const builders={
   const L=path.getTotalLength();path.style.strokeDasharray=L;
   const sub=el('div','abs',{left:0,top:'700px',width:'1920px',textAlign:'center',fontSize:'34px',color:'#9db2c9',opacity:0},p);sub.textContent=it.sub||'';
   return t=>{const u=t-it.t0,d=it.t1-it.t0;if(u<0||u>d){p.style.display='none';return}p.style.display='block';
-   const inn=ease(u/.3),out=ease((u-(d-.3))/.3);p.style.transform='translateX('+(-1920*(1-inn)+1920*out)+'px)';
-   spans.forEach((s,i)=>{const a=easeOut((u-.2-i*.035)/.35);s.style.opacity=a;s.style.transform='translateY('+(1-a)*40+'px)'});
-   path.style.strokeDashoffset=L*(1-easeOut((u-.3)/.6));sub.style.opacity=ease((u-.55)/.3)}
+   const inn=ease(u/.25),out=ease((u-(d-.3))/.3);p.style.transform='translateX('+(-1920*(1-inn)+1920*out)+'px)';
+   spans.forEach((s,i)=>{const a=easeOut((u-.15-i*.025)/.22);s.style.opacity=a;s.style.transform='translateY('+(1-a)*40+'px)'});
+   path.style.strokeDashoffset=L*(1-easeOut((u-.4)/.6));sub.style.opacity=ease((u-.9)/.3)}
  },
  endcard(it){
   const p=el('div','abs wipe',{background:'linear-gradient(160deg,#0b121b 0%,#0e1621 55%,#13243a 100%)'});

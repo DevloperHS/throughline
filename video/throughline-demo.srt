@@ -14,173 +14,173 @@ Throughline watches those
 questions for you.
 
 4
-00:00:10,900 --> 00:00:13,859
+00:00:10,900 --> 00:00:13,609
 Here's a story from November 2023.
 
 5
-00:00:13,859 --> 00:00:17,160
+00:00:14,733 --> 00:00:18,034
 I paste three article links
 into an empty workspace.
 
 6
-00:00:17,160 --> 00:00:20,400
+00:00:18,034 --> 00:00:21,274
 Each one is read once,
 and written into a knowledge
 
 7
-00:00:20,400 --> 00:00:23,127
+00:00:21,274 --> 00:00:23,751
 graph on HydraDB, built with SelfGraph.
 
 8
-00:00:23,127 --> 00:00:27,245
+00:00:25,300 --> 00:00:29,417
 Every row shows its cost:
 under one model call, zero dollars.
 
 9
-00:00:27,800 --> 00:00:31,555
+00:00:30,900 --> 00:00:34,655
 If a link is paywalled, it says why,
 and lets me paste the text.
 
 10
-00:00:33,567 --> 00:00:37,236
+00:00:36,667 --> 00:00:40,336
 Now I ask: is Sam Altman
 the CEO of OpenAI?
 
 11
-00:00:39,567 --> 00:00:43,763
+00:00:42,667 --> 00:00:46,863
 From these three articles, the answer
 is no. He had just been fired.
 
 12
-00:00:43,763 --> 00:00:47,533
+00:00:46,863 --> 00:00:50,633
 Every claim has a numbered source,
 checked against its passage.
 
 13
-00:00:47,533 --> 00:00:49,005
+00:00:50,633 --> 00:00:52,105
 I'll watch this question.
 
 14
-00:00:49,600 --> 00:00:51,477
+00:00:52,700 --> 00:00:54,577
 Then a newer article arrives.
 
 15
-00:00:54,100 --> 00:00:59,092
-Its live page is gone, so I paste the saved
-copy, dated November eighteenth.
+00:00:57,200 --> 00:01:02,192
+Its live page is gone, so I paste
+the saved copy, dated November eighteenth.
 
 16
-00:01:00,667 --> 00:01:03,205
+00:01:03,767 --> 00:01:06,305
 It goes through the same reading
 step as any link.
 
 17
-00:01:04,200 --> 00:01:05,971
+00:01:07,300 --> 00:01:09,071
 Now I refresh the watchlist.
 
 18
-00:01:09,400 --> 00:01:13,283
+00:01:12,500 --> 00:01:16,383
 It tells me the cost first,
 then re-asks only the watched question.
 
 19
-00:01:17,300 --> 00:01:18,937
+00:01:20,400 --> 00:01:22,037
 The answer changed.
 
 20
-00:01:18,937 --> 00:01:21,136
+00:01:22,037 --> 00:01:24,236
 Before: no. After: yes.
 
 21
-00:01:21,136 --> 00:01:24,939
+00:01:24,236 --> 00:01:28,039
 The article reports an agreement
 in principle for him to return,
 
 22
-00:01:24,939 --> 00:01:29,024
+00:01:28,039 --> 00:01:32,124
 and Throughline shows exactly which
 article caused the change.
 
 23
-00:01:29,024 --> 00:01:32,288
+00:01:32,124 --> 00:01:35,388
 You don't re-read everything.
 You're told what moved, and why.
 
 24
-00:01:34,133 --> 00:01:38,627
+00:01:37,233 --> 00:01:41,727
 One click exports an evidence brief:
 the question, the old and new answers,
 
 25
-00:01:38,627 --> 00:01:42,283
+00:01:41,727 --> 00:01:45,383
 numbered sources with dates,
 and the article that changed it.
 
 26
-00:01:44,400 --> 00:01:47,451
+00:01:47,500 --> 00:01:50,551
 Past answers reopen instantly,
 with no new call.
 
 27
-00:01:47,967 --> 00:01:51,060
+00:01:51,067 --> 00:01:54,160
 Every answer shows its numbered
 sources and its cost.
 
 28
-00:01:52,100 --> 00:01:56,239
+00:01:55,200 --> 00:01:59,339
 Ask something the sources don't cover,
 and it says so, instead of guessing.
 
 29
-00:01:58,200 --> 00:02:00,717
+00:02:01,300 --> 00:02:03,817
 Slide the date back to see
 what was known then.
 
 30
-00:02:03,167 --> 00:02:06,729
+00:02:06,267 --> 00:02:09,829
 Before the first article, it says
 there is nothing to answer from.
 
 31
-00:02:09,033 --> 00:02:13,337
+00:02:12,133 --> 00:02:16,437
 Does it answer well? We tested it
 on a public multi-hop benchmark.
 
 32
-00:02:13,337 --> 00:02:17,811
+00:02:16,437 --> 00:02:20,911
 The free quota ran out at one hundred
 sixty-eight of two hundred questions.
 
 33
-00:02:17,811 --> 00:02:20,749
+00:02:20,911 --> 00:02:23,849
 The graph got ninety right,
 vector search eighty.
 
 34
-00:02:20,749 --> 00:02:24,881
+00:02:23,849 --> 00:02:27,981
 That gap is not statistically significant,
 so we don't claim a win.
 
 35
-00:02:24,881 --> 00:02:28,203
+00:02:27,981 --> 00:02:31,303
 On time-based questions,
 the graph lost by one.
 
 36
-00:02:28,203 --> 00:02:30,806
+00:02:31,303 --> 00:02:33,906
 Every number reruns from the repository.
 
 37
-00:02:31,306 --> 00:02:35,289
+00:02:34,406 --> 00:02:38,389
 Throughline is for people who check
 the same questions every week.
 
 38
-00:02:35,289 --> 00:02:38,163
+00:02:38,389 --> 00:02:41,263
 It runs on free tiers, for zero dollars.
 
 39
-00:02:38,163 --> 00:02:41,129
+00:02:41,263 --> 00:02:44,229
 The code, the benchmark and
 the limits are on GitHub.
 

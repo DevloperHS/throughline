@@ -1,6 +1,6 @@
 # Throughline launch video: sources
 
-Everything needed to rebuild the 2:45 film. Rendered files (mp4, webm, wav, models, overlay frames) are not committed; see `.gitignore`.
+Everything needed to rebuild the 2:48 film. Rendered files (mp4, webm, wav, models, overlay frames) are not committed; see `.gitignore`.
 
 ## What is real and what is edited
 
@@ -8,6 +8,7 @@ Everything needed to rebuild the 2:45 film. Rendered files (mp4, webm, wav, mode
 - The flip is real. Before the saved article was added the answer was "No, Sam Altman was ousted as OpenAI's CEO." After it: "Yes, OpenAI revealed that it and Altman have reached an agreement in principle for him to return as the company's CEO." The Changed card shows old no, new yes and Caused by (the pasted TechCrunch timeline, 2023-11-18).
 - The live TechCrunch timeline URL really failed to fetch (404), so the dataset copy of the article was pasted through "Paste text instead". The video labels this.
 - Edits: waits are cut or sped up (each such span carries the label "Waits shortened. Free tier, real time 7 to 40 s per step."), spans are retimed to the narration, and pushes and zooms are applied in the page (CSS) during the take or as a slow push on the cold-open still. No UI text is edited.
+- The cold open holds the Changed card (slow push) until the narrator says the product name; the title reveal lands on that word and holds until the next sentence, then wipes to the app.
 - Overlays (labels, callout tags, the benchmark counters, the No to Yes chip, chapter pips, wipes, title and end card) are motion graphics drawn on top of the real screens and never replace them. The benchmark numbers on the counters are those printed by the app's own Benchmark tab.
 - The exported brief is shown in a plain file viewer injected into the page; its text is the real downloaded `brief.md`.
 - The as-of slider example lands on 2023-11-17, before the first article, so the app (correctly) abstains with zero model calls. The film says so.
@@ -43,6 +44,6 @@ Files: `narration.py` (sentences and the six exact labels), `narration.md` (gene
 
 ## Verification numbers (final render)
 
-- Duration 165.3 s (2:45), 1920x1080, H.264 yuv420p 30 fps, AAC 48 kHz.
+- Duration 168.4 s (2:48), 1920x1080, H.264 yuv420p 30 fps, AAC 48 kHz.
 - Integrated loudness -14.5 LUFS, true peak -1.2 dBTP, digital silence between sentences (no noise).
-- SRT: 39 cues, at most 2 lines and 43 characters per line, mean 15.6 and max 19.3 characters per second.
+- SRT: 39 cues, at most 2 lines and 42 characters per line, mean 15.7 and max 19.3 characters per second.

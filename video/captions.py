@@ -78,6 +78,15 @@ def chunk_sentence(text: str, maxc: int = 42) -> list[str]:
             chunks.append(line)
             continue
         a, b = _split_even(g, 2)[:2] if len(_split_even(g, 2)) > 1 else (g, [])
+        la, lb = " ".join(a).replace(NB, " "), " ".join(b).replace(NB, " ")
+        if max(len(la), len(lb)) > maxc:  # rebalance: split where the longer line is shortest
+            best = min(
+                range(1, len(g)),
+                key=lambda k: max(
+                    len(" ".join(g[:k]).replace(NB, " ")), len(" ".join(g[k:]).replace(NB, " "))
+                ),
+            )
+            a, b = g[:best], g[best:]
         chunks.append(" ".join(a) + "\n" + " ".join(b))
     return [c.replace(NB, " ") for c in chunks]
 

@@ -24,7 +24,7 @@ from captions import timed_chunks, write_ass, write_srt  # noqa: E402
 from narration import LABELS, SENTENCES  # noqa: E402
 
 FPS = 30
-COLD = 3.9  # cold open length (s)
+COLD = 10.8  # cold open + title length (s); recomputed per plan from the narration timings
 APP_H = 918
 
 NVENC = [
@@ -63,9 +63,9 @@ NVENC_HQ = [
 # Plan: contiguous spans of the take. (to_event, mode, value, flags). mode "x" = playback speed, "d" = fixed dest seconds.
 # Waits (real model/network time) are the only spans sped up beyond 1.5x, and each gets label (a).
 PLAN = [
-    ("B2_ws_selected", "x", 0.9, ""),
-    ("B2_empty_hold_end", "x", 0.9, ""),
-    ("B2_urls_pasted", "x", 0.9, ""),
+    ("B2_ws_selected", "x", 1.0, ""),
+    ("B2_empty_hold_end", "d", 1.2, ""),
+    ("B2_urls_pasted", "x", 1.2, ""),
     ("B2_add_clicked", "x", 1.0, ""),
     ("wait_end:add3", "d", 6.2, "wait"),
     ("B2_cost_zoom_start", "x", 1.4, ""),
@@ -123,7 +123,7 @@ PLAN = [
 # Sentence anchors: (event, offset) puts the sentence at dest(event)+offset; None chains after the previous one.
 ANCH = {
     "b1a": ("abs", 0.4),
-    "b2a": ("B2_empty_hold_end", -1.2),
+    "b2a": ("load_done", 0.1),
     "b2b": ("B2_urls_pasted", 0.2),
     "b2c": ("B2_add_clicked", 0.3),
     "b2d": ("B2_cost_zoom_start", 0.2),
@@ -199,13 +199,28 @@ class Plan:
                 return da + (t - a) * (db - da) / (b - a)
         raise KeyError(boxname)
 
+    def word_onset(self):
+        """Time (s) at which the narrator starts saying the product name (first word of sentence b1c)."""
+        a, sr = sf.read(self.wav / "b1c.wav", dtype="float32")
+        idx = np.nonzero(np.abs(a) > 0.02)[0]
+        lead = float(idx[0]) / sr if len(idx) else 0.0
+        s3 = 0.4 + self.timings["b1a"]["dur"] + 0.25 + self.timings["b1b"]["dur"] + 0.25
+        return s3 + lead
+
+    def title_end(self):
+        """The title is held until just before the sentence after the product name starts."""
+        s3 = 0.4 + self.timings["b1a"]["dur"] + 0.25 + self.timings["b1b"]["dur"] + 0.25
+        s4 = s3 + self.timings["b1c"]["dur"] + 0.4
+        return round((s4 - 0.1) * FPS) / FPS
+
     def build_spans(self):
         spans = []  # (src_a, src_b, dest_a, dest_b)
         # cold open: the settled Changed card at the end of the hold
         he = self.ev["B4_hold_end"]
-        self.cold = (he - COLD, he)
+        self.cold_len = self.title_end()
+        self.cold = (he - self.cold_len, he)
         prev = "load_done"
-        dest = COLD
+        dest = self.cold_len
         frames_dest = round(dest * FPS)
         for to, mode, val, flag in PLAN:
             a, b = self.ev[prev], self.ev[to]
@@ -291,8 +306,8 @@ class Plan:
         items.append(
             {
                 "type": "title",
-                "t0": COLD - 0.6,
-                "t1": COLD + 0.8,
+                "t0": round(self.word_onset() - 0.25, 3),
+                "t1": round(self.cold_len + 0.3, 3),
                 "sub": "Ask. Watch. Know what changed.",
             }
         )
@@ -593,7 +608,7 @@ def stage_base(take, bld, wav):
             str(fr),
         ]
     )
-    nfr = round(COLD * FPS)
+    nfr = round(P.cold_len * FPS)
     cold = segdir / "00_cold.mp4"
     run(
         [
