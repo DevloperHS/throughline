@@ -98,6 +98,7 @@ def test_hosted_registry_has_no_shared_writable_workspaces():
 # --- keys ---------------------------------------------------------------------------------
 def test_key_format_and_hash_are_one_way():
     assert valid_key(KEY_A) and not valid_key("short") and not valid_key("a b" * 10)
+    assert valid_key("AQ.Ab8" + "x" * 40 + "." + "y" * 8)  # newer keys contain dots
     assert not valid_key("x" * 20 + "\n")
     assert KEY_A not in key_hash(KEY_A) and key_hash(KEY_A) != key_hash(KEY_B)
     assert ip_hash("1.2.3.4", b"s1") != ip_hash("1.2.3.4", b"s2")

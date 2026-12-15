@@ -8,7 +8,7 @@ import re
 import secrets
 
 KEY_HEADER = "x-gemini-key"
-_KEY_RE = re.compile(r"^[A-Za-z0-9_\-]{20,128}$")
+_KEY_RE = re.compile(r"^[A-Za-z0-9_.\-]{20,128}$")
 # Google API keys start with AIza; the pattern is only a safety net for log lines.
 _REDACT_RE = re.compile(r"AIza[0-9A-Za-z_\-]{20,}")
 REDACTED = "[redacted]"
