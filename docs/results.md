@@ -86,6 +86,8 @@ What it does not show:
 - **Scoring is automatic and strict on yes/no.** An answer must start with yes or no for comparison and temporal questions, and a few gold answers are comparison words (Before, Larger) the prompt does not ask for, which costs both systems equally. A correct answer in other words counts as wrong. Both systems also abstain on about half of all questions, and an abstain on an answerable question is scored wrong.
 - **Dataset limits.** MultiHop-RAG has no official train and test split; the sample is a seeded stratified draw from the single dataset (D-070).
 
+The [`benchmark/`](../benchmark/) folder collects this report's reproduction steps, wrapper scripts and copies of these result files in one place (the harness code stays in `src/throughline/eval/`).
+
 ## Files
 
 - `data/results/questions.csv`: one row per question and system (400 rows, 63 of them `not_run` quota errors, kept on purpose).

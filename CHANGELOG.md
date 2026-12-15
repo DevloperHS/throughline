@@ -31,3 +31,4 @@
 - fix(watch): a verdict that changes kind between checks (yes/no, entity, text) is no longer reported as changed; the check is stored `needs_review` with a plain note and the UI shows an amber "Answer form changed, review" chip; abstain against an answer is still a change (D-170).
 - feat(config): second writable "Demo workspace" (`demo`, namespace `user_demo`) for recording the demo; demo script and README updated (D-171).
 - feat(web): optional Outlet field in the paste form; benchmark table scrolls inside its own box below 600 px (D-172).
+- docs: `benchmark/` folder for reproduction (README, replay, sample and full-run wrappers in sh and ps1, copies of the results, stdlib `check_results.py`), technical walkthrough outline and submission checklist (#36).
