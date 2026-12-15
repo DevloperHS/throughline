@@ -55,9 +55,26 @@
   const num = (n) => Number(n || 0).toLocaleString("en-US");
   const secs = (n) => (Number(n) || 0).toFixed(1);
 
+  /* The visitor's own Gemini key lives in this browser only (localStorage) and travels in the
+     X-Gemini-Key header of requests that can need the model. The server never stores it. */
+  const KEY_STORE = "tl_gemini_key";
+  const KEY_RE = /^[A-Za-z0-9_-]{20,128}$/;
+  function getKey() {
+    try {
+      const k = localStorage.getItem(KEY_STORE);
+      return k && KEY_RE.test(k) ? k : "";
+    } catch (e) {
+      return "";
+    }
+  }
   async function api(path, opts) {
     try {
-      const r = await fetch(path, opts);
+      const o = Object.assign({}, opts || {});
+      const k = getKey();
+      if (k && o.method && o.method.toUpperCase() !== "GET" && !path.startsWith("/api/brief")) {
+        o.headers = Object.assign({}, o.headers, { "X-Gemini-Key": k });
+      }
+      const r = await fetch(path, o);
       let data = null;
       const ct = r.headers.get("content-type") || "";
       if (ct.includes("json")) {
@@ -107,7 +124,63 @@
       banner("");
     }
     renderQuota();
+    renderAccess();
     return true;
+  }
+
+  /* ---------- hosted copy: access notes and the visitor key panel ---------- */
+  const HOSTED_NOTE =
+    "This hosted copy uses SelfGraph's SQLite backend because free hosts cannot run the HydraDB container; the benchmark and demo ran on HydraDB 0.5.0. See README to run with HydraDB.";
+  function renderAccess() {
+    const hd = state.health || {};
+    const note = $("hosted-note");
+    note.hidden = !hd.hosted;
+    note.textContent = hd.hosted ? HOSTED_NOTE : "";
+    const mode = hd.access && hd.access.mode;
+    const have = !!getKey();
+    $("key-clear").hidden = !have;
+    const st = $("key-state");
+    if (have) st.textContent = "Your key is saved in this browser and will be used for your questions.";
+    else if (mode === "replay") st.textContent = "No key is set. The example questions replay stored answers; asking your own questions or adding sources needs a key.";
+    else if (mode === "demo_key") {
+      const q = hd.access.demo_quota;
+      st.textContent = `No key is set. A small shared demo quota is used${q ? ` (${num(q.used)} of ${num(q.cap)} calls today)` : ""}; paste your own key to avoid the limit.`;
+    } else st.textContent = "";
+  }
+  function bindKeyPanel() {
+    const help = $("key-help");
+    help.textContent = "";
+    help.append(
+      "Asking your own questions and adding sources needs a language model. Google gives anyone a free key (a Google sign-in, no card): ",
+      h("a", { href: "https://aistudio.google.com/apikey", target: "_blank", rel: "noopener noreferrer", text: "get one in Google AI Studio" }),
+      ". Paste it here. It stays in this browser only, is sent with the requests that need the model, and the server never stores or logs it.",
+    );
+    $("key-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = $("key-input").value.trim();
+      const msg = $("key-msg");
+      if (!KEY_RE.test(v)) {
+        msg.textContent = "That does not look like a Gemini key. Keys are letters, digits, dashes and underscores, about 39 characters.";
+        return;
+      }
+      try {
+        localStorage.setItem(KEY_STORE, v);
+        msg.textContent = "Saved in this browser.";
+      } catch (err) {
+        msg.textContent = "This browser would not save the key (private mode?). Reload and paste it again when needed.";
+      }
+      $("key-input").value = "";
+      renderAccess();
+    });
+    $("key-clear").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(KEY_STORE);
+      } catch (err) {
+        /* nothing stored */
+      }
+      $("key-msg").textContent = "Key removed from this browser.";
+      renderAccess();
+    });
   }
 
   async function loadWorkspaces() {
@@ -375,8 +448,9 @@
       msg.textContent = bad.length ? `"${bad[0].slice(0, 40)}" is not a web link. Links start with http:// or https://.` : "Paste at least one link.";
       return;
     }
-    if (urls.length > 25) {
-      msg.textContent = "You can add up to 25 links at a time.";
+    const maxUrls = (state.health && state.health.access && state.health.access.max_urls) || 25;
+    if (urls.length > maxUrls) {
+      msg.textContent = `You can add up to ${maxUrls} links at a time.`;
       return;
     }
     $("add-btn").disabled = true;
@@ -606,7 +680,7 @@
     out.push(top);
     const since = sinceNote(a);
     if (since) out.push(since);
-    out.push(h("h2", { class: "sr-only", tabindex: "-1", "data-focus": "1", style: "position:absolute;left:-9999px", text: "Answer" }));
+    out.push(h("h2", { class: "sr-only", tabindex: "-1", "data-focus": "1", text: "Answer" }));
     out.push(h("p", { class: "answer" }, renderMarked(a.answer || "", id)));
     if (unverified) out.push(problemsBox(cc.problems || []));
 
@@ -715,7 +789,7 @@
     if (!srcs.length) return h("p", { class: "muted", text: "No sources." });
     return h(
       "ol",
-      { class: "sources", style: "list-style:none;padding:0" },
+      { class: "sources" },
       srcs.map((s) =>
         h(
           "li",
@@ -822,7 +896,8 @@
       tip(`${secs(c.seconds)} s`, "Total time from asking to answer."),
     ];
     if (c.model) bits.push(sep(), h("span", { text: c.model }));
-    if (c.cache_hit) bits.push(sep(), tip("cached", "This exact request was answered before, so the model was not called again."));
+    if (c.replayed) bits.push(sep(), tip("Replayed answer from the shipped cache", "No model key is set here, so this stored answer from the shipped cache was replayed. Nothing was sent to a model."));
+    else if (c.cache_hit) bits.push(sep(), tip("cached", "This exact request was answered before, so the model was not called again."));
     bits.push(sep(), h("span", { text: list }));
     const foot = h("div", { class: "cost" }, h("div", null, bits), howDetails(a));
     return foot;
@@ -1062,7 +1137,7 @@
   }
 
   async function checkView(c) {
-    const box = h("div", { class: "watch-item", style: "margin-top:.6rem" });
+    const box = h("div", { class: "watch-item watch-item--gap" });
     const q = c.question || (c.watch_id ? `Watch ${c.watch_id}` : "Watched question");
     box.append(h("strong", { text: q }), " ", h("span", { class: "chip" + (c.status === "needs_review" ? " review" : c.changed ? " quota_wait" : " ready"), text: c.status === "needs_review" ? "Answer form changed, review" : c.status === "quota_wait" || c.status === "not_checked" || c.status === "not_checked_quota" ? "Not checked yet" : c.status === "error" ? "Check failed" : c.changed ? "Changed" : "Unchanged" }));
     if (c.changed && c.diff) {
@@ -1210,6 +1285,7 @@
   }
 
   bind();
+  bindKeyPanel();
   updateCount();
   init();
 })();

@@ -1,0 +1,9 @@
+{
+  "key": "3fba12120f35fc6786fef22e264283f7a6e79463d02699b2684cda79cf1b24ac",
+  "text": "Starz is laying off more than 10% of its staff [2]. Synapse confirmed October 6 that it had laid off 86 people, about 40% of the a16z-backed fintech company [3].",
+  "tokens_in": 3734,
+  "tokens_out": 51,
+  "seconds": 1.4305431842803955,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}

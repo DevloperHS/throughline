@@ -1,0 +1,298 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "answers": [
+    {
+      "question": "Does the TechCrunch article on Israel's tech employees suggest a different scale of impact from the war on workforce mobilization compared to the TechCrunch article on GitLab's workforce reduction?",
+      "workspace_id": "builtin_multihop",
+      "as_of": null,
+      "known_at": null,
+      "generated_at": "2026-12-15T05:35:29+00:00",
+      "state": "abstain",
+      "answer": null,
+      "verdict": {
+        "kind": "abstain",
+        "value": "abstain"
+      },
+      "path": [],
+      "path_truncated": false,
+      "path_all": [],
+      "path_reason": null,
+      "sources": [],
+      "citation_check": {
+        "passed": true,
+        "problems": [],
+        "retried": false,
+        "checked": false
+      },
+      "answerable_verdict": null,
+      "abstain": {
+        "reason": "insufficient_information",
+        "message": "Insufficient information in these sources.",
+        "missing_terms": [
+          "suggest",
+          "different",
+          "mobilization"
+        ],
+        "missing": [
+          "suggest",
+          "different",
+          "mobilization"
+        ],
+        "related": [
+          {
+            "title": "A comprehensive list of 2023 tech layoffs",
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2023/09/28/tech-layoffs-2023-list/",
+            "published_at": "2023-09-28T20:04:20+00:00"
+          },
+          {
+            "title": "Palestine’s growing tech industry has been literally blown apart by Israel’s war on Hamas",
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2023/10/14/palestine-tech-industry-hamas-israel-war/",
+            "published_at": "2023-10-14T07:46:27+00:00"
+          },
+          {
+            "title": "Israel’s startup ecosystem: down but not out",
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2023/10/13/israels-startup-ecosystem-down-but-not-out/",
+            "published_at": "2023-10-13T19:10:07+00:00"
+          }
+        ],
+        "note": null
+      },
+      "cost": {
+        "calls": 1,
+        "tokens_in": 4667,
+        "tokens_out": 3,
+        "seconds": 5.875,
+        "llm_seconds": 1.216,
+        "cache_hit": false,
+        "spent_usd": 0.0,
+        "list_price_usd": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "answer.v1"
+      },
+      "evidence_hash": "e3a2279636d692db04c31601479ad921c9473e3ca0c24738aad3c6b81b949fd0",
+      "evidence_urls": [
+        "https://en.globes.co.il/en/article-1001464023#utm_source=RSS",
+        "https://fortune.com/2023/11/05/when-will-robots-replace-humans-startups-elon-musk-humanoids-optimus/",
+        "https://techcrunch.com/2023/09/28/tech-layoffs-2023-list/",
+        "https://techcrunch.com/2023/10/08/heres-how-rainforest-an-atlanta-fintech-startup-and-stripe-rival-aims-to-win-over-software-companies/",
+        "https://techcrunch.com/2023/10/13/israels-startup-ecosystem-down-but-not-out/",
+        "https://techcrunch.com/2023/10/14/palestine-tech-industry-hamas-israel-war/",
+        "https://techcrunch.com/2023/10/28/2620382/",
+        "https://techcrunch.com/2023/10/30/5-things-we-learned-so-far-about-the-google-antitrust-case/",
+        "https://techcrunch.com/2023/11/13/more-from-the-us-v-google-trial-vertical-search-pre-installs-and-the-case-of-firefox-yahoo/",
+        "https://techcrunch.com/2023/11/15/meta-seeks-legislation-that-would-require-parents-to-approve-teens-app-downloads/",
+        "https://www.engadget.com/best-amazon-prime-day-headphone-deals-104130119.html?src=rss",
+        "https://www.engadget.com/best-black-friday-headphone-deals-from-sony-apple-bose-beats-143056062.html?src=rss",
+        "https://www.engadget.com/the-best-apple-cyber-monday-deals-of-2023-save-on-airpods-ipads-apple-watches-and-more-100030003.html?src=rss",
+        "https://www.essentiallysports.com/nascar-news-nascar-might-have-just-saved-themselves-with-the-seven-point-seven-billion-dollar-media-rights-deal/",
+        "https://www.independent.co.uk/life-style/history-of-thanksgiving-americans-b2445625.html",
+        "https://www.polygon.com/23923506/sports-streamers-twitch-ufc-nba-nfl-broadcast-rights-streaming",
+        "https://www.polygon.com/23934751/black-friday-cyber-monday-2023-time-price-matching-returns",
+        "https://www.polygon.com/23945686/concert-movies-fandom-taylor-swift-bts-beyonce",
+        "https://www.theverge.com/2023/10/25/23931833/spotify-efficient-daniel-ek-rogan-cooper-ai",
+        "https://www.theverge.com/21539047/best-amazon-kindle-deals",
+        "https://www.theverge.com/23969272/black-friday-cyber-monday-tech-deals-verge-staff-favorites",
+        "https://www.theverge.com/23989893/amazon-echo-frames-review-alexa-carrera-cruiser-smart-glasses",
+        "https://www.wired.com/story/midweek-deals-october-19-2023/"
+      ],
+      "context": {
+        "retrieved": 147,
+        "usable": 67,
+        "shown": 40,
+        "est_tokens": 3999
+      },
+      "error": null,
+      "example": {
+        "question_type": "comparison_query",
+        "gold_answer": "Yes"
+      }
+    },
+    {
+      "question": "What organization, founded in late 2015 and reported on by 'The Age', is also the subject of a 'TechCrunch' article discussing the launch of GPT-4 with vision and the GPT-4 Turbo API?",
+      "workspace_id": "builtin_multihop",
+      "as_of": null,
+      "known_at": null,
+      "generated_at": "2026-12-15T05:35:35+00:00",
+      "state": "abstain",
+      "answer": null,
+      "verdict": {
+        "kind": "abstain",
+        "value": "abstain"
+      },
+      "path": [],
+      "path_truncated": false,
+      "path_all": [],
+      "path_reason": null,
+      "sources": [],
+      "citation_check": {
+        "passed": true,
+        "problems": [],
+        "retried": false,
+        "checked": false
+      },
+      "answerable_verdict": null,
+      "abstain": {
+        "reason": "insufficient_information",
+        "message": "Insufficient information in these sources.",
+        "missing_terms": [
+          "founded",
+          "2015",
+          "subject"
+        ],
+        "missing": [
+          "founded",
+          "2015",
+          "subject"
+        ],
+        "related": [
+          {
+            "title": "ChatGPT: Everything you need to know about the AI-powered chatbot",
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2023/09/28/chatgpt-everything-to-know-about-the-ai-chatbot/",
+            "published_at": "2023-09-28T20:03:39+00:00"
+          },
+          {
+            "title": "OpenAI hosts a dev day, TechCrunch reviews the M3 iMac and MacBook Pro, and Bumble gets a new CEO",
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2023/11/11/openai-hosts-a-dev-day-techcrunch-reviews-the-m3-imac-and-macbook-air-and-bumble-gets-a-new-ceo/",
+            "published_at": "2023-11-11T21:15:53+00:00"
+          },
+          {
+            "title": "Early impressions of Google’s Gemini aren’t great",
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2023/12/07/early-impressions-of-googles-gemini-arent-great/",
+            "published_at": "2023-12-07T16:12:30+00:00"
+          }
+        ],
+        "note": null
+      },
+      "cost": {
+        "calls": 1,
+        "tokens_in": 4355,
+        "tokens_out": 3,
+        "seconds": 2.347,
+        "llm_seconds": 1.09,
+        "cache_hit": false,
+        "spent_usd": 0.0,
+        "list_price_usd": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "answer.v1"
+      },
+      "evidence_hash": "db360d54d23a52a1d596e4d838e4a943f11bf6983e75a6e9bf5c0c6a9e7c0866",
+      "evidence_urls": [
+        "https://seekingalpha.com/news/4038301-check-point-sees-fantastic-year-ahead-even-as-rival-report-disappointing-billings?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+        "https://techcrunch.com/2023/09/26/palo-alto-networks-dig-talon/",
+        "https://techcrunch.com/2023/09/28/chatgpt-everything-to-know-about-the-ai-chatbot/",
+        "https://techcrunch.com/2023/10/02/tiktok-republican-social-media-campaign-struggle-vivek-ramaswamy/",
+        "https://techcrunch.com/2023/10/24/pebble-the-twitter-alternative-previously-known-as-t2-is-closing-down/",
+        "https://techcrunch.com/2023/10/25/amazon-brings-conversational-ai-to-kids-with-launch-of-explore-with-alexa/",
+        "https://techcrunch.com/2023/10/25/twitchcon-2023-was-better-than-last-year-but-everyone-hated-las-vegas/",
+        "https://techcrunch.com/2023/11/06/daye-sti-testing/",
+        "https://techcrunch.com/2023/11/11/openai-hosts-a-dev-day-techcrunch-reviews-the-m3-imac-and-macbook-air-and-bumble-gets-a-new-ceo/",
+        "https://techcrunch.com/2023/11/27/meta-turned-a-blind-eye-to-kids-on-its-platforms-for-years-unredacted-lawsuit-alleges/",
+        "https://techcrunch.com/2023/11/30/one-year-later-chatgpt-is-still-alive-and-kicking/",
+        "https://techcrunch.com/2023/12/07/early-impressions-of-googles-gemini-arent-great/",
+        "https://techcrunch.com/2023/12/11/eu-ai-act-gpai-rules-evolve/",
+        "https://techcrunch.com/2023/12/18/flipboard-becomes-a-federated-app-with-support-for-activitypub/",
+        "https://www.foxnews.com/entertainment/arnold-schwarzenegger-reese-witherspoon-parent-with-tough-love-learning-from-failure",
+        "https://www.polygon.com/diablo-4-guides/23653283/sorcerer-best-build-skills",
+        "https://www.wired.com/story/best-walmart-cyber-monday-deals-2023/"
+      ],
+      "context": {
+        "retrieved": 109,
+        "usable": 50,
+        "shown": 27,
+        "est_tokens": 3987
+      },
+      "error": null,
+      "example": {
+        "question_type": "inference_query",
+        "gold_answer": "OpenAI"
+      }
+    },
+    {
+      "question": "After TechCrunch reported on Starz laying off more than 10% of its staff on September 28, 2023, did the same news source report a larger or smaller percentage of layoffs at Synapse on October 8, 2023?",
+      "workspace_id": "builtin_multihop",
+      "as_of": null,
+      "known_at": null,
+      "generated_at": "2026-12-15T05:35:37+00:00",
+      "state": "answered",
+      "answer": "Starz is laying off more than 10% of its staff [2]. Synapse confirmed October 6 that it had laid off 86 people, about 40% of the a16z-backed fintech company [3].",
+      "verdict": {
+        "kind": "text",
+        "value": "starz is laying off more than 10% of its staff"
+      },
+      "path": [],
+      "path_truncated": false,
+      "path_all": [],
+      "path_reason": "the answer cites no relation that links entities",
+      "sources": [
+        {
+          "n": 2,
+          "title": "A comprehensive list of 2023 tech layoffs",
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2023/09/28/tech-layoffs-2023-list/",
+          "published_at": "2023-09-28T20:04:20+00:00",
+          "passage": "a statement on X saying the NFT marketplace is now focused on “OpenSea 2.0.”\n\nStarz\n\nIs laying off more than 10% of its staff ahead of the company spinning out from Lionsgate, CEO Jeffrey Hirsch announced November 3. The network and streaming app will also exit Australia and the U.K.\n\nFaire\n\nLaid off about 250 people November 3 as part of restructuring. The wholesale marketplace raised a $416 million extension at a $12.6 billion valuation last year.\n\nNiu\n\nConfirmed to TechCrunch November 3 that it is issuing a round of layoffs affecting about 10% of their workforce, citing “fierce competition.”\n\n100 Thieves\n\nIs reducing its workforce by 20%, CEO John Robinson announced November 2. The esports brand is spinning out its game studio as well as its energy drink brand, Juvee.\n\nOpenSpace\n\nConducted a round of layoffs, CEO Jeevan Kalanithi announced November 2. The number of employees impacted by the layoffs has yet to be reported.\n\nInformatica\n\nIs laying off 10% of its global workforce, the cloud data management company announced in its Q3 results November 1.\n\nSplunk\n\nIs set to cut around 500 employees CEO Gary Steele said in a message to employees November 1 ahead of its planned acquisition by Cisco.\n\nOctober 2023\n\nBungie\n\nIs laying off about 100 employees, CEO Pete Parsons announced 10/30. The Sony-owned game studio is also delaying two of its upcoming titles as a result.\n\nKarat\n\nReportedly cut an estimated 10% of its workforce October 27 after the financial startup for creators raised a $70 million Series B round earlier this year.\n\nHippo\n\nPlans to eliminate 120 roles, the company said in an SEC filing October 30.\n\nLiberty Mutual\n\nPlans to cut 850 members of its staff, the insurance company confirmed October 27.\n\nSalsify\n\nCut 110 jobs and are moving some roles abroad, CEO and co-founder Jason Purcell announced October 25.\n\nSlync\n\nIs shutting down, months after its former CEO Chris Kirchner was arrested on fraud charges and sued the company to pay for his legal bills.\n\nShipt\n\nAnnounced October 24 in a company",
+          "kind": "passage",
+          "how": "source_ids"
+        },
+        {
+          "n": 3,
+          "title": "A comprehensive list of 2023 tech layoffs",
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2023/09/28/tech-layoffs-2023-list/",
+          "published_at": "2023-09-28T20:04:20+00:00",
+          "passage": "Confirmed October 16 that it will cut 668 more jobs, bringing the total to nearly 1,400 this year, with the bulk of the most recent cuts impacting those with R&D roles.\n\nFlexport\n\nOn October 13 began laying off 20% of its workers, about 600 people, as it prepares for restructuring, and continues a cost-cutting campaign that began with rescinding offers and working to lease office space.\n\nQualcomm\n\nIs cutting 1,258 jobs in two of its California offices. According to a filing with the California Employment Development Department, the semiconductor company plans to make the reductions in December.\n\nBlue Origin\n\nLaid off 40 people October 10, including software engineers and program managers, according to The Information.\n\nStitch Fix\n\nWill lay off 558 employees after the personal styling subscription service closes a distribution center in Dallas.\n\nSynapse\n\nConfirmed October 6 that it had laid off 86 people, about 40% of the a16z-backed fintech company. Earlier in the year, Synapse laid off 18% of its employees after its growth slowed.\n\nBird\n\nIssued a new round of layoffs after acquiring Spin, according to an email interim CEO Michael Washinushi sent to the company. The layoffs came one week after the company was delisted from the New York Stock Exchange, and the exact number remains unknown.\n\nQualtrics\n\nAnnounced on October 4 that 780 roles are being eliminated and that “several hundred” roles are changing or moving locations in 2024.\n\nHopper\n\nIs reducing its full-time staff by 30%, amounting to 250 job cuts, the company announced October 3.\n\nChainalysis\n\nAnnounced October 2 that it is laying off around 15% of its workforce, affecting approximately 150 employees.\n\nSeptember 2023\n\nIronNet\n\nIn a regulatory filing published September 29, the cybersecurity startup has ceased all business activities as it prepares for Chapter 7 bankruptcy and has laid off its remaining staff.\n\nNaughty Dog\n\nIs reportedly cutting at least 25 contract developers, two sources familiar with the situation told Kotaku.\n\nEpic Games\n\nAnnounced on",
+          "kind": "passage",
+          "how": "source_ids"
+        }
+      ],
+      "citation_check": {
+        "passed": true,
+        "problems": [],
+        "retried": false,
+        "checked": true
+      },
+      "answerable_verdict": null,
+      "abstain": null,
+      "cost": {
+        "calls": 1,
+        "tokens_in": 3734,
+        "tokens_out": 51,
+        "seconds": 2.744,
+        "llm_seconds": 1.431,
+        "cache_hit": false,
+        "spent_usd": 0.0,
+        "list_price_usd": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "answer.v1"
+      },
+      "evidence_hash": "b1cac63d620623a945a665b7185b6b7b844b1860bafab5416972d039173d7f1b",
+      "evidence_urls": [
+        "https://techcrunch.com/2023/09/28/tech-layoffs-2023-list/",
+        "https://techcrunch.com/2023/10/08/heres-how-rainforest-an-atlanta-fintech-startup-and-stripe-rival-aims-to-win-over-software-companies/",
+        "https://techcrunch.com/2023/10/11/10-minute-school/",
+        "https://theathletic.com/4934692/2023/10/06/mlb-postseason-stadium-ranking/",
+        "https://www.independent.co.uk/travel/skiing/best-luxury-ski-resorts-b2427066.html",
+        "https://www.polygon.com/23989775/best-tabletop-rpgs-2022",
+        "https://www.theguardian.com/sport/live/2023/oct/28/world-series-game-2-arizona-diamondbacks-v-texas-rangers-live",
+        "https://www.theverge.com/2023/11/8/23952736/uk-online-safety-act-ofcom-illegal-harms-guidelines"
+      ],
+      "context": {
+        "retrieved": 51,
+        "usable": 18,
+        "shown": 18,
+        "est_tokens": 3215
+      },
+      "error": null,
+      "example": {
+        "question_type": "temporal_query",
+        "gold_answer": "Larger"
+      }
+    }
+  ]
+}

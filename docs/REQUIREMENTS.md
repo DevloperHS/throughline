@@ -114,3 +114,15 @@ Every requirement has an ID. Every issue names the IDs it covers. `Verify` is ho
 | S-06 | Static replay site (stretch) | URL loads | #39 | todo |
 | S-07 | Clean-machine instructions: HydraDB start, env, `make ingest`, `make app`, `make eval` | Follow them on a fresh clone | #35 | wip |
 | S-08 | Demo articles chosen; labelled fixture if no real flip found by 7 PM | Decision recorded | #25, #29 | done |
+
+## Hosted copy (issue #39, D-180 to D-188)
+
+| ID | Requirement | Verify | Issue | Status |
+| --- | --- | --- | --- | --- |
+| H-01 | A public site where anyone can use the product with no account and no key (examples replay from `cache/demo/`, 0 provider calls) | `tests/integration/test_hosted_api.py::test_replay_mode_serves_the_example_with_zero_provider_calls`; Docker run with no keys | #39 | done |
+| H-02 | A visitor's own key is per request, never stored, logged or returned; limiter and meter are per key | `test_the_visitor_key_never_reaches_logs_responses_ledger_or_disk`, `test_each_request_uses_only_its_own_key`, `test_rate_limiter_is_per_key` | #39 | done |
+| H-03 | Optional owner demo key with a daily cap (30) and a per-visitor cap (5), 429 when spent | `test_demo_key_is_used_only_without_a_visitor_key_and_is_capped`, `tests/unit/test_hosting.py` cap math | #39 | done |
+| H-04 | Per-session private workspaces; shared `my`/`demo` absent; idle ones deleted after 24 h | `test_each_session_gets_its_own_workspace_and_cannot_see_others`, `test_idle_workspaces_are_deleted_after_24_hours` | #39 | done |
+| H-05 | Security headers, body limit, write rate limit, source cap, SSRF guard on, no stack traces | `test_security_headers_on_pages_api_and_errors`, `test_body_size_limit_by_header_and_by_stream`, `test_write_rate_limit_per_address`, `test_ssrf_guard_still_blocks_private_addresses` | #39 | done |
+| H-06 | Image builds, first start builds the SQLite graph with 0 provider calls and serves on `$PORT` | `docker build`, run, `/api/health` (numbers in `docs/deploy.md`) | #39 | done |
+| H-07 | The site is live at a public URL | Owner pushes the Space bundle (`docs/deploy.md`) | #39 | todo |

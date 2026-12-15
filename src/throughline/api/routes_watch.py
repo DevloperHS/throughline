@@ -49,9 +49,21 @@ def _ws(request: Request, workspace_id: str) -> Any:
     return request.app.state.ctx.workspace(workspace_id)
 
 
+def _shared(request: Request, ws: Any) -> bool:
+    """The hosted copy's built-in workspace is shared, so it has no watchlist."""
+    return bool(request.app.state.ctx.hosted and ws.kind == "builtin")
+
+
 @router.post("/workspaces/{workspace_id}/watches")
 async def create_watch(workspace_id: str, body: WatchBody, request: Request) -> dict[str, Any]:
     ws = _ws(request, workspace_id)
+    if _shared(request, ws):
+        raise ApiError(
+            403,
+            "watch_needs_own_workspace",
+            "Watching a question needs your own workspace. Add sources there first.",
+        )
+    request.app.state.ctx.require_model()
     try:
         return await service(request).create(ws, body.question, body.as_of)
     except WatchError as exc:
@@ -61,6 +73,8 @@ async def create_watch(workspace_id: str, body: WatchBody, request: Request) -> 
 @router.get("/workspaces/{workspace_id}/watches")
 def list_watches(workspace_id: str, request: Request) -> dict[str, Any]:
     ws = _ws(request, workspace_id)
+    if _shared(request, ws):
+        return {"items": []}
     return service(request).list_items(ws)
 
 
@@ -76,6 +90,9 @@ def delete_watch(workspace_id: str, watch_id: int, request: Request) -> Response
 
 @router.get("/watches/{watch_id}/history")
 def watch_history(watch_id: int, request: Request) -> dict[str, Any]:
+    w = request.app.state.ctx.repo.get_watch(watch_id)
+    if w is not None:
+        request.app.state.ctx.workspace(w.workspace_id)  # 404 for another visitor's watch
     try:
         return service(request).history(watch_id)
     except WatchError as exc:
@@ -85,7 +102,10 @@ def watch_history(watch_id: int, request: Request) -> dict[str, Any]:
 @router.post("/workspaces/{workspace_id}/refresh")
 async def refresh(workspace_id: str, request: Request, dry_run: bool = False) -> dict[str, Any]:
     ws = _ws(request, workspace_id)
+    if _shared(request, ws):
+        raise ApiError(403, "watch_needs_own_workspace", "Refresh needs your own workspace.")
     svc = service(request)
     if dry_run:
         return svc.estimate(ws)
+    request.app.state.ctx.require_model()
     return await svc.refresh(ws)

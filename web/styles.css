@@ -219,3 +219,7 @@ table.bench tr.overall th, table.bench tr.overall td { font-weight: 700; backgro
   #view-bench, #bench-body { min-width: 0; max-width: 100%; }
   .table-wrap { max-width: 100%; overflow-x: auto; }
 }
+
+.foot-note { max-width: 46rem; margin: .6rem auto 0; font-size: .78rem; }
+#key-panel { margin-top: 1rem; }
+.watch-item--gap { margin-top: .6rem; }
