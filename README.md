@@ -70,6 +70,8 @@ Throughline's graph pipeline against a plain vector-RAG baseline on [MultiHop-RA
 
 Cost and speed (same file): graph 6,477 tokens in and 54 out per question, vector 3,589 in and 23 out, both $0.00; wall time p50 / p95 11.86 s / 35.09 s for graph and 4.11 s / 24.63 s for vector.
 
+**Benchmark harness.** The [`benchmark/`](benchmark/) folder is the reproduction entry point: its README, wrappers for replay, the 200-question sample and the full set, copies of the results and a stdlib `check_results.py`. The harness code stays in `src/throughline/eval/`.
+
 ### Reproduce
 
 Re-derive the report from the committed rows (no model, no network):
