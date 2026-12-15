@@ -8,9 +8,11 @@ Use the lines as a guide, not word for word. Look at the screen and talk about w
 
 ## What was tested, and what was not
 
-- Tested on the local build (HydraDB backend, free-tier `gemini-3.5-flash-lite`, about 5 model calls): ITWire article only, the question abstained ("the sources don't say"). After adding the SBS article and pressing Refresh, the watched answer changed to "Yes, delivery instructions were among the customer data accessed in the Australia Post breach", flagged as changed, with the SBS article as the cause.
-- Not tested on the live site. Do one full dry run there first, with your own key.
-- Both links returned the page when fetched from a laptop. Other outlets for this story (BleepingComputer, eSecurityPlanet) block automated fetching. The live host's address could be treated differently, so check in the dry run. If a link fails, use **Paste text instead** with the article text and the date 2026-12-09, and say so on screen.
+- Tested on the live site (Dec 15, 2026, with a real Gemini key saved in the browser, `gemini-3.5-flash-lite`): ITWire article only, the question showed "The sources don't say". After pressing **Watch this question**, adding the SBS article and pressing **Refresh**, the watchlist showed **Changed**: old answer "The sources don't say", new answer "Yes, delivery instructions were among the customer data accessed in the Australia Post breach", with the SBS article named as the cause.
+- The **Watch this question** button on a "sources don't say" card only exists since PR #75. It shows only in your own workspace, never on the built-in news set, and not when an as-of date is set.
+- A model call can fail once with "The model could not read this article just now" when Google is busy. The row shows **Retry**. Click it and say so ("free tier, so it hiccups sometimes"). It worked on the second try.
+- Real waits on the live site: adding a link 10 to 40 seconds, an answer 5 to 35 seconds, a refresh about 30 seconds. Cut or speed up the waits in editing and say so on screen.
+- Both links returned the page from the live host. BleepingComputer and eSecurityPlanet block automated fetching, so do not use them. If a link fails, use **Paste text instead** with the article text and the date 2026-12-09, and say so on screen.
 - The model's wording changes a little from run to run. The change from "the sources don't say" to "Yes" held.
 
 ## Links
@@ -53,7 +55,7 @@ Backup story if this one fails: the Composio security breach. Base `https://meto
 "Here's my question. And the honest answer from this one article is 'the sources don't say.' It doesn't know, and it tells me so."
 
 **1:30, click "Watch this question"**
-"Here's the part I built this for. I tell it to watch this question. From now on, it's on my watchlist."
+"Here's the part I built this for. Even when it can't answer yet, I can tell it to watch the question. The button says Watching, and it will tell me when a new article can answer this."
 
 **1:40, paste the SBS link, click Add sources**
 "Some time later, another outlet digs deeper. SBS reports on a detail people found distressing. I paste that in too."
@@ -77,6 +79,7 @@ If you run over 3 minutes, shorten 0:15 to 0:50, or skip the Benchmark tab and s
 
 ## Tips
 
+- **Browser and window.** Keep the browser window in front and do not click inside it while recording. Close chat apps first.
 - **Waits.** Adding a link and asking take 5 to 40 seconds. Say "this runs on a free model, so it takes a moment", or cut the wait in editing and add a small "sped up" label.
 - **Odd wording.** If the model phrases something oddly, say "it words things a little differently each time, but the answer holds."
 - **Honest lines.** The live site uses SQLite, not HydraDB. The benchmark finished 168 of 200 questions and its lead over plain search is not statistically significant. See `docs/results.md`.
