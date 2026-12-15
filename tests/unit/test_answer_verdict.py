@@ -7,6 +7,7 @@ import pytest
 from throughline.answer.verdict import (
     ABSTAIN,
     Verdict,
+    compare_verdicts,
     is_abstain_text,
     strip_citations,
     verdict_from_answer,
@@ -39,6 +40,16 @@ from throughline.answer.verdict import (
         ('"Google"', "entity", "google"),
         ("Acme Corp, which acquired Beta Inc [1].", "entity", "acme corp"),
         ("OpenAI: founded in late 2015 [1].", "entity", "openai"),
+        (
+            "5,001 GitHub connections were affected [1].",
+            "entity",
+            "5,001 github connections were affected",
+        ),
+        (
+            "More than 5,000 GitHub connections were affected [3, 4].",
+            "text",
+            "more than 5,000 github connections were affected",
+        ),
         ("Insufficient information.", "abstain", "abstain"),
         ("insufficient information", "abstain", "abstain"),
         ("Insufficient information. [1]", "abstain", "abstain"),
@@ -110,3 +121,11 @@ def test_verdicts_differ_accepts_dicts_and_none():
     assert not verdicts_differ(
         {"kind": "entity", "value": "The Verge."}, Verdict("entity", "verge")
     )
+
+
+def test_numbers_with_thousands_separator_are_not_cut_at_the_comma():
+    # "5,001" and "5,000" used to both collapse to "5", hiding a real change.
+    a = verdict_from_answer("5,001 GitHub connections were affected [1].")
+    b = verdict_from_answer("5,000 GitHub connections were affected [1].")
+    assert a != b
+    assert compare_verdicts(a, b) == "changed"

@@ -107,7 +107,8 @@ def verdict_from_answer(answer: str | None, *, abstained: bool = False) -> Verdi
         return ABSTAIN
     # "OpenAI, founded in late 2015 ..." : the name before the first comma or colon is the value,
     # unless the clause is an introductory phrase ("In October, ...").
-    parts = re.split(r"[,:;]| - | \u2013 | \u2014 ", sentence, maxsplit=1)
+    # A comma inside a number ("5,001") is not a clause break.
+    parts = re.split(r"(?<!\d),|,(?!\d)|[:;]| - | \u2013 | \u2014 ", sentence, maxsplit=1)
     if len(parts) > 1:
         lead = _clean(parts[0])
         if lead and _is_short(lead) and lead.split()[0] not in _LEAD_INS:
